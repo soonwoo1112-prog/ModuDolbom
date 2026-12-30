@@ -70,6 +70,7 @@ function RootStack() {
         <Stack.Screen name="index" />
         <Stack.Screen name="guardian" />
         <Stack.Screen name="sitter" />
+        <Stack.Screen name="dog/new" />
       </Stack.Protected>
       <Stack.Screen name="auth/callback" />
     </Stack>

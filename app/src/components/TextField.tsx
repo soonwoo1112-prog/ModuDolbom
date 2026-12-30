@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: spacing.x4,
     // 웹 브라우저가 덧그리는 검은 테두리를 끄고, 위에서 정한 숲 초록 테두리만 보여요
-    ...(Platform.OS === 'web' ? { outlineWidth: 0 } : null),
+    // (outlineStyle 'none'은 웹에서만 쓰는 값이라 React Native 타입에 없어요)
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
   },
 });
