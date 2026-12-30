@@ -1,0 +1,789 @@
+{
+ "name": "모두돌봄",
+ "version": 3,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "라이트"
+   },
+   {
+    "id": "dark",
+    "name": "다크"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "bg-layer-default",
+    "value": {
+     "light": "oklch(100% 0 150)",
+     "dark": "oklch(16% 0.006 150)"
+    },
+    "usage": "화면 바탕. 목록과 본문이 놓이는 기본 면."
+   },
+   {
+    "name": "bg-layer-floating",
+    "value": {
+     "light": "oklch(100% 0 150)",
+     "dark": "oklch(21% 0.008 150)"
+    },
+    "usage": "떠 있는 면: 바텀시트, 스낵바 아래 시트, 메뉴."
+   },
+   {
+    "name": "bg-layer-basement",
+    "value": {
+     "light": "oklch(96.5% 0.004 150)",
+     "dark": "oklch(12% 0.005 150)"
+    },
+    "usage": "가장 아래 면: 목록 묶음 사이 8px 띠, 지도 바탕, 예약 카드와 채팅 위 예약 바, 시간 휠과 달력 바탕."
+   },
+   {
+    "name": "bg-neutral-weak",
+    "value": {
+     "light": "oklch(95.5% 0.004 150)",
+     "dark": "oklch(25% 0.008 150)"
+    },
+    "usage": "약한 채움: 칩, 보조 버튼(Neutral Weak), 스켈레톤, 사진 자리, 선택된 목록 행과 주소 행."
+   },
+   {
+    "name": "bg-neutral-weak-pressed",
+    "value": {
+     "light": "oklch(92.5% 0.004 150)",
+     "dark": "oklch(30% 0.008 150)"
+    },
+    "usage": "bg-neutral-weak를 누르는 동안."
+   },
+   {
+    "name": "bg-neutral-solid",
+    "value": {
+     "light": "oklch(25% 0.01 150)",
+     "dark": "oklch(93% 0.006 150)"
+    },
+    "usage": "강한 중립 채움: 선택된 칩, 스낵바, 정산 금액 카드. 위 글자는 fg-on-neutral-solid. 버튼에는 쓰지 않습니다."
+   },
+   {
+    "name": "bg-neutral-solid-pressed",
+    "value": {
+     "light": "oklch(33% 0.01 150)",
+     "dark": "oklch(85% 0.006 150)"
+    },
+    "usage": "bg-neutral-solid를 누르는 동안."
+   },
+   {
+    "name": "bg-brand-solid",
+    "value": {
+     "light": "oklch(50% 0.13 152)",
+     "dark": "oklch(50% 0.13 152)"
+    },
+    "usage": "숲 초록 채움. 화면에서 가장 중요한 행동 하나(요청 보내기, 산책 시작)와 선택된 체크박스. 위 글자는 fg-on-brand-solid."
+   },
+   {
+    "name": "bg-brand-solid-pressed",
+    "value": {
+     "light": "oklch(44% 0.115 152)",
+     "dark": "oklch(44% 0.115 152)"
+    },
+    "usage": "bg-brand-solid를 누르는 동안."
+   },
+   {
+    "name": "bg-brand-weak",
+    "value": {
+     "light": "oklch(96.5% 0.025 152)",
+     "dark": "oklch(26% 0.05 152)"
+    },
+    "usage": "옅은 초록: \"같은 아파트\" 배지, 반복 기간 띠, 브랜드 배지 바탕. 선택된 목록 행에는 쓰지 않습니다(bg-neutral-weak). 위 글자는 fg-brand 또는 fg-neutral."
+   },
+   {
+    "name": "bg-brand-weak-pressed",
+    "value": {
+     "light": "oklch(93% 0.045 152)",
+     "dark": "oklch(31% 0.06 152)"
+    },
+    "usage": "bg-brand-weak를 누르는 동안."
+   },
+   {
+    "name": "bg-critical-solid",
+    "value": {
+     "light": "oklch(53% 0.19 27)",
+     "dark": "oklch(53% 0.19 27)"
+    },
+    "usage": "되돌릴 수 없는 위험 행동 버튼(예약 취소 확정). 위 글자는 fg-on-critical-solid."
+   },
+   {
+    "name": "bg-critical-weak",
+    "value": {
+     "light": "oklch(96.5% 0.018 27)",
+     "dark": "oklch(26% 0.05 27)"
+    },
+    "usage": "오류 콜아웃과 배지 바탕. 위 글자는 fg-critical."
+   },
+   {
+    "name": "bg-informative-weak",
+    "value": {
+     "light": "oklch(96.5% 0.018 250)",
+     "dark": "oklch(26% 0.05 250)"
+    },
+    "usage": "안내 콜아웃 바탕(보험 안내). 위 글자는 fg-informative 또는 fg-neutral."
+   },
+   {
+    "name": "bg-warning-weak",
+    "value": {
+     "light": "oklch(97% 0.04 90)",
+     "dark": "oklch(28% 0.05 85)"
+    },
+    "usage": "주의 콜아웃 바탕. 위 글자는 fg-warning 또는 fg-neutral."
+   },
+   {
+    "name": "bg-disabled",
+    "value": {
+     "light": "oklch(94% 0.004 150)",
+     "dark": "oklch(24% 0.006 150)"
+    },
+    "usage": "비활성 버튼과 입력창 바탕. 위 글자는 fg-disabled."
+   },
+   {
+    "name": "fg-neutral",
+    "value": {
+     "light": "oklch(20% 0.01 150)",
+     "dark": "oklch(96% 0.004 150)"
+    },
+    "usage": "본문과 제목. 모든 bg-layer와 bg-neutral-weak 위."
+   },
+   {
+    "name": "fg-neutral-muted",
+    "value": {
+     "light": "oklch(40% 0.01 150)",
+     "dark": "oklch(84% 0.006 150)"
+    },
+    "usage": "두 번째 글자: 한 줄 소개, 설명."
+   },
+   {
+    "name": "fg-neutral-subtle",
+    "value": {
+     "light": "oklch(52% 0.008 150)",
+     "dark": "oklch(72% 0.006 150)"
+    },
+    "usage": "세 번째 글자: 캡션, 시간, 태그 그룹, 비선택 탭 레이블. 모든 바탕 위 4.5:1 이상."
+   },
+   {
+    "name": "fg-placeholder",
+    "value": {
+     "light": "oklch(52% 0.006 150)",
+     "dark": "oklch(68% 0.006 150)"
+    },
+    "usage": "입력창 자리표시자."
+   },
+   {
+    "name": "fg-disabled",
+    "value": {
+     "light": "oklch(72% 0.004 150)",
+     "dark": "oklch(45% 0.006 150)"
+    },
+    "usage": "비활성 글자. 대비 기준에서 제외되므로 의미를 싣지 않습니다."
+   },
+   {
+    "name": "fg-brand",
+    "value": {
+     "light": "oklch(46% 0.12 152)",
+     "dark": "oklch(76% 0.14 152)"
+    },
+    "usage": "초록 글자: 선택된 탭, 링크, bg-brand-weak 위 배지 글자."
+   },
+   {
+    "name": "fg-on-brand-solid",
+    "value": {
+     "light": "oklch(100% 0 150)",
+     "dark": "oklch(100% 0 150)"
+    },
+    "usage": "bg-brand-solid 위 글자와 아이콘."
+   },
+   {
+    "name": "fg-on-neutral-solid",
+    "value": {
+     "light": "oklch(100% 0 150)",
+     "dark": "oklch(16% 0.006 150)"
+    },
+    "usage": "bg-neutral-solid 위 글자와 아이콘."
+   },
+   {
+    "name": "fg-on-critical-solid",
+    "value": {
+     "light": "oklch(100% 0 150)",
+     "dark": "oklch(100% 0 150)"
+    },
+    "usage": "bg-critical-solid 위 글자."
+   },
+   {
+    "name": "fg-critical",
+    "value": {
+     "light": "oklch(50% 0.19 27)",
+     "dark": "oklch(72% 0.16 27)"
+    },
+    "usage": "오류 문장, 위험 메뉴 항목."
+   },
+   {
+    "name": "fg-informative",
+    "value": {
+     "light": "oklch(50% 0.16 250)",
+     "dark": "oklch(74% 0.12 250)"
+    },
+    "usage": "안내 문장과 산책 경로선."
+   },
+   {
+    "name": "fg-positive",
+    "value": {
+     "light": "oklch(46% 0.12 152)",
+     "dark": "oklch(76% 0.14 152)"
+    },
+    "usage": "확정, 산책 완료. 브랜드와 같은 초록 계열이라 항상 단어와 함께 씁니다."
+   },
+   {
+    "name": "fg-warning",
+    "value": {
+     "light": "oklch(50% 0.11 70)",
+     "dark": "oklch(82% 0.13 85)"
+    },
+    "usage": "주의 문장."
+   },
+   {
+    "name": "stroke-neutral-subtle",
+    "value": {
+     "light": "oklch(92% 0.004 150)",
+     "dark": "oklch(24% 0.008 150)"
+    },
+    "usage": "목록 구분선, 카드 테두리처럼 의미 없는 선."
+   },
+   {
+    "name": "stroke-neutral-weak",
+    "value": {
+     "light": "oklch(88% 0.004 150)",
+     "dark": "oklch(30% 0.008 150)"
+    },
+    "usage": "Neutral Outline 버튼과 칩 테두리(장식용)."
+   },
+   {
+    "name": "stroke-neutral-solid",
+    "value": {
+     "light": "oklch(60% 0.006 150)",
+     "dark": "oklch(58% 0.006 150)"
+    },
+    "usage": "입력창, 체크박스처럼 경계가 뜻을 가지는 컨트롤 테두리. 3:1 이상."
+   },
+   {
+    "name": "stroke-neutral-contrast",
+    "value": {
+     "light": "oklch(20% 0.01 150)",
+     "dark": "oklch(96% 0.004 150)"
+    },
+    "usage": "포커스된 입력창 테두리, 선택된 Outline 칩."
+   },
+   {
+    "name": "stroke-brand-solid",
+    "value": {
+     "light": "oklch(46% 0.12 152)",
+     "dark": "oklch(70% 0.13 152)"
+    },
+    "usage": "Brand Outline 버튼 테두리."
+   },
+   {
+    "name": "stroke-critical-solid",
+    "value": {
+     "light": "oklch(50% 0.19 27)",
+     "dark": "oklch(70% 0.16 27)"
+    },
+    "usage": "오류 입력창 테두리."
+   },
+   {
+    "name": "stroke-focus-ring",
+    "value": {
+     "light": "oklch(52% 0.16 250)",
+     "dark": "oklch(74% 0.12 250)"
+    },
+    "usage": "키보드 포커스 링, 2px 실선. 모든 바탕 위 3:1 이상."
+   },
+   {
+    "name": "bg-overlay",
+    "value": {
+     "light": "#00000080",
+     "dark": "#000000a6"
+    },
+    "usage": "바텀시트와 다이얼로그 뒤 어둡게 덮는 막."
+   },
+   {
+    "name": "bg-transparent-pressed",
+    "value": {
+     "light": "#0000000f",
+     "dark": "#ffffff14"
+    },
+    "usage": "바탕이 투명한 요소(목록 행, 아이콘 버튼, 탭)를 누르는 동안."
+   },
+   {
+    "name": "bg-tint-sand",
+    "value": {
+     "light": "oklch(94% 0.03 80)",
+     "dark": "oklch(30% 0.04 75)"
+    },
+    "usage": "사진이 없는 사람 자리(이니셜 원) 바탕, 이름에서 고른 네 색 중 하나. 위 글자는 fg-tint-sand."
+   },
+   {
+    "name": "fg-tint-sand",
+    "value": {
+     "light": "oklch(42% 0.07 70)",
+     "dark": "oklch(86% 0.06 75)"
+    },
+    "usage": "bg-tint-sand 위 이니셜과 배변 기록 핀."
+   },
+   {
+    "name": "bg-tint-sky",
+    "value": {
+     "light": "oklch(94% 0.03 240)",
+     "dark": "oklch(30% 0.04 240)"
+    },
+    "usage": "이니셜 원 바탕(하늘). 위 글자는 fg-tint-sky."
+   },
+   {
+    "name": "fg-tint-sky",
+    "value": {
+     "light": "oklch(42% 0.08 245)",
+     "dark": "oklch(84% 0.07 245)"
+    },
+    "usage": "bg-tint-sky 위 이니셜과 쉬 기록 핀."
+   },
+   {
+    "name": "bg-tint-moss",
+    "value": {
+     "light": "oklch(94% 0.035 140)",
+     "dark": "oklch(30% 0.045 140)"
+    },
+    "usage": "이니셜 원 바탕(이끼). 위 글자는 fg-tint-moss."
+   },
+   {
+    "name": "fg-tint-moss",
+    "value": {
+     "light": "oklch(40% 0.08 145)",
+     "dark": "oklch(85% 0.08 145)"
+    },
+    "usage": "bg-tint-moss 위 이니셜."
+   },
+   {
+    "name": "bg-tint-peach",
+    "value": {
+     "light": "oklch(94% 0.035 40)",
+     "dark": "oklch(30% 0.045 40)"
+    },
+    "usage": "이니셜 원 바탕(복숭아). 위 글자는 fg-tint-peach."
+   },
+   {
+    "name": "fg-tint-peach",
+    "value": {
+     "light": "oklch(45% 0.09 40)",
+     "dark": "oklch(85% 0.08 40)"
+    },
+    "usage": "bg-tint-peach 위 이니셜."
+   },
+   {
+    "name": "fg-rating",
+    "value": {
+     "light": "oklch(76% 0.15 78)",
+     "dark": "oklch(80% 0.15 78)"
+    },
+    "usage": "별점의 별 아이콘에만. 글자에는 쓰지 않고, 옆에 숫자를 함께 씁니다(4.9)."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "SUIT",
+    "file": "fonts/SUIT-Variable.woff2",
+    "weight": "100 900"
+   }
+  ],
+  "families": {
+   "sans": "-apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard Variable\", Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif",
+   "display": "\"SUIT\", -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard Variable\", Pretendard, \"Noto Sans KR\", \"Malgun Gothic\", sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "display",
+    "styles": [
+     {
+      "name": "screen-title",
+      "fontSize": "26px",
+      "lineHeight": "34px",
+      "fontWeight": 700,
+      "sample": "누구를 산책시킬까요?",
+      "usage": "화면에서 할 일을 묻는 큰 제목(SUIT Bold). 한 화면에 하나, 마침표 없이. 자간 -0.5px."
+     },
+     {
+      "name": "section-title",
+      "fontSize": "20px",
+      "lineHeight": "27px",
+      "fontWeight": 700,
+      "sample": "오늘 역삼동에서 산책한 강아지",
+      "usage": "섹션 제목(SUIT Bold). 자간 -0.3px."
+     },
+     {
+      "name": "card-title",
+      "fontSize": "17px",
+      "lineHeight": "23px",
+      "fontWeight": 700,
+      "sample": "보리, 콩이 산책 요청",
+      "usage": "예약 카드, 주소 행, 직접 산책 버튼의 첫 줄(SUIT Bold). 17px 이하라 자간은 0."
+     },
+     {
+      "name": "price",
+      "fontSize": "20px",
+      "lineHeight": "28px",
+      "fontWeight": 700,
+      "sample": "33,000원",
+      "usage": "시터 목록의 한 번 가격(SUIT Bold, 고정폭 숫자)."
+     },
+     {
+      "name": "figure",
+      "fontSize": "34px",
+      "lineHeight": "40px",
+      "fontWeight": 700,
+      "sample": "1.92km",
+      "usage": "산책 시간과 거리처럼 혼자 서는 큰 숫자(SUIT Bold, 고정폭 숫자). 자간 -1px."
+     },
+     {
+      "name": "wheel",
+      "fontSize": "22px",
+      "lineHeight": "44px",
+      "fontWeight": 700,
+      "sample": "12:30",
+      "usage": "시간 휠의 고른 값(SUIT Bold). 고르지 않은 값은 18px Medium fg-neutral-subtle."
+     }
+    ]
+   },
+   {
+    "name": "Semantic",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "list-title",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 500,
+      "sample": "김하늘",
+      "usage": "목록 행 제목, 시터·강아지 이름(t5 Medium)."
+     },
+     {
+      "name": "body",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "sample": "점심시간에 30분 산책할 수 있어요.",
+      "usage": "본문, 채팅(t5 Regular)."
+     },
+     {
+      "name": "body-strong",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 700,
+      "sample": "15,000원",
+      "usage": "본문 안 강조, 가격(t5 Bold)."
+     },
+     {
+      "name": "label",
+      "fontSize": "14px",
+      "lineHeight": "19px",
+      "fontWeight": 500,
+      "sample": "산책 시간",
+      "usage": "레이블, 버튼(Medium 이하), 칩(t4 Medium)."
+     },
+     {
+      "name": "detail",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 400,
+      "sample": "120m 떨어져 있어요",
+      "usage": "목록 행의 보조 정보, 캡션(t3 Regular)."
+     },
+     {
+      "name": "tag",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "sample": "3분 전",
+      "usage": "배지와 가장 작은 정보(t2 Regular). 이보다 작게 쓰지 않습니다."
+     }
+    ]
+   },
+   {
+    "name": "Scale",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "t1",
+      "fontSize": "11px",
+      "lineHeight": "15px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "본문과 보조 글자 스케일 t1. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t2",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "본문과 보조 글자 스케일 t2. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t3",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "본문과 보조 글자 스케일 t3. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t4",
+      "fontSize": "14px",
+      "lineHeight": "19px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "본문과 보조 글자 스케일 t4. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t5",
+      "fontSize": "16px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "본문과 보조 글자 스케일 t5. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t6",
+      "fontSize": "18px",
+      "lineHeight": "24px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "제목과 주요 글자 스케일 t6. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t7",
+      "fontSize": "20px",
+      "lineHeight": "27px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "제목과 주요 글자 스케일 t7. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t8",
+      "fontSize": "22px",
+      "lineHeight": "30px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "제목과 주요 글자 스케일 t8. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t9",
+      "fontSize": "24px",
+      "lineHeight": "32px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "제목과 주요 글자 스케일 t9. Regular 400, Medium 500, Bold 700으로 씁니다."
+     },
+     {
+      "name": "t10",
+      "fontSize": "26px",
+      "lineHeight": "35px",
+      "fontWeight": 400,
+      "sample": "우리 동네 산책 이웃",
+      "usage": "제목과 주요 글자 스케일 t10. Regular 400, Medium 500, Bold 700으로 씁니다."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "note": "4px 단위. 이름은 x(배수).",
+  "tokens": [
+   {
+    "name": "x0_5",
+    "value": "2px",
+    "usage": "목록 제목과 보조 정보 사이."
+   },
+   {
+    "name": "x1",
+    "value": "4px",
+    "usage": "아이콘과 글자 사이."
+   },
+   {
+    "name": "x1_5",
+    "value": "6px",
+    "usage": "칩 레이블 좌우."
+   },
+   {
+    "name": "x2",
+    "value": "8px",
+    "usage": "칩 사이, 버튼 사이."
+   },
+   {
+    "name": "x2_5",
+    "value": "10px",
+    "usage": "중간 버튼 위아래 안쪽."
+   },
+   {
+    "name": "x3",
+    "value": "12px",
+    "usage": "목록 행 위아래 안쪽, 컴포넌트 사이 기본 간격."
+   },
+   {
+    "name": "x3_5",
+    "value": "14px",
+    "usage": "작은 버튼 좌우 안쪽."
+   },
+   {
+    "name": "x4",
+    "value": "16px",
+    "usage": "화면 좌우 여백(global gutter), 카드 안쪽."
+   },
+   {
+    "name": "x5",
+    "value": "20px",
+    "usage": "상단 바와 화면 제목 사이, 큰 버튼 좌우 안쪽."
+   },
+   {
+    "name": "x6",
+    "value": "24px",
+    "usage": "섹션 사이."
+   },
+   {
+    "name": "x8",
+    "value": "32px",
+    "usage": "큰 묶음 사이."
+   },
+   {
+    "name": "x10",
+    "value": "40px",
+    "usage": "빈 상태 위아래."
+   },
+   {
+    "name": "x14",
+    "value": "56px",
+    "usage": "화면 맨 아래 여백(screen bottom)."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "r1",
+    "value": "4px",
+    "usage": "중간 배지."
+   },
+   {
+    "name": "r1_5",
+    "value": "6px",
+    "usage": "큰 배지."
+   },
+   {
+    "name": "r2",
+    "value": "8px",
+    "usage": "작은·중간 버튼, 중간 입력창, 스낵바, 사진 썸네일."
+   },
+   {
+    "name": "r3",
+    "value": "12px",
+    "usage": "큰 버튼, 큰 입력창, 콜아웃."
+   },
+   {
+    "name": "r4",
+    "value": "16px",
+    "usage": "카드, 산책 로그."
+   },
+   {
+    "name": "r6",
+    "value": "24px",
+    "usage": "바텀시트 위쪽 모서리."
+   },
+   {
+    "name": "full",
+    "value": "9999px",
+    "usage": "칩, 아바타, 알림 배지."
+   }
+  ]
+ },
+ "size": {
+  "note": "컨트롤 높이. 누르는 영역은 항상 44px 이상.",
+  "tokens": [
+   {
+    "name": "button-xsmall",
+    "value": "32px",
+    "usage": "배지처럼 작은 알약 버튼(32px). 누르는 영역은 바깥으로 넓혀 44px를 맞춥니다."
+   },
+   {
+    "name": "button-small",
+    "value": "36px",
+    "usage": "목록 행 안 버튼, 채팅 위 예약 바의 알약 버튼(확정·수정·정보), 시터 요청의 대화하기·거절. 누르는 영역은 위아래로 넓혀 44px."
+   },
+   {
+    "name": "button-medium",
+    "value": "40px",
+    "usage": "일반 버튼."
+   },
+   {
+    "name": "button-large",
+    "value": "52px",
+    "usage": "화면 아래 고정 주요 버튼."
+   },
+   {
+    "name": "input-large",
+    "value": "52px",
+    "usage": "입력창."
+   },
+   {
+    "name": "chip-medium",
+    "value": "36px",
+    "usage": "선택 칩."
+   },
+   {
+    "name": "top-navigation",
+    "value": "56px",
+    "usage": "상단 바."
+   },
+   {
+    "name": "bottom-navigation",
+    "value": "56px",
+    "usage": "하단 탭 바(아래 안전 영역 별도)."
+   },
+   {
+    "name": "avatar-list",
+    "value": "48px",
+    "usage": "목록 행 아바타."
+   },
+   {
+    "name": "icon",
+    "value": "24px",
+    "usage": "기본 아이콘. 최소 12px."
+   },
+   {
+    "name": "wheel-item",
+    "value": "44px",
+    "usage": "시간 휠 한 칸 높이. 휠은 다섯 칸(220px)을 보여 주고 가운데 칸이 고른 값입니다."
+   },
+   {
+    "name": "avatar-card",
+    "value": "56px",
+    "usage": "예약 카드와 시터 목록의 사진·이니셜 원."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-floating",
+    "value": {
+     "light": "0 2px 10px rgba(0, 0, 0, 0.08)",
+     "dark": "0 2px 10px rgba(0, 0, 0, 0.5)"
+    },
+    "usage": "떠 있는 요소(메뉴, 플로팅 버튼)에만. 목록과 카드에는 그림자를 쓰지 않습니다."
+   }
+  ]
+ }
+}

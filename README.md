@@ -54,6 +54,7 @@
 | 브랜치 | 담는 것 |
 |---|---|
 | `main` | 기획 문서 (이 README와 `docs/`) |
+| `app` | 실제 앱 코드(`app/` 폴더: React Native Expo + Supabase). 기획 문서도 함께 있어요. |
 | `design` | 디자인 시스템, 브랜드·로고, 화면 시안(캔버스), 앱 미리보기 |
 | `content` | 홍보 영상, 로고 모션, 광고용 모델 이미지. `main`에 합치지 않아요. |
 | `skills` | Claude Code 스킬(gstack, Hallmark, Impeccable, Taste)의 설치 방법과 설정 파일. 독립 브랜치예요. |

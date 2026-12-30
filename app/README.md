@@ -1,0 +1,88 @@
+# 모두돌봄 앱
+
+iOS와 Android에서 함께 쓰는 모두돌봄 앱이에요. **React Native(Expo SDK 58) + Supabase**로 만들어요.
+화면은 `design` 브랜치의 캔버스를, 동작은 `docs/product/`의 기획 문서를 따라요.
+
+## 지금 된 것 (2026-12-30)
+
+- **앱 뼈대:** 보호자 탭 5개(예약, 채팅, 소셜, 캘린더, 더보기), 시터 탭 5개(오늘, 채팅, 소셜, 캘린더, 더보기). iOS·Android는 OS 기본 탭 바, 웹 미리보기는 아래쪽 탭.
+- **디자인 시스템 연결:** 색, 글자, 간격, 모서리, 크기 토큰을 디자인 시스템 원본에서 자동으로 만들어 써요. 라이트·다크 모두.
+- **앱 이름과 아이콘:** 모두돌봄 로고(나란히 걷기 마크).
+- **데이터베이스 설계:** 계정, 강아지, 주소, 시터 설정, 예약 요청 → 대화 → 둘 다 확정, 산책 기록, 후기. 권한(누가 무엇을 볼 수 있는지)까지.
+- **예약 흐름 테스트 22개:** 요청, 시터 답, 대화, 둘 다 확정, 다른 시터 자동 닫힘, 그리고 남의 요청·주소·대화를 못 보는지.
+
+각 탭 화면에는 아직 "만들 예정" 카드가 있어요. 어떤 캔버스 화면을 옮길지 적혀 있어요.
+
+## 처음 실행하기
+
+```bash
+cd app
+npm install
+npx expo start
+```
+
+- **휴대폰에서 보기:** App Store나 Play 스토어에서 **Expo Go**를 설치하고, 터미널에 뜨는 QR 코드를 찍어요.
+- **브라우저에서 보기:** 터미널에서 `w`를 눌러요.
+
+처음 화면에서 "보호자로 둘러보기" 또는 "시터로 둘러보기"를 골라요. 로그인 화면을 만들면 이 화면은 바뀌어요.
+
+## 서버(Supabase) 연결
+
+아직 Supabase 프로젝트가 없어도 앱은 화면만으로 돌아가요. 연결하려면:
+
+1. [supabase.com](https://supabase.com)에서 프로젝트를 만들어요. 지역은 **Seoul(ap-northeast-2)**.
+2. `.env.example`을 `.env`로 복사하고, Settings > API Keys의 **Project URL**과 **Publishable key**를 넣어요. `.env`는 커밋하지 않아요.
+3. 데이터베이스 만들기: SQL Editor에 `supabase/migrations/` 파일을 순서대로 붙여 넣고 실행해요. (Supabase CLI를 쓰면 `npx supabase link` 후 `npx supabase db push`)
+4. 타입 다시 만들기: `npx supabase gen types typescript --project-id <프로젝트 ID> > src/lib/database.types.ts`
+
+**Secret key(서비스 키)는 앱이나 `.env`에 절대 넣지 마세요.** 앱에 들어가는 건 Publishable key뿐이에요.
+
+## 확인 명령
+
+| 명령 | 하는 일 |
+|---|---|
+| `npm run typecheck` | 타입 검사 |
+| `npm run lint` | 코드 규칙 검사 |
+| `npm run test:db` | 로컬 PostgreSQL로 마이그레이션과 예약 흐름 테스트 (PostgreSQL 15 이상 필요) |
+| `npm run gen:tokens` | 디자인 토큰 다시 만들기 (아래 참고) |
+
+## 폴더 구성
+
+```
+app/
+├── src/
+│   ├── app/                 화면(파일 하나가 화면 하나, Expo Router)
+│   │   ├── index.tsx        개발용 첫 화면(보호자/시터 고르기)
+│   │   ├── guardian/        보호자 탭 5개
+│   │   └── sitter/          시터 탭 5개
+│   ├── components/          공용 컴포넌트(AppText, Screen, 탭)
+│   ├── theme/               디자인 토큰(tokens.ts는 자동 생성)
+│   └── lib/                 Supabase 연결과 데이터베이스 타입
+├── supabase/
+│   ├── migrations/          데이터베이스 스키마
+│   └── tests/               예약 흐름 테스트
+├── assets/images/           앱 아이콘, 스플래시
+└── scripts/gen-tokens.mjs   디자인 토큰 변환
+```
+
+## 디자인 토큰 업데이트
+
+디자인 시스템이 바뀌면 원본을 가져와 다시 만들어요.
+
+```bash
+git show origin/design:design/system/tokens.json > src/theme/tokens.source.json
+npm run gen:tokens
+```
+
+## 아직 안 된 것과 다음 단계
+
+- **SUIT 글꼴:** 디자인 시스템의 제목 글꼴이에요. 지금은 woff2 파일밖에 없어서 휴대폰에서 못 읽어요. otf 또는 ttf를 받아 넣어야 해요. 그 전까지는 시스템 글꼴을 써요.
+- **Android 적응형 아이콘:** 지금은 정사각형 아이콘 하나를 써요. 마크만 있는 전경 이미지를 따로 만들면 더 깔끔해져요.
+- **앱 식별자:** `com.modudolbom.app`은 임시예요. 스토어에 올리기 전에 회사 도메인에 맞춰 확정해요.
+- **첫 목표:** 실제 휴대폰에서 "로그인 → 예약 요청 → 시터가 대화 열기 → 둘 다 확정"이 돌아가는 것.
+  1. Supabase 프로젝트 연결
+  2. 로그인(카카오, Apple, 네이버)
+  3. 예약 요청 화면(캔버스 1R~3)
+  4. 시터 오늘 탭의 요청 받기(5, 5-1)
+  5. 채팅과 둘 다 확정(4, 6)
+- **데이터베이스에 남은 것:** 확정 후 산책 일정(walks) 만들기, 한쪽만 확정하고 3시간 지나면 풀기, 결제, 확정된 시터에게 산책 당일에만 주소 보여 주기.
