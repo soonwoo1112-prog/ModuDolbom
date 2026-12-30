@@ -17,6 +17,7 @@
 
 ```
 design/
+├── exports/           Claude 밖에서 보는 결과물: 화면 그림, 흐름 지도, 미리보기, 디자인 시스템 한 장
 ├── canvas/            화면 시안 (Claude Design 캔버스). canvas.json에 화면 배치와 제목
 ├── system/            디자인 시스템 사본 (tokens.json, 브랜드북 README, 컴포넌트 16종)
 ├── brand/             로고(마크, 워드마크, 앱 아이콘)와 그리는 스크립트
@@ -37,6 +38,16 @@ assets/photos/         시안에 쓰는 강아지 사진 (창업자가 시터로
 - **로고:** "나란히 걷기" 마크. 이웃, 강아지 발바닥, 웃는 길로 이루어져 있어요. 자세한 내용은 [`design/brand/logo/README.md`](design/brand/logo/README.md).
 - **글꼴:** 제목, 숫자, 워드마크는 SUIT. 본문은 기본 한글 산세리프.
 - **브랜드북과 컴포넌트 미리보기:** Claude Design System 아티팩트(링크는 `DESIGN.md`에 있어요).
+
+## 협업자: 보고 고치기
+
+Claude에 들어가지 않아도 세 가지 결과물을 이 저장소에서 보고 고칠 수 있어요. 처음이면 [`design/exports/README.md`](design/exports/README.md)부터 읽어요. ChatGPT, Codex 같은 AI 도구에 맡길 때는 [`AGENTS.md`](AGENTS.md)를 먼저 읽게 해요.
+
+| 결과물 | 보기 | 고치는 원본 |
+|---|---|---|
+| 화면 흐름 (캔버스) | [`design/exports/screens.md`](design/exports/screens.md)(GitHub에서 바로), `design/exports/flow.html` | `design/canvas/*.dc.html`, `design/canvas/canvas.json` |
+| 앱 미리보기 | `design/exports/preview.html`(내려받아 브라우저로) | 위 캔버스 파일 + `app-preview/src/main.js`(화면 목록) |
+| 디자인 시스템 | `design/exports/design-system.html`, [`design/system/README.md`](design/system/README.md) | `design/system/tokens.json`, [`design/system/components.md`](design/system/components.md), `DESIGN.md` |
 
 ## 앱 미리보기 실행
 
