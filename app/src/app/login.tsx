@@ -156,6 +156,12 @@ export default function Login() {
           <AppText variant="tag" color="fgNeutralSubtle" style={styles.terms}>
             시작하면 서비스 이용약관과 개인정보 처리방침에 동의하게 돼요
           </AppText>
+          {__DEV__ ? (
+            // 개발 중에만 보여요: Supabase Redirect URLs 목록과 비교하는 용도
+            <AppText variant="tag" color="fgNeutralSubtle" style={styles.terms} selectable>
+              개발용 · 로그인 후 돌아올 주소: {authRedirectUrl}
+            </AppText>
+          ) : null}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
