@@ -1,0 +1,69 @@
+# design 브랜치에 올라올 때마다 미리보기, 흐름 지도, 디자인 시스템을 다시 만들어
+# GitHub Pages에 올리고, 바뀐 결과물(design/exports)을 브랜치에도 커밋해요.
+name: Design pages
+
+on:
+  push:
+    branches: [design]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: design-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app-preview/package-lock.json
+
+      - name: Install
+        working-directory: app-preview
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Build preview and exports
+        working-directory: app-preview
+        run: |
+          npm run build
+          npm run export
+
+      - name: Commit refreshed exports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design/exports
+          if git diff --cached --quiet; then
+            echo "exports unchanged"
+          else
+            git commit -m "Refresh design exports"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: design/exports
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

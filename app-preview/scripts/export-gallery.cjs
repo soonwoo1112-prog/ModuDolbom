@@ -27,14 +27,14 @@ async function main() {
     .filter((b) => !b.name.startsWith('Flow-'));
 
   const browser = await chromium.launch();
-  const phone = await (await browser.newContext({ viewport: { width: 390, height: 888 } })).newPage();
+  const phone = await (await browser.newContext({ viewport: { width: 390, height: 888 }, reducedMotion: 'reduce' })).newPage();
   await phone.goto('file://' + DIST);
   await phone.waitForTimeout(600);
   for (const b of boards) {
     const out = path.join(OUT, 'screens', b.name + '.jpg');
     if (b.w === 390 && b.h === 844) {
       await phone.evaluate((n) => { location.hash = '/' + n; }, b.name);
-      await phone.waitForTimeout(450);
+      await phone.waitForTimeout(800);
       await phone.screenshot({ path: out, type: 'jpeg', quality: 82, clip: { x: 0, y: 44, width: 390, height: 844 } });
     } else {
       // 화면이 아닌 큰 보드(상태표, 로고 등)는 보드 HTML만 따로 그려요
@@ -45,7 +45,7 @@ async function main() {
         .map((f) => `<link rel="stylesheet" href="file://${path.join(CANVAS, f)}">`).join('');
       const tmp = path.join(OUT, '.tmp.html');
       fs.writeFileSync(tmp, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><base href="file://${CANVAS}/">${css}<style>body{margin:0}</style></head><body>${m[1]}</body></html>`);
-      const p = await (await browser.newContext({ viewport: { width: b.w, height: b.h } })).newPage();
+      const p = await (await browser.newContext({ viewport: { width: b.w, height: b.h }, reducedMotion: 'reduce' })).newPage();
       await p.goto('file://' + tmp);
       await p.waitForTimeout(500);
       await p.screenshot({ path: out, type: 'jpeg', quality: 82, clip: { x: 0, y: 0, width: b.w, height: b.h } });
@@ -113,6 +113,14 @@ body{margin:0;background:#fff;color:#1d211f;font-family:"SUIT",sans-serif}main{m
 <h2>글자 (SUIT)</h2>${types}
 <h2>간격</h2>${table(t.spacing)}<h2>모서리</h2>${table(t.radius)}<h2>크기</h2>${table(t.size)}${t.motion ? '<h2>움직임</h2>' + table(t.motion) : ''}
 <h2>컴포넌트 미리보기</h2>${comps}</main></body></html>`);
+
+  // 첫 화면(GitHub Pages 주소로 열면 보이는 곳)
+  fs.writeFileSync(path.join(OUT, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모두돌봄 디자인</title>
+<style>body{margin:0;background:#fff;color:#1d211f;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}main{max-width:560px;margin:0 auto;padding:56px 20px}h1{margin:0 0 8px;font-size:30px;line-height:40px}p{margin:0 0 32px;color:#666b68;line-height:24px}a{display:block;padding:20px;margin-bottom:12px;border-radius:16px;box-shadow:inset 0 0 0 1px #e3e5e3;color:inherit;text-decoration:none}a b{display:block;font-size:17px;line-height:24px}a span{display:block;margin-top:4px;color:#666b68;font-size:14px;line-height:20px}small{color:#8a8f8c}</style></head>
+<body><main><h1>모두돌봄 디자인</h1><p>저장소 design 브랜치에서 자동으로 만든 화면이에요. 고치는 법은 저장소의 AGENTS.md와 design/exports/README.md에 있어요.</p>
+<a href="preview.html"><b>앱 미리보기</b><span>휴대폰처럼 눌러 보는 화면. 왼쪽 위 목록에서 화면을 골라요</span></a>
+<a href="flow.html"><b>화면 흐름</b><span>캔버스 페이지처럼 배치하고 화살표로 이은 흐름 지도</span></a>
+<a href="design-system.html"><b>디자인 시스템</b><span>색, 글자, 간격, 모서리, 크기, 움직임과 컴포넌트</span></a></main></body></html>`);
 
   await browser.close();
   console.log(`exports: ${boards.filter((b) => b.img).length} screens, ${pages.length} flow pages`);

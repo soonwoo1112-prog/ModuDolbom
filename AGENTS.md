@@ -37,7 +37,7 @@
 ## 확인과 제출
 
 - 고친 뒤 `cd app-preview && npm install && npm run build`가 되는지 확인해요.
-- 여백과 글자 크기 점검: `node scripts/audit-spacing.cjs`.
-- 결과물 다시 만들기: `node scripts/export-gallery.cjs`.
+- 여백과 글자 크기 점검: `npm run build` 뒤 `npm run audit`.
+- 결과물 다시 만들기: `npm run export`(Playwright 필요). `design`에 합쳐지면 GitHub Actions가 알아서 다시 만들고 Pages에 올려요.
 - 새 브랜치에서 작업하고 `design`으로 PR을 열어요. `main`과 `app` 브랜치는 건드리지 않아요.
 - 비밀번호, 키 같은 비밀 값은 저장소에 넣지 않아요.

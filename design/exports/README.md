@@ -11,20 +11,21 @@
 ## 보는 법
 
 - **GitHub에서:** `screens.md`를 열면 화면 그림이 바로 보여요.
-- **HTML 파일:** GitHub는 HTML을 그려 주지 않아요. 파일을 내려받아(Raw → 저장) 브라우저로 열어요. 저장소 설정에서 GitHub Pages를 `design` 브랜치로 켜면 주소로도 열 수 있어요.
+- **GitHub Pages(추천):** `design` 브랜치에 올라올 때마다 `.github/workflows/design-pages.yml`이 이 폴더를 다시 만들어 Pages 주소에 올려요. 첫 화면에서 미리보기, 흐름 지도, 디자인 시스템을 골라 열어요. 바뀐 결과물은 봇이 `design` 브랜치에도 커밋해요("Refresh design exports").
+- **HTML 파일:** GitHub 화면에서는 HTML이 그려지지 않아요. Pages 주소를 쓰거나, 파일을 내려받아(Raw → 저장) 브라우저로 열어요.
 - **ChatGPT:** GitHub 연결 후 이 저장소의 `design` 브랜치를 고르고, `AGENTS.md`를 먼저 읽게 해요. 그림은 `design/exports/screens/*.jpg`를 첨부하거나 `screens.md`를 읽게 하면 돼요.
 
 ## 고치는 법
 
 1. 원본 파일을 고쳐요(위 표의 오른쪽 칸). 이 폴더의 파일은 다시 만들어지는 결과물이라 직접 고치지 않아요.
-2. 결과물을 다시 만들어요(Node 22, Playwright 필요):
+2. 결과물은 `design`에 합쳐지면 GitHub Actions가 다시 만들어요. 직접 확인하려면(Node 22):
    ```bash
    cd app-preview
    npm install
+   npx playwright install chromium
    npm run build
-   node scripts/export-gallery.cjs
+   npm run export
    ```
-   만들 수 없으면 원본만 고쳐서 올려도 돼요. 다음에 Claude가 다시 만들어요.
 3. 브랜치를 새로 만들어 올리고 `design`으로 PR을 열어요.
 4. Claude 쪽 아티팩트(캔버스, 미리보기, 디자인 시스템)는 저장소가 원본이에요. PR이 합쳐지면 Claude가 저장소 내용을 아티팩트에 다시 올려요. 아티팩트에서 직접 고친 내용은 Claude가 먼저 저장소로 내려받아 PR과 겹치지 않게 맞춰요.
 
