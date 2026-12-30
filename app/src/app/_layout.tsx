@@ -1,17 +1,32 @@
 import 'react-native-url-polyfill/auto';
 
+import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { ActivityIndicator, useColorScheme, View } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { colors } from '@/theme';
+import { colors, FONT_FILES } from '@/theme';
+
+// SUIT 글꼴을 다 불러올 때까지 스플래시 화면을 그대로 둬요
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const scheme = useColorScheme();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const c = scheme === 'dark' ? colors.dark : colors.light;
+  const [fontsLoaded, fontError] = useFonts(FONT_FILES);
+  const fontsDone = fontsLoaded || !!fontError;
+
+  useEffect(() => {
+    if (fontsDone) SplashScreen.hide();
+  }, [fontsDone]);
+
+  // 글꼴을 못 불러와도(fontError) 기기 글꼴로 계속 열어요
+  if (!fontsDone) return null;
 
   return (
     <ThemeProvider

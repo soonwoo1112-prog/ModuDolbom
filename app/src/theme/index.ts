@@ -1,9 +1,12 @@
-import { Platform, useColorScheme, type TextStyle } from 'react-native';
+import { useColorScheme, type TextStyle } from 'react-native';
+
+import { fontForWeight } from './fonts';
 
 import { colors, typography, type ColorName, type TypographyName } from './tokens';
 
 export { colors, radius, size, spacing, typography } from './tokens';
 export type { ColorName, TypographyName } from './tokens';
+export { FONT_FILES, fontForWeight } from './fonts';
 
 export type Palette = { [K in ColorName]: string };
 
@@ -13,25 +16,14 @@ export function useColors(): Palette {
   return scheme === 'dark' ? colors.dark : colors.light;
 }
 
-/**
- * 글꼴.
- * 디자인 시스템은 제목·숫자에 SUIT(display), 본문에 기본 한글 산세리프(sans)를 써요.
- * SUIT는 아직 앱에 넣지 않았어요(woff2라 휴대폰에서 못 읽어요. otf/ttf로 넣을 예정).
- * 그 전까지는 둘 다 시스템 글꼴을 써요.
- */
-const families = {
-  display: Platform.select({ web: '"SUIT", system-ui, sans-serif', default: undefined }),
-  sans: Platform.select({ web: 'system-ui, sans-serif', default: undefined }),
-} as const;
-
 /** 디자인 시스템 글자 스타일을 React Native 스타일로. 예: textStyle('screenTitle') */
 export function textStyle(name: TypographyName): TextStyle {
   const t = typography[name];
   return {
-    fontFamily: families[t.family],
+    // 굵기는 글꼴 파일로 정해요(fonts.ts). fontWeight를 같이 주면 iOS가 한 번 더 굵게 그려서 빼요.
+    fontFamily: fontForWeight(t.fontWeight),
     fontSize: t.fontSize,
     lineHeight: t.lineHeight,
-    fontWeight: t.fontWeight,
     letterSpacing: t.letterSpacing,
   };
 }

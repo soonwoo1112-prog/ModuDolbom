@@ -24,7 +24,10 @@ export function RoleTabs({ tabs }: { tabs: TabSpec[] }) {
       tintColor={c.fgBrand}
       backgroundColor={c.bgLayerDefault}
       iconColor={{ default: c.fgNeutralSubtle, selected: c.fgBrand }}
-      labelStyle={{ default: { color: c.fgNeutralSubtle }, selected: { color: c.fgBrand } }}>
+      labelStyle={{
+        default: { color: c.fgNeutralSubtle, fontFamily: 'SUIT-Medium' },
+        selected: { color: c.fgBrand, fontFamily: 'SUIT-Bold' },
+      }}>
       {tabs.map((tab) => (
         <NativeTabs.Trigger key={tab.name} name={tab.name}>
           <NativeTabs.Trigger.Label>{tab.label}</NativeTabs.Trigger.Label>
