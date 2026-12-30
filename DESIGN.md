@@ -21,26 +21,31 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
   --bg-brand-solid: oklch(50% 0.13 152);  --bg-brand-weak: oklch(96.5% 0.025 152);  --fg-brand: oklch(46% 0.12 152);  --fg-on-brand-solid: oklch(100% 0 150);
   --bg-neutral-solid: oklch(25% 0.01 150);  --fg-critical: oklch(50% 0.19 27);  --fg-informative: oklch(50% 0.16 250);
   --stroke-neutral-subtle: oklch(92% 0.004 150);  --stroke-neutral-solid: oklch(60% 0.006 150);  --stroke-focus-ring: oklch(52% 0.16 250);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
-  --x1: 4px; --x2: 8px; --x3: 12px; --x4: 16px; --x5: 20px; --x6: 24px; --x14: 56px;
+  --font-sans: "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --x1: 4px; --x2: 8px; --x3: 12px; --x4: 16px; --x5: 20px; --x6: 24px; --x8: 32px; --x10: 40px; --x14: 56px;
+  --gutter: 20px; --stack-title: 8px; --stack-section: 32px; --cta-gap: 12px;
   --r2: 8px; --r3: 12px; --r4: 16px; --full: 9999px;
-  --button-medium: 40px; --button-large: 52px; --input-large: 52px; --top-navigation: 56px; --bottom-navigation: 56px;
+  --button-medium: 40px; --button-large: 56px; --input-large: 52px; --top-navigation: 56px; --bottom-navigation: 56px;
 }
 ```
-38 colour tokens in two themes; every text pair holds 4.5:1 and every control border and focus ring 3:1 in both. Forest green marks only the one primary action per screen, the 같은 아파트 badge and the checked checkbox; a selected list row is a neutral surface step (`bg-neutral-weak`); everything else is neutral. Type is the platform sans in 400/500/700 on SEED's t1–t10 scale, used through semantic styles: `screen-title` t8 Bold (700, never 800), `section-title` t6 Bold, `list-title` t5 Medium, `body` t5, `label` t4 Medium, `detail` t3, `tag` t2, `figure` t9 Bold.
+38 colour tokens in two themes; every text pair holds 4.5:1 and every control border and focus ring 3:1 in both. Forest green marks only the one primary action per screen, the 같은 아파트 badge and the checked checkbox; a selected card or row is neutral (2px `fg-neutral` border and a black tick); everything else is neutral. Type is SUIT for all text (since 2026-12-30) in 400/500/600/700, with 800 only for the login and completion line, used through semantic styles: `hero-title` 30/40 800, `screen-title` 26/36 700, `section-title` 20/28 700, `card-title` 17/24 700, `button-large` 17/24 600, `list-title` 16/22 600, `body` 16/24, `label` 14/20 500, `detail` 13/19, `tag` 12/16 500, `figure` 34/42 700. Ten sizes in all; 15px and 18px are not in the scale.
 
 ## Controls
-- Primary: `bg-brand-solid` flat fill · `r2` at Medium 40px, `r3` at Large 52px (full-width bottom CTA) · white label, Bold.
+- Primary: `bg-brand-solid` flat fill · `r3` at Medium 40px, `r4` at Large 56px (full-width bottom CTA) · white label, SemiBold 17px.
 - Secondary: Neutral Solid (`bg-neutral-solid`), Neutral Weak (`bg-neutral-weak`, the default), Neutral Outline, Ghost · same radius and heights.
-- Pressed: the pressed colour token plus a 2px shrink on basis max(height, width/4, 24); neighbours never move.
-- Selected state: `bg-neutral-solid` fill or bold `fg-neutral`, never colour alone; checkbox is the one brand-filled control.
+- Pressed: the pressed colour token plus a scale of 0.97 (0.98 over 200px wide) for 120ms; never opacity; neighbours never move.
+- Selected state: a 2px `fg-neutral` border and a tick (black circle, white check), or a `bg-neutral-solid` fill for chips; never colour alone, never green; the checkbox is the one brand-filled control.
+- While something is still to choose, the bottom button's place says what to do in a neutral fill instead of showing a greyed-out button; once chosen it turns green and names the answer ("보리와 산책 맡기기").
+- One left edge: every screen's title, body, list text, inputs and buttons start at the 20px gutter.
+- Icons are Lucide line icons at 24px (`design/system/icons/`); typed glyphs (‹ ✓ +) are never used as icons.
+- Per-component sizes, states and spacing for the app: `design/system/components.md`.
 - Every data region draws loading (Skeleton), empty and error (Result Section) and full.
 - Type sizes and line heights are written in rem (16px = 1rem), never px, so the system text size setting scales them; the app build maps them to Dynamic Type and Android font scale.
 - Touch targets are at least 44px; the profile opens from a row's photo, the rest of the row selects.
 
 ## Motion
 - No overshoot springs: lenses, checks and taps settle on `--ease-out-expo` without bouncing past their size.
-- Character: brisk; colour 150ms on `--ease-easing`, press 150ms on `--ease-enter`; screen transitions only above 200ms; under reduced motion the shrink and shimmer stop.
+- Character: brisk; press 120ms, a selection mark 180ms, things that arrive 280ms rising 12px on `--ease-out-expo`; screen transitions follow the platform; a step that advances on tap shows the selection for 180ms first; under reduced motion the shrink, rise and shimmer stop and only colour changes. Light haptics on select and on completion.
 
 ## Feed posts (decided by blind test, 2026-11-09)
 - A post keeps the shape of what it holds: a walk post leads with a 4:3 photo, then one fact line (dog name in Bold, then duration, distance, place), then the text; a guardian's note leads with the text and a smaller square photo; a short post sits as a thumbnail beside its text.
@@ -69,7 +74,7 @@ The owner finds the current screens unconvincing overall and wants the next pass
 
 ## Brand (decided 2026-11-09)
 - Logo: the side-by-side mark (a neighbour, a paw, a smiling path); files and rules in `design/brand/logo/README.md`.
-- Display type: SUIT (OFL) for headings, numbers and the wordmark, chosen for its rounder, friendlier figures and wide weight range; body text stays a plain Korean sans until the app's type tokens are switched.
+- Type: SUIT (OFL) for every text style since 2026-12-30 (the app switched first, the tokens followed). Chosen for its rounder, friendlier figures and wide weight range. Multi-line Korean text sits at 1.5 times its size; one-line titles and buttons at about 1.4.
 - Research behind the system: `design/system-research.md`.
 
 ## Departures from the Hallmark floor, by the owner's SEED request
@@ -79,3 +84,9 @@ The owner finds the current screens unconvincing overall and wants the next pass
 
 ## Exports
 `design/tokens.css` and `design/base.css` in this project; `design/system/` is a copy of the Design System artifact's files (tokens.json, README.md brand book, bundle.css, SUIT font, 16 component previews and guidelines, cover), last synced 2026-11-11 with every decision above.
+
+## Release bar (2026-12-30)
+- The standard every screen must pass, the comparison with Toss, Karrot and KREAM, and the measured audit of the canvas (18 type sizes, 40 off-grid spacings, mixed 16/20px left edges) are in `design/system/quality-bar.md`; `app-preview/scripts/audit-spacing.cjs` repeats the measurement.
+- A dog without a photo is drawn as a line dog face in that dog's own tint (sand, moss, sky or peach, chosen from its id so it never changes); initials are only for people.
+- Our own patterns, kept on purpose: the dog comes first on every surface, answers stack above the question, the bottom button says the next thing to do, the smiling path is the one ornament, and trust is spoken as distance and building (같은 아파트 103동, 120m) before ratings.
+- Social grows in four ways: today's walked dogs in the neighbourhood on top, following dogs rather than people, a weekly walk stamp per dog, reactions in dog words (꼬리 흔들기, 같이 걷고 싶어요); plus a lost-dog alert to the whole neighbourhood.

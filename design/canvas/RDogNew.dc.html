@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>강아지 등록</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="modudolbom.css">
+<link rel="stylesheet" href="r.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="r">
+<div class="r-sb" aria-hidden="true"></div>
+<header class="r-nav"><a class="r-nav__btn" href="RHome.dc.html" aria-label="뒤로 가기"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></a><h1 class="r-nav__title">강아지 등록</h1><span class="r-nav__step"></span></header>
+<main class="r-main" style="padding-top: 8px;">
+<div class="r-photo"><span class="r-noph r-noph--sand"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 16.25h1.5L12 17z" /><path d="M16 14v.5" /><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" /><path d="M8 14v.5" /><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" /></svg></span><span class="r-cam" aria-hidden="true"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span></div>
+<button class="r-photo-btn" type="button">사진 넣기</button>
+<div class="r-field"><label class="r-label" for="dn">이름</label><input class="r-input r-input--focus" id="dn" value="{{name}}" onChange="{{typeName}}" placeholder="예: 보리" maxlength="20"></div>
+<div class="r-seg-wrap" style="margin-top: 24px;"><span class="r-label">몸 크기</span><div class="r-seg" role="radiogroup" aria-label="몸 크기"><sc-for list="{{sizes}}" as="s" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{s.on}}" onClick="{{s.pick}}"><b>{{s.label}}</b><small>{{s.note}}</small></button></sc-for></div><span class="r-help">크기에 맞는 시터를 찾을 때 써요</span></div>
+<div class="r-field" style="margin-top: 24px;"><label class="r-label" for="db">견종<em>선택</em></label><input class="r-input" id="db" placeholder="예: 진돗개 믹스"></div>
+<div class="r-field"><label class="r-label" for="dy">태어난 해<em>선택</em></label><input class="r-input r-input--error" id="dy" value="2031" inputmode="numeric"><span class="r-help r-help--error"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>1990년부터 2026년 사이로 적어 주세요</span></div>
+<div class="r-field"><label class="r-label" for="dt">산책할 때 알아 두세요<em>선택</em></label><textarea class="r-input r-input--area" id="dt" placeholder="예: 길에 떨어진 음식을 주워 먹으려고 해요"></textarea></div>
+</main>
+<div class="r-cta r-cta--line"><sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><a class="r-btn r-btn--brand" href="RHome.dc.html">{{cta}}</a></sc-if><sc-if value="{{notReady}}" hint-placeholder-val="{{ false }}"><div class="r-btn r-btn--guide" role="text">{{guide}}</div></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { name: '콩이', size: 'small' }; }
+  renderVals() {
+    const s = this.state; const n = s.name.trim();
+    const S = [['small', '소형', '10kg 미만'], ['medium', '중형', '10~25kg'], ['large', '대형', '25kg 이상']];
+    return { name: s.name, typeName: (e) => this.setState({ name: e.target.value }),
+      sizes: S.map(([id, l, note]) => ({ label: l, note: note, on: s.size === id, pick: () => this.setState({ size: id }) })),
+      ready: !!n && !!s.size, notReady: !n || !s.size, guide: !n ? '이름을 적어 주세요' : '몸 크기를 골라 주세요', cta: n + ' 등록하기' };
+  }
+}
+</script>
+</body>
+</html>

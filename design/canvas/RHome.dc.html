@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>예약 홈: 강아지 고르기</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="modudolbom.css">
+<link rel="stylesheet" href="r.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="r">
+<div class="r-sb" aria-hidden="true"></div>
+<header class="r-nav r-nav--home"><button class="r-place" type="button" aria-label="동네 바꾸기, 지금 역삼동"><img src="img/logo/mark.svg" alt="모두돌봄">역삼동<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button><a class="r-nav__btn" href="RHome.dc.html" aria-label="알림"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></a></header>
+<main class="r-main">
+<h2 class="r-title">누구를 산책시킬까요?</h2>
+<div class="r-gap" style="height: 24px;"></div>
+<div class="r-dogs" role="group" aria-label="산책할 강아지">
+<button class="r-dog" type="button" aria-pressed="{{bori}}" onClick="{{tBori}}"><span class="r-dog__ph"><img src="img/bori.jpg" alt="" style="object-position: center 30%;"><span class="r-tick" aria-hidden="true"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></span><span class="r-dog__name">보리</span><span class="r-dog__meta">진돗개 믹스, 중형</span></button>
+<button class="r-dog" type="button" aria-pressed="{{kong}}" onClick="{{tKong}}" aria-label="콩이, 푸들 믹스, 소형. 사진 없음"><span class="r-dog__ph"><span class="r-noph r-noph--moss"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 16.25h1.5L12 17z" /><path d="M16 14v.5" /><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" /><path d="M8 14v.5" /><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" /></svg></span><span class="r-tick" aria-hidden="true"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><span class="r-cam" aria-hidden="true"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span></span><span class="r-dog__name">콩이</span><span class="r-dog__meta">푸들 믹스, 소형</span></button>
+<a class="r-dog" href="RDogNew.dc.html"><span class="r-dog__ph"><span class="r-add"><span><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></span></span><span class="r-dog__name">강아지 등록하기</span><span class="r-dog__meta">이름과 크기면 돼요</span></a>
+</div>
+<sc-if value="{{two}}" hint-placeholder-val="{{ false }}"><p class="r-hint">두 마리를 같이 맡기면 한 마리 몫의 절반만 더 내요</p></sc-if>
+<a class="r-self" href="RHome.dc.html"><span class="r-card__ico" style="width: 40px; height: 40px;"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /><path d="M16 17h4" /><path d="M4 13h4" /></svg></span><span class="r-self__text"><b>직접 산책 나가기</b><small>내가 걸은 길도 기록으로 남겨요</small></span><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a>
+</main>
+<div class="r-cta" style="padding-bottom: 12px;"><sc-if value="{{any}}" hint-placeholder-val="{{ true }}"><a class="r-btn r-btn--brand" href="RHomeLength.dc.html">{{cta}}</a></sc-if><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div class="r-btn r-btn--guide" role="text">산책할 강아지를 골라 주세요</div></sc-if></div>
+<nav class="r-tabbar" aria-label="보호자 메뉴"><a class="r-tab" href="RHome.dc.html" aria-current="page"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="20" cy="16" r="2" /><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></svg>예약</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>채팅</a><a class="r-tab" href="RSocial.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>소셜</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>캘린더</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>더보기</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { bori: true, kong: false }; }
+  renderVals() {
+    const s = this.state; const names = [s.bori ? '보리' : null, s.kong ? '콩이' : null].filter(Boolean);
+    const last = names[names.length - 1] || '';
+    const code = last ? last.charCodeAt(last.length - 1) - 44032 : 0;
+    const josa = code >= 0 && code % 28 ? '과' : '와';
+    return { bori: s.bori, kong: s.kong, tBori: () => this.setState({ bori: !s.bori }), tKong: () => this.setState({ kong: !s.kong }),
+      any: names.length > 0, none: names.length === 0, two: names.length === 2, cta: names.join(', ') + josa + ' 산책 맡기기' };
+  }
+}
+</script>
+</body>
+</html>

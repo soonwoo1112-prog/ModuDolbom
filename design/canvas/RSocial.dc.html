@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>소셜: 오늘 우리 동네</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="modudolbom.css">
+<link rel="stylesheet" href="r.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="r">
+<div class="r-sb" aria-hidden="true"></div>
+<header class="r-nav r-nav--home"><h1 class="r-place" style="cursor: default;">소셜</h1><a class="r-nav__btn" href="RSocial.dc.html" aria-label="글쓰기"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></a></header>
+<main style="flex: 1; overflow-y: auto; padding: 4px 0 24px;">
+<div class="r-chips" role="group" aria-label="보기"><sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button class="r-chip" type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div style="height: 24px;"></div>
+<h2 class="r-h2">오늘 역삼동<small>12마리가 걸었어요</small></h2>
+<div class="r-today">
+<a href="RSocialDog.dc.html"><span class="r-today__ph r-today__ph--walking"><img src="img/bori.jpg" alt="" style="object-position: center 30%;"></span><span>보리</span><small>걷는 중</small></a>
+<a href="RSocialDog.dc.html"><span class="r-today__ph r-today__ph--done"><img src="img/gureum.jpg" alt=""></span><span>구름</span><small>40분</small></a>
+<a href="RSocialDog.dc.html"><span class="r-today__ph r-today__ph--done"><img src="img/dubu.jpg" alt=""></span><span>두부</span><small>30분</small></a>
+<a href="RSocialDog.dc.html"><span class="r-today__ph r-today__ph--done"><span class="r-noph r-noph--sky"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 16.25h1.5L12 17z" /><path d="M16 14v.5" /><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" /><path d="M8 14v.5" /><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" /></svg></span></span><span>망고</span><small>20분</small></a>
+<a href="RSocialDog.dc.html"><span class="r-today__ph r-today__ph--done"><img src="img/kong.jpg" alt=""></span><span>콩이</span><small>30분</small></a>
+</div>
+<div style="height: 24px;"></div><div class="r-band"></div><div style="height: 8px;"></div>
+<article class="r-post">
+<div class="r-post__head"><img src="img/gureum.jpg" alt=""><span class="r-post__who"><b>구름</b><small>김하늘 시터와 · 같은 아파트 · 40분 전</small></span><button class="r-follow" type="button" aria-pressed="{{fol}}" onClick="{{tFol}}">{{folLabel}}</button></div>
+<div class="r-post__photo"><img src="img/gureum.jpg" alt="구름이 꽃 골목에서 쉬는 사진" style="object-position: center 65%;"><span class="r-post__route"><svg viewBox="0 0 28 14" fill="none" aria-hidden="true"><path d="M2 3a12 10 0 0 0 24 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>40분 · 2.1km · 꽃 골목</span></div>
+<p class="r-post__text">바람 부는 날이라 귀가 날려서 자꾸 멈춰 섰어요</p>
+<div class="r-post__acts"><button class="r-act" type="button" aria-pressed="{{wag}}" onClick="{{tWag}}"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>꼬리 흔들기 {{wagN}}</button><button class="r-act" type="button"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>3</button><button class="r-act r-act--push" type="button"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>같이 걷고 싶어요</button></div>
+</article>
+<div class="r-band"></div><div style="height: 8px;"></div>
+<article class="r-post">
+<div class="r-post__head"><img src="img/dubu.jpg" alt=""><span class="r-post__who"><b>두부</b><small>보호자와 · 1시간 전</small></span><button class="r-follow" type="button" aria-pressed="true">단골</button></div>
+<div class="r-post__photo"><img src="img/dubu.jpg" alt="두부 산책 사진"></div>
+</article>
+</main>
+<nav class="r-tabbar" aria-label="보호자 메뉴"><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="20" cy="16" r="2" /><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></svg>예약</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>채팅</a><a class="r-tab" href="RSocial.dc.html" aria-current="page"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>소셜</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>캘린더</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>더보기</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { chip: 0, fol: false, wag: false }; }
+  renderVals() {
+    const s = this.state;
+    return { chips: ['전체', '우리 아파트', '단골 강아지'].map((l, i) => ({ label: l, on: s.chip === i, pick: () => this.setState({ chip: i }) })),
+      fol: s.fol, tFol: () => this.setState({ fol: !s.fol }), folLabel: s.fol ? '단골' : '단골 하기',
+      wag: s.wag, tWag: () => this.setState({ wag: !s.wag }), wagN: s.wag ? 13 : 12 };
+  }
+}
+</script>
+</body>
+</html>

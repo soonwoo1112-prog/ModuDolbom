@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>예약 홈: 산책 길이</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="modudolbom.css">
+<link rel="stylesheet" href="r.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="r">
+<div class="r-sb" aria-hidden="true"></div>
+<header class="r-nav r-nav--home"><button class="r-place" type="button" aria-label="동네 바꾸기, 지금 역삼동"><img src="img/logo/mark.svg" alt="모두돌봄">역삼동<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button><a class="r-nav__btn" href="RHome.dc.html" aria-label="알림"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></a></header>
+<main class="r-main">
+<ul class="r-answers" aria-label="고른 답"><li><a class="r-answer" href="RHome.dc.html" aria-label="강아지 바꾸기, 지금 보리"><small>강아지</small><b>보리</b><span>바꾸기</span></a></li></ul>
+<h2 class="r-title">얼마나 걸을까요?</h2>
+<p class="r-sub">길이에 따라 가격이 달라져요. 시터마다 가격은 시터를 고를 때 보여 드려요</p>
+<div class="r-gap"></div>
+<div class="r-rows" role="radiogroup" aria-label="산책 길이">
+<sc-for list="{{lens}}" as="l" hint-placeholder-count="3"><button class="r-row" type="button" role="radio" aria-checked="{{l.on}}" onClick="{{l.pick}}"><span class="r-row__val">{{l.v}}</span><span class="r-row__note">{{l.note}}</span><span class="r-tick" aria-hidden="true"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></button></sc-for>
+</div>
+<p class="r-hint" style="margin-top: 16px;">고르면 0.2초 뒤에 날짜 질문으로 넘어가요</p>
+</main>
+<nav class="r-tabbar" aria-label="보호자 메뉴"><a class="r-tab" href="RHome.dc.html" aria-current="page"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="20" cy="16" r="2" /><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></svg>예약</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>채팅</a><a class="r-tab" href="RSocial.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>소셜</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>캘린더</a><a class="r-tab" href="RHome.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>더보기</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { len: 60 }; }
+  renderVals() {
+    const L = [[30, '짧게 동네 한 바퀴'], [60, '공원까지 다녀오기'], [90, '넉넉하게 오래']];
+    return { lens: L.map(([m, n]) => ({ v: m + '분', note: n, on: this.state.len === m, pick: () => this.setState({ len: m }) })) };
+  }
+}
+</script>
+</body>
+</html>

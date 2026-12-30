@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>실종 알림</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="modudolbom.css">
+<link rel="stylesheet" href="r.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="r">
+<div class="r-sb" aria-hidden="true"></div>
+<header class="r-nav"><a class="r-nav__btn" href="RSocial.dc.html" aria-label="뒤로 가기"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></a><h1 class="r-nav__title">실종 알림</h1><span class="r-nav__step"></span></header>
+<main style="flex: 1; overflow-y: auto; padding: 4px 0 24px;">
+<div class="r-lost">
+<div class="r-lost__band"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>역삼동 이웃 모두에게 보낸 알림이에요</div>
+<img src="img/kong.jpg" alt="콩이 사진">
+<div class="r-lost__body"><b>콩이를 찾고 있어요</b><span>하얀 털에 갈색 귀, 빨간 목줄을 하고 있어요. 이름을 부르면 와요</span>
+<dl class="r-facts"><dt>마지막 위치</dt><dd>역삼공원 놀이터 옆</dd><dt>시간</dt><dd class="md-num">오늘 오후 2:10</dd><dt>크기</dt><dd>소형, 4kg</dd></dl></div>
+</div>
+<p class="r-hint" style="padding: 0 20px; margin-top: 16px;">본 곳을 알려 주시면 콩이네 보호자에게만 바로 전해요. 전화번호는 안심번호로 연결돼요</p>
+</main>
+<div class="r-cta r-cta--line"><a class="r-btn r-btn--brand" href="RSocial.dc.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>봤어요, 본 곳 알리기</a><a class="r-btn r-btn--neutral" href="RSocial.dc.html">보호자에게 전화하기</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

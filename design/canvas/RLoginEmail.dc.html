@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이메일로 시작하기</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="modudolbom.css">
+<link rel="stylesheet" href="r.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div class="r">
+<div class="r-sb" aria-hidden="true"></div>
+<header class="r-nav"><a class="r-nav__btn" href="RLogin.dc.html" aria-label="뒤로 가기"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></a><h1 class="r-nav__title"></h1><span class="r-nav__step"></span></header>
+<main class="r-main">
+<h2 class="r-title">이메일을 알려 주세요</h2>
+<p class="r-sub">로그인 링크를 보내 드려요. 비밀번호는 없어요</p>
+<div class="r-gap"></div>
+<div class="r-field"><label class="r-label" for="em">이메일</label><input class="r-input r-input--focus" id="em" value="{{email}}" onChange="{{type}}" placeholder="name@example.com" inputmode="email"><span class="r-help">처음이면 이 메일로 가입돼요</span></div>
+</main>
+<div class="r-cta" style="padding-bottom: 12px;"><sc-if value="{{ok}}" hint-placeholder-val="{{ true }}"><a class="r-btn r-btn--brand" href="RLoginSent.dc.html">로그인 링크 받기</a></sc-if><sc-if value="{{notOk}}" hint-placeholder-val="{{ false }}"><div class="r-btn r-btn--guide" role="text">이메일을 적어 주세요</div></sc-if></div>
+<div class="r-kbd" aria-hidden="true">키보드</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { email: 'haneul@example.com' }; }
+  renderVals() {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.email);
+    return { email: this.state.email, type: (e) => this.setState({ email: e.target.value }), ok: ok, notOk: !ok };
+  }
+}
+</script>
+</body>
+</html>

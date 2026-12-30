@@ -804,6 +804,112 @@
       "h": 2188,
       "title": "연결선: 6. 시터: 아래 탭과 더보기",
       "page": "p3"
+    },
+    "RLogin.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-1. 로그인 (출시안)",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RLoginEmail.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-1a. 로그인: 이메일",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RLoginSent.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-1b. 로그인: 메일 보냄",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RRole.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-2. 역할 고르기",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RHome.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-3. 예약 홈: 강아지 고르기",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RHomeLength.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-3a. 예약 홈: 산책 길이",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RDogNew.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "R-4. 강아지 등록",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RSocial.dc.html": {
+      "x": 0,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "R-5. 소셜: 오늘 우리 동네",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RSocialDog.dc.html": {
+      "x": 470,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "R-5a. 소셜: 강아지 기록과 산책 도장",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RLostDog.dc.html": {
+      "x": 940,
+      "y": 1244,
+      "w": 390,
+      "h": 844,
+      "title": "R-5b. 실종 알림",
+      "is_interactive": true,
+      "page": "p4"
+    },
+    "RDogPlaceholder.dc.html": {
+      "x": 1410,
+      "y": 1244,
+      "w": 880,
+      "h": 1180,
+      "title": "R-6. 사진 없는 강아지 (결정)",
+      "page": "p4"
+    },
+    "RComponents.dc.html": {
+      "x": 0,
+      "y": 2788,
+      "w": 1340,
+      "h": 1160,
+      "title": "R-7. 컴포넌트 상태 (components.md)",
+      "page": "p4"
     }
   },
   "createdOnFiles": {
@@ -821,7 +927,7 @@
   ],
   "launch": {
     "view": "canvas",
-    "page": "p3"
+    "page": "p4"
   },
   "noteOrder": [
     "p3-start",
@@ -832,7 +938,10 @@
     "p3-stabs",
     "p3-states",
     "p3-old",
-    "p1-moved"
+    "p1-moved",
+    "p4-a",
+    "p4-b",
+    "p4-c"
   ],
   "notes": {
     "p3-start": {
@@ -915,6 +1024,33 @@
       "fill": "green",
       "text": "이 페이지의 화면은 모두 페이지 3으로 옮겼어요. 흐름 순서대로 놓고 화살표로 이었어요.",
       "page": "p1"
+    },
+    "p4-a": {
+      "kind": "title1",
+      "maxW": 3200,
+      "text": "출시 다듬기: 로그인, 역할, 예약 홈, 강아지 등록 (tokens v4, SUIT)",
+      "w": 240,
+      "x": 0,
+      "y": -330,
+      "page": "p4"
+    },
+    "p4-b": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "소셜 키우기와 사진 없는 강아지",
+      "w": 240,
+      "x": 0,
+      "y": 914,
+      "page": "p4"
+    },
+    "p4-c": {
+      "kind": "title1",
+      "maxW": 1340,
+      "text": "컴포넌트 상태",
+      "w": 240,
+      "x": 0,
+      "y": 2458,
+      "page": "p4"
     }
   },
   "order": [
@@ -1007,7 +1143,19 @@
     "Settings.dc.html",
     "SettingsNotify.dc.html",
     "Support.dc.html",
-    "MainR-s578.dc.html"
+    "MainR-s578.dc.html",
+    "RLogin.dc.html",
+    "RLoginEmail.dc.html",
+    "RLoginSent.dc.html",
+    "RRole.dc.html",
+    "RHome.dc.html",
+    "RHomeLength.dc.html",
+    "RDogNew.dc.html",
+    "RSocial.dc.html",
+    "RSocialDog.dc.html",
+    "RLostDog.dc.html",
+    "RDogPlaceholder.dc.html",
+    "RComponents.dc.html"
   ],
   "pages": [
     {
@@ -1021,6 +1169,10 @@
     {
       "id": "p3",
       "name": "페이지 3 · 흐름 정리"
+    },
+    {
+      "id": "p4",
+      "name": "페이지 4 · 출시 다듬기"
     }
   ],
   "title": "모두돌봄 예약 흐름"
