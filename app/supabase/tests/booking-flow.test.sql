@@ -50,6 +50,14 @@ insert into profiles (id, display_name, is_sitter) values (auth.uid(), '최동�
 insert into sitter_profiles (user_id, price_60) values (auth.uid(), 19000);
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000f', false);
 insert into profiles (id, display_name) values (auth.uid(), '남남');
+-- 가입 화면은 다시 눌러도 안전하게 저장해요: 프로필은 덮어쓰고, 시터 신청은 이미 있으면 그대로
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000b1', false);
+insert into profiles (id, display_name, is_guardian, is_sitter) values (auth.uid(), '이산책', false, true)
+  on conflict (id) do update set display_name = excluded.display_name, is_guardian = excluded.is_guardian, is_sitter = excluded.is_sitter;
+insert into sitter_profiles (user_id) values (auth.uid()) on conflict (user_id) do nothing;
+select test.expect((select price_60 = 20000 from sitter_profiles where user_id = auth.uid()),
+  '가입을 다시 저장해도 시터 정보(가격)가 지워지지 않는다');
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000f', false);
 select test.expect_error($$insert into profiles (id, display_name) values ('00000000-0000-0000-0000-0000000000b1', '사칭')$$,
   '남의 프로필을 만들 수 없다');
 

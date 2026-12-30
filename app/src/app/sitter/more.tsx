@@ -1,9 +1,11 @@
+import { AccountCard } from '@/components/AccountCard';
 import { Planned } from '@/components/Planned';
 import { Screen } from '@/components/Screen';
 
 export default function SitterMore() {
   return (
     <Screen title="더보기">
+      <AccountCard />
       <Planned
         canvas="15, 15-1~15-4, 2-2"
         items={[

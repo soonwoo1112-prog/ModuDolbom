@@ -42,7 +42,8 @@ function oklchToHex(value) {
   );
 }
 
-const camel = (name) => name.replace(/[-_](\w)/g, (_, c) => c.toUpperCase());
+// 하이픈만 낙타 표기로 바꿔요. 밑줄은 소수점 뜻이라(x1_5 = 1.5배) 그대로 둬요.
+const camel = (name) => name.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 const px = (v) => Number(String(v).replace('px', ''));
 
 const light = {};

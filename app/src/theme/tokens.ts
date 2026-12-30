@@ -264,13 +264,13 @@ export const typography = {
 export type TypographyName = keyof typeof typography;
 
 export const spacing = {
-  "x05": 2,
+  "x0_5": 2,
   "x1": 4,
-  "x15": 6,
+  "x1_5": 6,
   "x2": 8,
-  "x25": 10,
+  "x2_5": 10,
   "x3": 12,
-  "x35": 14,
+  "x3_5": 14,
   "x4": 16,
   "x5": 20,
   "x6": 24,
@@ -281,7 +281,7 @@ export const spacing = {
 
 export const radius = {
   "r1": 4,
-  "r15": 6,
+  "r1_5": 6,
   "r2": 8,
   "r3": 12,
   "r4": 16,
