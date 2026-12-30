@@ -44,12 +44,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --quiet origin design
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/design)" ]; then
+            # 다시 돌린 예전 실행이면 브랜치가 이미 앞서 있어요. 커밋은 건너뛰고 Pages만 올려요.
+            echo "design moved on since this run started; not committing exports"
+            exit 0
+          fi
           git add design/exports
           if git diff --cached --quiet; then
             echo "exports unchanged"
           else
             git commit -m "Refresh design exports"
-            git push
+            git push || echo "push rejected; Pages still deploys this build"
           fi
 
       - uses: actions/configure-pages@v5
