@@ -121,4 +121,8 @@ select test.expect_error($$select confirm_booking('00000000-0000-0000-0000-00000
 select test.expect((select count(*) from bookings) = 1, '보호자는 자기 예약을 본다');
 
 
+select test.expect(not has_function_privilege('anon', 'private.is_target_participant(uuid)', 'execute')
+  and not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                  where n.nspname = 'public' and p.proname like 'is\_%'),
+  '정책용 확인 함수는 API에 노출되지 않는다(private 스키마, 로그인 안 한 사람 실행 불가)');
 select test.expect(true, '모든 예약 흐름 테스트 통과');
