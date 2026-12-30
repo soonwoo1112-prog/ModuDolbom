@@ -32,7 +32,7 @@ npx expo start
 
 1. [supabase.com](https://supabase.com)에서 프로젝트를 만들어요. 지역은 **Seoul(ap-northeast-2)**.
 2. `.env.example`을 `.env`로 복사하고, Settings > API Keys의 **Project URL**과 **Publishable key**를 넣어요. `.env`는 커밋하지 않아요.
-3. 데이터베이스 만들기: SQL Editor에 `supabase/migrations/` 파일을 순서대로 붙여 넣고 실행해요. (Supabase CLI를 쓰면 `npx supabase link` 후 `npx supabase db push`)
+3. 데이터베이스 만들기: **Modudolbom 프로젝트에는 2026-12-30에 적용했어요**(변경 기록 `20261230071822_core`). 새 프로젝트라면 `supabase/migrations/` 파일을 순서대로 적용해요.
 4. 타입 다시 만들기: `npx supabase gen types typescript --project-id <프로젝트 ID> > src/lib/database.types.ts`
 
 **Secret key(서비스 키)는 앱이나 `.env`에 절대 넣지 마세요.** 앱에 들어가는 건 Publishable key뿐이에요.
