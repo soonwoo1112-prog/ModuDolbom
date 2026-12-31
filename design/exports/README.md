@@ -10,6 +10,8 @@
 
 ## 보는 법
 
+- **사이트 주소:** https://soonwoo1112-prog.github.io/ModuDolbom/ (Settings → Pages에 나오는 주소가 정확한 주소예요)
+
 - **GitHub에서:** `screens.md`를 열면 화면 그림이 바로 보여요.
 - **GitHub Pages(추천):** `design` 브랜치에 올라올 때마다 `.github/workflows/design-pages.yml`이 이 폴더를 다시 만들어 Pages 주소에 올려요. 첫 화면에서 미리보기, 흐름 지도, 디자인 시스템을 골라 열어요. 바뀐 결과물은 봇이 `design` 브랜치에도 커밋해요("Refresh design exports").
 - **HTML 파일:** GitHub 화면에서는 HTML이 그려지지 않아요. Pages 주소를 쓰거나, 파일을 내려받아(Raw → 저장) 브라우저로 열어요.

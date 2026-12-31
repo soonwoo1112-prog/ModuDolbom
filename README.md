@@ -41,7 +41,7 @@ assets/photos/         시안에 쓰는 강아지 사진 (창업자가 시터로
 
 ## 협업자: 보고 고치기
 
-Claude에 들어가지 않아도 세 가지 결과물을 이 저장소에서 보고 고칠 수 있어요. 처음이면 [`design/exports/README.md`](design/exports/README.md)부터 읽어요. ChatGPT, Codex 같은 AI 도구에 맡길 때는 [`AGENTS.md`](AGENTS.md)를 먼저 읽게 해요.
+Claude에 들어가지 않아도 세 가지 결과물을 이 저장소에서 보고 고칠 수 있어요. 바로 볼 때는 https://soonwoo1112-prog.github.io/ModuDolbom/ 를 열어요. 처음이면 [`design/exports/README.md`](design/exports/README.md)부터 읽어요. ChatGPT, Codex 같은 AI 도구에 맡길 때는 [`AGENTS.md`](AGENTS.md)를 먼저 읽게 해요.
 
 | 결과물 | 보기 | 고치는 원본 |
 |---|---|---|
