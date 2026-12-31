@@ -12,6 +12,9 @@
 | [`DESIGN.md`](DESIGN.md) | 확정된 디자인 시스템 규칙. 토큰, 브랜드, 예외 규칙. 모든 화면 작업 전에 먼저 읽어요. |
 | [`PRODUCT.md`](PRODUCT.md) | 디자인 작업용 제품 맥락. 사용자, 예약·산책 흐름, 원칙, 아직 정하지 않은 것. |
 | [`docs/product/v1-tasks.md`](docs/product/v1-tasks.md) | 첫 출시를 위한 디자인 작업 목록 |
+| [`docs/product/social.md`](docs/product/social.md) | 동네 소셜 (MVP에 넣기로 함): 강아지 계정과 팔로우, 게시물, 산책 기록 카드, 동네 피드 |
+| [`docs/research/reviews-2026-12.md`](docs/research/reviews-2026-12.md) | 기존 앱 리뷰 약 750건의 불만과 모두돌봄 적용안 |
+| [`docs/business/revenue-model.md`](docs/business/revenue-model.md) | 수익 모델: 산책 수수료, 소셜 광고와 협찬 |
 
 ## 폴더 구성
 
