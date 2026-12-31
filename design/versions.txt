@@ -1,0 +1,7 @@
+# 디자인 버전 목록: 태그 이름, 커밋, 설명. 버전이 생기면 한 줄을 더해요(design/CHANGELOG.md).
+design-v0 6a85bbe90d23013f4fa03c9d66ebb46d6964fa90 첫 디자인 시스템
+design-v1 6a5a1e397aa32c55cb910bfb5bc0ff6681244e1b 당근 SEED 구조, 숲 초록
+design-v2 f9f01bcd6e1e876473f35b4a7895f49ba17c09ee 단계형 예약과 새 방향
+design-v3 d91819f730894316247f07d5a4d44ccbe2ebd472 결정 반영, 토큰 v3
+design-v3.1 0f115b4fc63beeede8fb81f694225b69a1cabdc7 v1 화면과 흐름 정리
+design-v4 9deb43b88dc53e101ffad8febff81fad927e621a 출시 다듬기, 토큰 v4
