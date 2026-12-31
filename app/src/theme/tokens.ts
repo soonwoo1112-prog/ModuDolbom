@@ -1,5 +1,5 @@
 // 자동 생성 파일이에요. 직접 고치지 말고 scripts/gen-tokens.mjs를 실행하세요.
-// 원본: design 브랜치 design/system/tokens.json (모두돌봄 v3)
+// 원본: design 브랜치 design/system/tokens.json (모두돌봄 v4)
 
 export const colors = {
   "light": {
@@ -105,24 +105,31 @@ export const colors = {
 export type ColorName = keyof typeof colors.light;
 
 export const typography = {
+  "heroTitle": {
+    "family": "display",
+    "fontSize": 30,
+    "lineHeight": 40,
+    "fontWeight": "800",
+    "letterSpacing": -0.8
+  },
   "screenTitle": {
     "family": "display",
     "fontSize": 26,
-    "lineHeight": 34,
+    "lineHeight": 36,
     "fontWeight": "700",
-    "letterSpacing": -0.5
+    "letterSpacing": -0.6
   },
   "sectionTitle": {
     "family": "display",
     "fontSize": 20,
-    "lineHeight": 27,
+    "lineHeight": 28,
     "fontWeight": "700",
     "letterSpacing": -0.3
   },
   "cardTitle": {
     "family": "display",
     "fontSize": 17,
-    "lineHeight": 23,
+    "lineHeight": 24,
     "fontWeight": "700",
     "letterSpacing": 0
   },
@@ -131,14 +138,14 @@ export const typography = {
     "fontSize": 20,
     "lineHeight": 28,
     "fontWeight": "700",
-    "letterSpacing": 0
+    "letterSpacing": -0.2
   },
   "figure": {
     "family": "display",
     "fontSize": 34,
-    "lineHeight": 40,
+    "lineHeight": 42,
     "fontWeight": "700",
-    "letterSpacing": -1
+    "letterSpacing": -0.8
   },
   "wheel": {
     "family": "display",
@@ -147,38 +154,59 @@ export const typography = {
     "fontWeight": "700",
     "letterSpacing": 0
   },
+  "buttonLarge": {
+    "family": "sans",
+    "fontSize": 17,
+    "lineHeight": 24,
+    "fontWeight": "600",
+    "letterSpacing": 0
+  },
+  "buttonMedium": {
+    "family": "sans",
+    "fontSize": 16,
+    "lineHeight": 22,
+    "fontWeight": "600",
+    "letterSpacing": 0
+  },
+  "buttonSmall": {
+    "family": "sans",
+    "fontSize": 14,
+    "lineHeight": 20,
+    "fontWeight": "600",
+    "letterSpacing": 0
+  },
   "listTitle": {
     "family": "sans",
     "fontSize": 16,
     "lineHeight": 22,
-    "fontWeight": "500",
+    "fontWeight": "600",
     "letterSpacing": 0
   },
   "body": {
     "family": "sans",
     "fontSize": 16,
-    "lineHeight": 22,
+    "lineHeight": 24,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "bodyStrong": {
     "family": "sans",
     "fontSize": 16,
-    "lineHeight": 22,
-    "fontWeight": "700",
+    "lineHeight": 24,
+    "fontWeight": "600",
     "letterSpacing": 0
   },
   "label": {
     "family": "sans",
     "fontSize": 14,
-    "lineHeight": 19,
+    "lineHeight": 20,
     "fontWeight": "500",
     "letterSpacing": 0
   },
   "detail": {
     "family": "sans",
     "fontSize": 13,
-    "lineHeight": 18,
+    "lineHeight": 19,
     "fontWeight": "400",
     "letterSpacing": 0
   },
@@ -186,55 +214,55 @@ export const typography = {
     "family": "sans",
     "fontSize": 12,
     "lineHeight": 16,
-    "fontWeight": "400",
+    "fontWeight": "500",
     "letterSpacing": 0
   },
   "t1": {
     "family": "sans",
     "fontSize": 11,
-    "lineHeight": 15,
+    "lineHeight": 16,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t2": {
     "family": "sans",
     "fontSize": 12,
-    "lineHeight": 16,
+    "lineHeight": 17,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t3": {
     "family": "sans",
     "fontSize": 13,
-    "lineHeight": 18,
+    "lineHeight": 19,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t4": {
     "family": "sans",
     "fontSize": 14,
-    "lineHeight": 19,
+    "lineHeight": 20,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t5": {
     "family": "sans",
     "fontSize": 16,
-    "lineHeight": 22,
+    "lineHeight": 24,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t6": {
     "family": "sans",
     "fontSize": 18,
-    "lineHeight": 24,
+    "lineHeight": 26,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t7": {
     "family": "sans",
     "fontSize": 20,
-    "lineHeight": 27,
+    "lineHeight": 28,
     "fontWeight": "400",
     "letterSpacing": 0
   },
@@ -255,7 +283,7 @@ export const typography = {
   "t10": {
     "family": "sans",
     "fontSize": 26,
-    "lineHeight": 35,
+    "lineHeight": 36,
     "fontWeight": "400",
     "letterSpacing": 0
   }
@@ -276,7 +304,11 @@ export const spacing = {
   "x6": 24,
   "x8": 32,
   "x10": 40,
-  "x14": 56
+  "x14": 56,
+  "gutter": 20,
+  "stackTitle": 8,
+  "stackSection": 32,
+  "ctaGap": 12
 } as const;
 
 export const radius = {
@@ -293,7 +325,7 @@ export const size = {
   "buttonXsmall": 32,
   "buttonSmall": 36,
   "buttonMedium": 40,
-  "buttonLarge": 52,
+  "buttonLarge": 56,
   "inputLarge": 52,
   "chipMedium": 36,
   "topNavigation": 56,
@@ -301,5 +333,8 @@ export const size = {
   "avatarList": 48,
   "icon": 24,
   "wheelItem": 44,
-  "avatarCard": 56
+  "avatarCard": 56,
+  "touchMin": 44,
+  "iconSmall": 20,
+  "tick": 24
 } as const;

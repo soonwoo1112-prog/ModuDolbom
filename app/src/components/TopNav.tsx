@@ -1,30 +1,30 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { size, spacing } from '@/theme';
+import { size, spacing, useColors } from '@/theme';
 
 import { AppText } from './AppText';
+import { Icon } from './Icon';
 
 type Props = {
   title?: string;
   /** 오른쪽 글자. 예: "1/2" */
   right?: string;
   onBack?: () => void;
+  backLabel?: string;
 };
 
-/** 상단 바(56px): 뒤로 가기, 가운데 제목 */
-export function TopNav({ title, right, onBack }: Props) {
+/** 상단 바(components.md TopNav): 56px, 뒤로 가기 아이콘 44 영역, 가운데 제목. */
+export function TopNav({ title, right, onBack, backLabel = '뒤로 가기' }: Props) {
+  const c = useColors();
   return (
     <View style={styles.bar}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="뒤로 가기"
-        hitSlop={12}
-        style={styles.side}
+        accessibilityLabel={backLabel}
+        style={({ pressed }) => [styles.side, { borderRadius: 9999, backgroundColor: pressed ? c.bgTransparentPressed : 'transparent' }]}
         onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}>
-        <AppText variant="sectionTitle" color="fgNeutral">
-          ‹
-        </AppText>
+        <Icon name="chevron-left" />
       </Pressable>
       <AppText variant="cardTitle" accessibilityRole="header" numberOfLines={1} style={styles.title}>
         {title ?? ''}
@@ -41,13 +41,8 @@ export function TopNav({ title, right, onBack }: Props) {
 }
 
 const styles = StyleSheet.create({
-  bar: {
-    height: size.topNavigation,
-    paddingHorizontal: spacing.x2,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  side: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  right: { alignItems: 'flex-end', paddingRight: spacing.x2 },
+  bar: { height: size.topNavigation, paddingHorizontal: spacing.x1, flexDirection: 'row', alignItems: 'center' },
+  side: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  right: { width: 64, alignItems: 'flex-end', paddingRight: spacing.x4 },
   title: { flex: 1, textAlign: 'center' },
 });
