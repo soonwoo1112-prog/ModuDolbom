@@ -42,12 +42,13 @@
 | [예약·산책 흐름](docs/product/booking-flow.md) | 보호자·시터의 예약부터 후기까지 단계별 흐름 |
 | [알림](docs/product/notifications.md) | 누가, 언제, 어떤 알림을 받는지 |
 | [매칭](docs/product/matching.md) | 예약 흐름, 후보 선정 기준, 시터 분석 페이지 |
-| [동네 소셜](docs/product/social.md) | 산책 로그 피드, 커뮤니티, 게시 권한 |
+| [동네 소셜](docs/product/social.md) | 강아지 계정과 팔로우, 게시물, 산책 기록 카드, 동네 피드 |
 | [산책 기능](docs/product/walk.md) | GPS, AI 추천 경로, 산책 로그 |
 | **사업** | |
 | [시장 분석](docs/business/market-analysis.md) | Rover 비교, 매출 추정, 운영 비용 검토 |
 | [운영 원칙](docs/business/operations.md) | 보험, 프리랜서 시터, 신원 인증, 규제 |
 | [마케팅](docs/business/marketing.md) | 서비스 홍보와 필요성 알리기 |
+| [수익 모델](docs/business/revenue-model.md) | 산책 수수료 단계, 소셜 광고와 협찬 수익 |
 | **조사** | |
 | [이용자 리뷰 조사](docs/research/reviews-2026-12.md) | 기존 앱 리뷰 약 750건의 불만과 모두돌봄 적용안 |
 
