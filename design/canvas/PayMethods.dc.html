@@ -28,7 +28,7 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <sc-if value="{{adding}}" hint-placeholder-val="{{ false }}">
 <div class="md-overlay" onClick="{{close}}"><div class="md-sheet" role="dialog" aria-modal="true" aria-label="결제 수단 추가" onClick="{{stop}}" style="gap: 0; padding-bottom: 24px;">
 <span class="md-sheet__handle" aria-hidden="true" style="margin-bottom: 8px;"></span>
-<sc-for list="{{options}}" as="o" hint-placeholder-count="4"><button class="md-item md-pressable" type="button" onClick="{{o.add}}" style="border: 0; text-align: left; margin: 0 -16px; grid-template-columns: 24px minmax(0, 1fr);"><svg class="md-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" /><path d="M2 10h20" /></svg><span style="display: flex; flex-direction: column; gap: 2px;"><span class="md-list-title">{{o.name}}</span><span class="md-detail">{{o.note}}</span></span></button></sc-for>
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4"><button class="md-item md-pressable" type="button" onClick="{{o.add}}" style="border: 0; text-align: left; margin: 0 -20px; grid-template-columns: 24px minmax(0, 1fr);"><svg class="md-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" /><path d="M2 10h20" /></svg><span style="display: flex; flex-direction: column; gap: 2px;"><span class="md-list-title">{{o.name}}</span><span class="md-detail">{{o.note}}</span></span></button></sc-for>
 </div></div>
 </sc-if>
 </div>

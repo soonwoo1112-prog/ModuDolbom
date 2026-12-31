@@ -19,15 +19,15 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <header class="md-topnav">
 <a class="md-iconbtn md-pressable" href="ComposePick.dc.html" aria-label="뒤로 가기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="md-ico"><path d="m15 18-6-6 6-6" /></svg></a>
 <h1 class="md-topnav__title">산책 올리기</h1>
-<a class="md-btn md-btn--brand md-btn--small md-pressable" href="SocialFeed.dc.html" style="margin-right: 8px; min-height: 32px; padding: 0 14px;">올리기</a>
+<a class="md-btn md-btn--brand md-btn--small md-pressable" href="SocialFeed.dc.html" style="margin-right: 8px; min-height: 32px; padding: 0 20px;">올리기</a>
 </header>
 <main style="flex: 1; overflow-y: auto;">
 <div class="cw-walk" style="cursor: default;"><img src="img/gureum.jpg" alt=""><span class="cw-walk__text"><b>구름, 오늘 오전 10:00</b><span>30분, 1.9km. 경로 지도는 올라가지 않아요</span></span><span></span></div>
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">사진 순서</h2><p class="wk-sub">사진을 누른 채로 옆으로 밀어 순서를 바꿔요. 맨 앞 사진이 대표 사진이 돼요</p></div>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">사진 순서</h2><p class="wk-sub">사진을 누른 채로 옆으로 밀어 순서를 바꿔요. 맨 앞 사진이 대표 사진이 돼요</p></div>
 <div class="cw-order" role="listbox" aria-label="사진 순서, 왼쪽 오른쪽 화살표로도 옮길 수 있어요" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerCancel="{{dragEnd}}" onPointerLeave="{{dragEnd}}"><sc-for list="{{photos}}" as="p" hint-placeholder-count="3"><button type="button" role="option" aria-selected="{{p.sel}}" aria-label="{{p.aria}}" data-drag="{{p.drag}}" onPointerDown="{{p.down}}" onKeyDown="{{p.key}}" onFocus="{{p.focus}}"><img src="{{p.src}}" alt="" draggable="false"><span class="cw-order__num">{{p.n}}</span><sc-if value="{{p.cover}}" hint-placeholder-val="{{ false }}"><span class="cw-order__cover">대표</span></sc-if></button></sc-for></div>
 </section>
 <div class="md-band"></div>
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;"><div class="md-field"><label class="md-field__label" for="cwt">글</label><textarea class="md-input" id="cwt" style="min-height: 120px;">바람 부는 날 구름이. 꽃 많은 골목에서 귀가 날려서 자꾸 멈춰 섰어요.</textarea></div>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;"><div class="md-field"><label class="md-field__label" for="cwt">글</label><textarea class="md-input" id="cwt" style="min-height: 120px;">바람 부는 날 구름이. 꽃 많은 골목에서 귀가 날려서 자꾸 멈춰 섰어요.</textarea></div>
 <p class="wk-sub">구름이네 보호자가 공유를 허용한 산책이에요</p></section>
 </main>
 </div>

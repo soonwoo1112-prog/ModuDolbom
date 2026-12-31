@@ -41,7 +41,7 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <div class="md-sheet__head"><span></span><h2>{{selectedTitle}}</h2><button class="md-iconbtn md-pressable" type="button" aria-label="닫기" onClick="{{close}}"><svg class="md-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
 <sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="1">
-<a class="md-item md-pressable" href="{{it.href}}" style="margin: 0 -16px;">
+<a class="md-item md-pressable" href="{{it.href}}" style="margin: 0 -20px;">
 <img class="md-photo" src="img/bori.jpg" alt="보리 사진" style="width: 56px; height: 56px; border-radius: var(--r3);">
 <span class="md-item__body"><span class="md-item__head"><span class="md-list-title">{{it.title}}</span><span class="{{it.badgeClass}}">{{it.status}}</span></span><span class="md-item__muted">{{it.detail}}</span></span>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="md-ico md-ico--md" style="color: var(--fg-neutral-subtle);"><path d="m9 18 6-6-6-6" /></svg>

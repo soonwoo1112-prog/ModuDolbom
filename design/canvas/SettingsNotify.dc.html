@@ -21,13 +21,13 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <div class="st-group" style="padding-top: 8px;">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4"><label class="rp-block st-toggle"><span><b>{{r.label}}</b><small>{{r.note}}</small></span><input class="md-switch" type="checkbox" checked="{{r.on}}" disabled="{{r.off}}" onChange="{{r.toggle}}"></label></sc-for>
 </div>
-<p class="py-foot" style="margin: 8px 16px 0;">{{adNote}}</p>
+<p class="py-foot" style="margin: 8px 20px 0;">{{adNote}}</p>
 </main>
 <sc-if value="{{warn}}" hint-placeholder-val="{{ false }}">
 <div class="md-overlay" style="justify-content: center; padding: 24px;" onClick="{{keep}}">
 <div role="alertdialog" aria-modal="true" aria-labelledby="sn-title" onClick="{{stop}}" style="background: var(--bg-layer-floating); border-radius: var(--r4); padding: 24px 20px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-floating);">
 <h2 id="sn-title" class="md-section-title">예약·산책 알림을 끌까요?</h2>
-<p style="margin: 0; color: var(--fg-neutral-muted); font-size: 0.9375rem; line-height: 1.3125rem;">시터의 수락, 확정이 풀리기 전 안내, 산책 시작과 끝을 놓칠 수 있어요. 확정 안내를 놓치면 3시간 뒤 예약이 풀려요.</p>
+<p style="margin: 0; color: var(--fg-neutral-muted); font-size: 1rem; line-height: 1.5rem;">시터의 수락, 확정이 풀리기 전 안내, 산책 시작과 끝을 놓칠 수 있어요. 확정 안내를 놓치면 3시간 뒤 예약이 풀려요.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px;">
 <button class="md-btn md-pressable" type="button" onClick="{{turnOff}}">끌게요</button>
 <button class="md-btn md-btn--brand md-pressable" type="button" onClick="{{keep}}">켜 둘게요</button>

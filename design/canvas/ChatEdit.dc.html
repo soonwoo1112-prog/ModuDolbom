@@ -21,12 +21,12 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <h1 class="md-topnav__title">예약 수정 요청</h1>
 <span style="width: 48px;"></span>
 </header>
-<main style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 16px 16px 24px;">
+<main style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 16px 20px 24px;">
 <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: var(--r3); background: var(--bg-layer-basement);">
 <span class="md-detail">지금 예약</span>
 <span class="md-label md-num">보리, 11월 7일 (토) 오후 12:30부터 30분</span>
 </div>
-<section style="display: flex; flex-direction: column; gap: 6px;">
+<section style="display: flex; flex-direction: column; gap: 8px;">
 <div style="display: flex; align-items: center; justify-content: space-between;"><span class="md-section-title">날짜</span><span class="md-label md-num" style="color: var(--fg-brand);">{{dateText}}</span></div>
 <div class="md-cal" aria-hidden="true"><span class="md-cal__dow" style="color: var(--fg-critical);">일</span><span class="md-cal__dow">월</span><span class="md-cal__dow">화</span><span class="md-cal__dow">수</span><span class="md-cal__dow">목</span><span class="md-cal__dow">금</span><span class="md-cal__dow" style="color: var(--fg-informative);">토</span></div>
 <div class="md-cal" role="grid" aria-label="2026년 11월">
@@ -55,7 +55,7 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <div class="md-field__foot"><span id="reason-help">시터에게 수정 요청과 함께 보내져요</span><span class="md-num">{{reasonCount}}/200</span></div>
 </div>
 </main>
-<div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 var(--stroke-neutral-subtle); background: var(--bg-layer-default);">
+<div style="padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 var(--stroke-neutral-subtle); background: var(--bg-layer-default);">
 <sc-if value="{{canSend}}" hint-placeholder-val="{{ true }}">
 <a class="md-btn md-btn--brand md-btn--large md-pressable" href="Chat.dc.html" style="box-sizing: border-box;">수정 요청 보내기</a>
 </sc-if>
@@ -83,7 +83,7 @@ class Component extends DCLogic {
         text: v === undefined ? '' : String(v),
         selected: on,
         pick: v === undefined ? null : () => this.setState({ [key]: v }),
-        style: 'height: 44px; border: 0; background: transparent; cursor: pointer; font: ' + (on ? '700 1.125rem/1.5rem' : '400 1rem/1.375rem') + ' var(--font-sans); color: ' + (on ? 'var(--fg-neutral)' : (Math.abs(k) === 1 ? 'var(--fg-neutral-subtle)' : 'var(--fg-disabled)')) + '; position: relative;'
+        style: 'height: 44px; border: 0; background: transparent; cursor: pointer; font: ' + (on ? '700 1.0625rem/1.5rem' : '400 1rem/1.5rem') + ' var(--font-sans); color: ' + (on ? 'var(--fg-neutral)' : (Math.abs(k) === 1 ? 'var(--fg-neutral-subtle)' : 'var(--fg-disabled)')) + '; position: relative;'
       });
     }
     return { label: label, items: items };

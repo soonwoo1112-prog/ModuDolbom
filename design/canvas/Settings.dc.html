@@ -42,7 +42,7 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <div class="md-overlay" style="justify-content: center; padding: 24px;" onClick="{{close}}">
 <div role="alertdialog" aria-modal="true" aria-labelledby="st-d-title" onClick="{{stop}}" style="background: var(--bg-layer-floating); border-radius: var(--r4); padding: 24px 20px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-floating);">
 <h2 id="st-d-title" class="md-section-title">{{dTitle}}</h2>
-<p style="margin: 0; color: var(--fg-neutral-muted); font-size: 0.9375rem; line-height: 1.3125rem;">{{dBody}}</p>
+<p style="margin: 0; color: var(--fg-neutral-muted); font-size: 1rem; line-height: 1.5rem;">{{dBody}}</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px;">
 <button class="md-btn md-pressable" type="button" onClick="{{close}}">닫기</button>
 <sc-if value="{{dCan}}" hint-placeholder-val="{{ true }}"><a class="md-btn md-btn--critical md-pressable" href="Login.dc.html" style="box-sizing: border-box;">{{dAction}}</a></sc-if>

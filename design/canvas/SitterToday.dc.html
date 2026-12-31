@@ -21,9 +21,9 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <button class="md-iconbtn md-pressable" type="button" aria-label="알림"><svg class="md-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></button>
 </header>
 <main style="flex: 1; overflow-y: auto;">
-<div style="padding: 24px 16px 4px; display: flex; flex-direction: column; gap: 4px;"><h2 class="md-screen-title">오늘도 동네 산책을 부탁받았어요</h2><p class="md-item__muted" style="margin: 0;">새 요청과 오늘 예약을 확인해 보세요</p></div>
+<div style="padding: 24px 20px 4px; display: flex; flex-direction: column; gap: 4px;"><h2 class="md-screen-title">오늘도 동네 산책을 부탁받았어요</h2><p class="md-item__muted" style="margin: 0;">새 요청과 오늘 예약을 확인해 보세요</p></div>
 <sc-if value="{{showRequest}}" hint-placeholder-val="{{ true }}">
-<h2 class="md-section-title" style="padding: 24px 16px 8px;">새 요청 1건</h2>
+<h2 class="md-section-title" style="padding: 24px 20px 8px;">새 요청 1건</h2>
 <div class="md-item md-item--top" style="cursor: default;">
 <img class="md-photo" src="img/bori.jpg" alt="보리 사진" style="width: 56px; height: 56px; border-radius: var(--r3);">
 <span class="md-item__body">
@@ -39,18 +39,18 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 </div>
 </sc-if>
 <sc-if value="{{noRequest}}" hint-placeholder-val="{{ false }}">
-<h2 class="md-section-title" style="padding: 24px 16px 8px;">새 요청</h2>
-<p class="md-detail" style="margin: 0; padding: 0 16px 12px;">새 요청이 오면 여기에 맨 먼저 보여요</p>
+<h2 class="md-section-title" style="padding: 24px 20px 8px;">새 요청</h2>
+<p class="md-detail" style="margin: 0; padding: 0 20px 12px;">새 요청이 오면 여기에 맨 먼저 보여요</p>
 </sc-if>
 <div class="md-band" style="margin-top: 8px;"></div>
-<h2 class="md-section-title" style="padding: 24px 16px 8px;">끝난 산책</h2>
+<h2 class="md-section-title" style="padding: 24px 20px 8px;">끝난 산책</h2>
 <div class="md-item" style="cursor: default;">
 <img class="md-photo" src="img/gureum.jpg" alt="구름 사진" style="width: 56px; height: 56px; border-radius: var(--r3);">
 <span class="md-item__body"><span class="md-list-title">구름, 오전 10:00</span><span class="md-item__muted">30분, 1.9km, 사진 3장</span></span>
 <a class="md-btn md-btn--small md-pressable" href="ComposeWalk.dc.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="md-ico md-ico--sm"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>피드에 올리기</a>
 </div>
 <div class="md-band" style="margin-top: 8px;"></div>
-<h2 class="md-section-title" style="padding: 24px 16px 8px;">오늘 예약 2건</h2>
+<h2 class="md-section-title" style="padding: 24px 20px 8px;">오늘 예약 2건</h2>
 <div class="md-list">
 <div class="md-item" style="cursor: default;">
 <img class="md-photo" src="img/kong.jpg" alt="콩이 사진" style="width: 56px; height: 56px; border-radius: var(--r3);">

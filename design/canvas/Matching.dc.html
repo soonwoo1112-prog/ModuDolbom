@@ -30,7 +30,7 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <div role="group" aria-label="역삼동 시터 5명, 눌러서 고르기">
 <sc-for list="{{sitters}}" as="item" hint-placeholder-count="5">
 <div class="xm-row">
-<a class="xm-av md-pressable" href="SitterProfile.dc.html" aria-label="{{item.name}} 프로필 보기"><span class="md-initial md-initial--{{item.tint}}" role="img" aria-label="{{item.name}} 사진 자리" style="width: 56px; height: 56px; font-size: 1.3125rem; border-radius: var(--full);">{{item.first}}</span></a>
+<a class="xm-av md-pressable" href="SitterProfile.dc.html" aria-label="{{item.name}} 프로필 보기"><span class="md-initial md-initial--{{item.tint}}" role="img" aria-label="{{item.name}} 사진 자리" style="width: 56px; height: 56px; font-size: 1.25rem; border-radius: var(--full);">{{item.first}}</span></a>
 <button class="x-pick md-pressable" type="button" aria-pressed="{{item.checked}}" onClick="{{item.toggle}}" style="grid-template-columns: minmax(0, 1fr) 28px;">
 <span class="mt-body">
 <span class="md-item__head"><span class="md-list-title">{{item.name}}</span><sc-for list="{{item.badges}}" as="b" hint-placeholder-count="1"><span class="{{b.cls}}">{{b.label}}</span></sc-for></span>
@@ -43,9 +43,9 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 </div>
 </sc-for>
 </div>
-<p class="md-detail" style="margin: 0; padding: 16px 16px 24px;">가격은 시터 프로필의 가격표대로 계산했어요. 주말과 이른 아침은 할증이 더해져요.</p>
+<p class="md-detail" style="margin: 0; padding: 16px 20px 24px;">가격은 시터 프로필의 가격표대로 계산했어요. 주말과 이른 아침은 할증이 더해져요.</p>
 </main>
-<div style="padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 var(--stroke-neutral-subtle); background: var(--bg-layer-default);">
+<div style="padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 1px 0 var(--stroke-neutral-subtle); background: var(--bg-layer-default);">
 <span class="md-detail" style="text-align: center;">한 명과 확정되면 나머지 요청은 자동으로 닫혀요</span>
 <sc-if value="{{hasPick}}" hint-placeholder-val="{{ true }}"><a class="md-btn md-btn--brand md-btn--large md-pressable" href="RequestDone.dc.html" onClick="{{send}}" style="box-sizing: border-box;"><span class="md-num">{{count}}명에게 요청 보내기</span></a></sc-if>
 <sc-if value="{{noPick}}" hint-placeholder-val="{{ false }}"><button class="md-btn md-btn--large" type="button" disabled>시터를 눌러서 골라 주세요</button></sc-if>

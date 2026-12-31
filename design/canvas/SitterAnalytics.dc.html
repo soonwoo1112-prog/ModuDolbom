@@ -21,29 +21,29 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <h1 class="md-topnav__title">시터 분석</h1>
 <span style="width: 48px;"></span>
 </header>
-<div style="padding: 10px 16px 0;"><div class="md-seg" role="group" aria-label="기간"><sc-for list="{{periods}}" as="p" hint-placeholder-count="2"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div></div>
+<div style="padding: 12px 20px 0;"><div class="md-seg" role="group" aria-label="기간"><sc-for list="{{periods}}" as="p" hint-placeholder-count="2"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div></div>
 <div class="chip-scroll" role="group" aria-label="볼 숫자"><sc-for list="{{metrics}}" as="m" hint-placeholder-count="7"><button class="md-chip md-pressable" type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}"><span>{{m.label}}</span></button></sc-for></div>
 <main style="flex: 1; overflow-y: auto;">
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;">
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;">
 <div class="ch-head"><span>{{metricName}}, {{latestLabel}}</span><b>{{latestText}}</b><span>{{changeText}}</span></div>
 <div><div class="ch-plot" role="img" aria-label="{{chartAria}}"><sc-for list="{{bars}}" as="b" hint-placeholder-count="8"><button class="ch-bar" type="button" aria-pressed="{{b.sel}}" data-last="{{b.last}}" aria-label="{{b.aria}}" onClick="{{b.pick}}"><sc-if value="{{b.show}}" hint-placeholder-val="{{ false }}"><em>{{b.text}}</em></sc-if><i style="height: {{b.h}};"></i></button></sc-for></div>
 <div class="ch-axis" aria-hidden="true"><sc-for list="{{bars}}" as="b" hint-placeholder-count="8"><span>{{b.label}}</span></sc-for></div></div>
 <p class="wk-sub">막대를 누르면 그 {{unitWord}}의 숫자를 볼 수 있어요. 미리보기용 예시 숫자예요</p>
 </section>
 <div class="md-band"></div>
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">지금까지 번 돈</h2></div>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">지금까지 번 돈</h2></div>
 <ul class="pf-pricelist"><li data-base="true"><span>모두돌봄에서 번 돈<small>2025년 9월에 시작, 산책 86번</small></span><b>1,284,000원</b></li><li><span>{{periodWord}} 번 돈</span><b>{{periodIncome}}</b></li></ul>
 </section>
 <div class="md-band"></div>
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">고객이 어디서 왔나요</h2><p class="wk-sub">{{periodWord}} 요청한 보호자 기준</p></div>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">고객이 어디서 왔나요</h2><p class="wk-sub">{{periodWord}} 요청한 보호자 기준</p></div>
 <div class="ch-src"><sc-for list="{{sources}}" as="r" hint-placeholder-count="4"><div><span>{{r.label}}</span><i style="width: {{r.w}};"></i><b>{{r.n}}명</b></div></sc-for></div>
 </section>
 <div class="md-band"></div>
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">요청에서 예약까지</h2></div>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">요청에서 예약까지</h2></div>
 <ul class="pf-pricelist"><sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><li><span>{{s.label}}<small>{{s.note}}</small></span><b>{{s.value}}</b></li></sc-for></ul>
 </section>
 <div class="md-band"></div>
-<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">보호자가 많이 찾는 때</h2><p class="wk-sub">이때 시간을 열어 두면 더 많이 보여요</p></div>
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px;"><div style="display: flex; flex-direction: column; gap: 2px;"><h2 class="md-section-title" style="margin: 0;">보호자가 많이 찾는 때</h2><p class="wk-sub">이때 시간을 열어 두면 더 많이 보여요</p></div>
 <ul class="pf-pricelist"><li><span>요일</span><b>토요일</b></li><li><span>시간</span><b>오후 12시</b></li></ul>
 </section>
 </main>
