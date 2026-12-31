@@ -17,6 +17,7 @@
 
 ```
 design/
+├── CHANGELOG.md       디자인 변경 기록과 버전(태그 design-vN)
 ├── exports/           Claude 밖에서 보는 결과물: 화면 그림, 흐름 지도, 미리보기, 디자인 시스템 한 장
 ├── canvas/            화면 시안 (Claude Design 캔버스). canvas.json에 화면 배치와 제목
 ├── system/            디자인 시스템 사본 (tokens.json, 브랜드북 README, 컴포넌트 16종)

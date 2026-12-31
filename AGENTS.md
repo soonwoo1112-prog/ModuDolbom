@@ -36,6 +36,8 @@
 
 ## 확인과 제출
 
+- 고친 내용은 `design/CHANGELOG.md` 맨 위 "아직 버전 없음" 아래에 한 줄로 남겨요(날짜, 누가, 무엇을, 왜). 토큰을 바꾸면 `tokens.json`의 `version`을 올려요.
+
 - 고친 뒤 `cd app-preview && npm install && npm run build`가 되는지 확인해요.
 - 여백과 글자 크기 점검: `npm run build` 뒤 `npm run audit`.
 - 결과물 다시 만들기: `npm run export`(Playwright 필요). `design`에 합쳐지면 GitHub Actions가 알아서 다시 만들고 Pages에 올려요.
