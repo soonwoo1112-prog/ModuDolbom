@@ -50,6 +50,8 @@
 | [마케팅](docs/business/marketing.md) | 서비스 홍보와 필요성 알리기 |
 | **조사** | |
 | [이용자 리뷰 조사](docs/research/reviews-2026-12.md) | 기존 앱 리뷰 약 750건의 불만과 모두돌봄 적용안 |
+| **협업** | |
+| [동업자 변경 검토](.claude/skills/partner-review/SKILL.md) | 동업자가 바꾼 것을 모아 보고 정하는 순서와 양식 |
 
 ## 브랜치
 
