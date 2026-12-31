@@ -13,6 +13,7 @@
 
 ## 아직 버전 없음
 
+- 2026-12-31 · Claude · 페이지 4(v4)를 앱에 옮겼어요: 로그인, 역할 고르기, 예약 홈(강아지, 길이), 강아지 등록. 앱 브랜치 `claude/app-release-pass`, 아직 `app`에 합치기 전.
 - 2026-12-31 · Claude · 변경 기록(이 파일)과 버전 태그 규칙을 만들었어요.
 - 2026-12-31 · Claude · `design`에 올라오면 미리보기, 흐름 지도, 디자인 시스템을 다시 만들어 GitHub Pages(https://soonwoo1112-prog.github.io/ModuDolbom/)에 올려요.
 - 2026-12-30 · Claude · Claude 밖에서 보는 결과물 `design/exports/`와 협업자 안내 `AGENTS.md`를 만들었어요.
