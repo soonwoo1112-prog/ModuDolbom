@@ -48,6 +48,8 @@
 | [시장 분석](docs/business/market-analysis.md) | Rover 비교, 매출 추정, 운영 비용 검토 |
 | [운영 원칙](docs/business/operations.md) | 보험, 프리랜서 시터, 신원 인증, 규제 |
 | [마케팅](docs/business/marketing.md) | 서비스 홍보와 필요성 알리기 |
+| **조사** | |
+| [이용자 리뷰 조사](docs/research/reviews-2026-12.md) | 기존 앱 리뷰 약 750건의 불만과 모두돌봄 적용안 |
 
 ## 브랜치
 
