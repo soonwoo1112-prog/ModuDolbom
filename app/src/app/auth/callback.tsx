@@ -1,10 +1,11 @@
-import { Redirect, router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import * as Linking from 'expo-linking';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { useAuth } from '@/lib/auth';
+import { signInWithCode, useAuth } from '@/lib/auth';
 import { spacing, useColors } from '@/theme';
 
 /** 이만큼 지나도 로그인이 안 되면 다시 받기 버튼을 보여 줘요 */
@@ -20,6 +21,22 @@ export default function AuthCallback() {
   const c = useColors();
   const { session, profile, profileReady, linkError } = useAuth();
   const [slow, setSlow] = useState(false);
+  const [codeError, setCodeError] = useState<string | null>(null);
+  const { code } = useLocalSearchParams<{ code?: string }>();
+  const tried = useRef(false);
+  const lastUrl = Linking.useLinkingURL();
+
+  // 보통은 AuthProvider가 주소를 읽어 로그인해요. 3초가 지나도 로그인이 안 됐고
+  // 화면 주소에 code가 있으면 여기서 한 번 더 시도해요(같은 code는 한 번만).
+  useEffect(() => {
+    if (session || !code || tried.current) return;
+    const t = setTimeout(() => {
+      if (tried.current) return;
+      tried.current = true;
+      signInWithCode(String(code)).then((err) => err && setCodeError(err));
+    }, 3000);
+    return () => clearTimeout(t);
+  }, [code, session]);
 
   useEffect(() => {
     const t = setTimeout(() => setSlow(true), SLOW_MS);
@@ -27,7 +44,7 @@ export default function AuthCallback() {
   }, []);
 
   if (session && profileReady) return <Redirect href={profile ? '/' : '/onboarding'} />;
-  if (linkError) return <Redirect href="/login" />;
+  if (linkError || codeError) return <Redirect href="/login" />;
 
   return (
     <View style={[styles.wrap, { backgroundColor: c.bgLayerDefault }]}>
@@ -41,6 +58,12 @@ export default function AuthCallback() {
             생각보다 오래 걸려요. 인터넷 연결을 확인하거나 메일을 다시 받아 주세요
           </AppText>
           <Button variant="neutral" size="medium" label="로그인 화면으로" onPress={() => router.replace('/login')} />
+          {__DEV__ ? (
+            // 개발 중에만: 앱이 받은 주소(로그인이 안 될 때 원인을 찾는 용도)
+            <AppText variant="tag" color="fgNeutralSubtle" style={styles.center} selectable>
+              개발용 · 받은 주소: {lastUrl ?? '없음'} · code: {code ? '있음' : '없음'}
+            </AppText>
+          ) : null}
         </View>
       ) : null}
     </View>

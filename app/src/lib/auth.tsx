@@ -63,6 +63,13 @@ async function signInFromUrl(url: string): Promise<boolean> {
   return true;
 }
 
+/** 콜백 화면이 주소의 code로 직접 로그인할 때 써요(주소를 놓쳤을 때 대비) */
+export async function signInWithCode(code: string): Promise<string | null> {
+  if (!supabase) return null;
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  return error ? '로그인 링크를 열지 못했어요. 메일을 다시 받아 주세요.' : null;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(!supabase);
   const [session, setSession] = useState<Session | null>(null);
@@ -124,6 +131,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!url || handled.current === url) return;
     handled.current = url;
+    if (__DEV__) console.log('[로그인] 앱이 받은 주소:', url);
     // 로그인 콜백 주소가 아니면(앱을 그냥 열었을 때) 아무것도 하지 않아요
     if (!url.includes('auth/callback')) return;
     signInFromUrl(url)

@@ -22,6 +22,8 @@ export const supabase =
           autoRefreshToken: true,
           persistSession: true,
           detectSessionInUrl: Platform.OS === 'web',
+          // 휴대폰 앱은 메일 링크에 ?code= 로 받아요. 주소 끝(#)에 붙는 방식은 앱이 열릴 때 떨어질 수 있어요.
+          flowType: 'pkce',
         },
       })
     : null;
