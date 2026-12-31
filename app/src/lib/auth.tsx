@@ -14,6 +14,8 @@ type AuthState = {
   session: Session | null;
   /** 로그인했지만 아직 가입(역할, 이름)을 마치지 않았으면 null */
   profile: Profile | null;
+  /** 지금 로그인한 사람의 프로필을 다 읽었으면 true(없다는 것까지 확인) */
+  profileReady: boolean;
   /** 메일 링크로 들어왔는데 로그인에 실패했을 때의 안내 */
   linkError: string | null;
   refreshProfile: () => Promise<void>;
@@ -44,6 +46,14 @@ async function signInFromUrl(url: string): Promise<boolean> {
     );
   }
 
+  // PKCE 방식이면 주소에 code가 와요
+  const code = params.get('code');
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) throw error;
+    return true;
+  }
+
   const access_token = params.get('access_token');
   const refresh_token = params.get('refresh_token');
   if (!access_token || !refresh_token) return false;
@@ -58,14 +68,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [linkError, setLinkError] = useState<string | null>(null);
+  /** 프로필을 다 읽은 사람의 id */
+  const [profileFor, setProfileFor] = useState<string | null>(null);
 
   const loadProfile = useCallback(async (userId: string | undefined) => {
     if (!supabase || !userId) {
       setProfile(null);
+      setProfileFor(null);
       return;
     }
     const { data } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
     setProfile(data ?? null);
+    setProfileFor(userId);
   }, []);
 
   // 저장된 로그인 상태 읽기, 그리고 로그인·로그아웃이 바뀔 때마다 따라가기
@@ -110,8 +124,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!url || handled.current === url) return;
     handled.current = url;
+    // 로그인 콜백 주소가 아니면(앱을 그냥 열었을 때) 아무것도 하지 않아요
+    if (!url.includes('auth/callback')) return;
     signInFromUrl(url)
-      .then((signedIn) => signedIn && setLinkError(null))
+      .then((signedIn) => setLinkError(signedIn ? null : '로그인 정보를 찾지 못했어요. 메일을 다시 받아 주세요.'))
       .catch((e: Error) => setLinkError(e.message));
   }, [url]);
 
@@ -120,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     profile,
     linkError,
+    profileReady: !session || profileFor === session.user.id,
     refreshProfile: () => loadProfile(session?.user.id),
     signOut: async () => {
       await supabase?.auth.signOut();
