@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { makeDirectives } from './docs-site/directives.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SRC = path.join(ROOT, 'design/system/docs');
@@ -124,7 +125,7 @@ function layout(p, body, tocList) {
 <body><a class="skip" href="#main">본문으로 가기</a>
 <header class="top"><button class="menu" type="button" aria-label="목차 열기" aria-expanded="false">${icon('menu')}</button><a class="brand" href="../start/index.html"><img src="../assets/mark.svg" alt="" width="28" height="28"><span>모두돌봄 디자인 사전</span></a><div class="search"><input type="search" placeholder="사전에서 찾기" aria-label="사전에서 찾기" autocomplete="off"><ul class="results" hidden></ul></div><a class="top-link" href="../../index.html">디자인 사이트</a></header>
 <div class="wrap"><nav class="side" aria-label="사전 목차">${sidebar(p)}</nav>
-<main id="main" class="doc"><p class="crumb">${crumb}</p>${body}<p class="meta">원본: <code>design/system/docs/${p.section}/${p.slug}.md</code>${md}</p>${pn}</main>${tocH}</div>
+<main id="main" class="doc"><p class="crumb">${crumb}</p>${p.note ? body.replace('</h1>', `</h1><p class="note-bar">${icon('alert')}<span>${esc(p.note)}</span></p>`) : body}<p class="meta">원본: <code>design/system/docs/${p.section}/${p.slug}.md</code>${md}</p>${pn}</main>${tocH}</div>
 <script src="../assets/search-index.js"></script><script src="../assets/site.js"></script></body></html>`;
 }
 
@@ -142,6 +143,7 @@ fs.cpSync(path.join(ROOT, 'design/canvas/img'), path.join(OUT, 'assets/img'), { 
 copy('app-preview/scripts/docs-site/site.css', 'assets/site.css');
 copy('app-preview/scripts/docs-site/site.js', 'assets/site.js');
 
+const directives = makeDirectives(ROOT, path.join(OUT, 'assets'));
 const index = [];
 const full = [];
 let ready = 0;
@@ -151,11 +153,12 @@ for (const p of pages) {
   let body;
   if (md) {
     ready++;
-    body = pairDoDont(marked.parse(withIconsOutsideCode(md)));
+    body = pairDoDont(marked.parse(withIconsOutsideCode(directives(md, icon))));
     const dir = path.join(OUT, p.section);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, `${p.slug}.md`), md);
-    full.push(`\n\n---\n\n<!-- ${SITE_URL}${p.url} -->\n\n${md.trim()}`);
+    const mdOut = directives.md(md);
+    fs.writeFileSync(path.join(dir, `${p.slug}.md`), mdOut);
+    full.push(`\n\n---\n\n<!-- ${SITE_URL}${p.url} -->\n\n${mdOut.trim()}`);
   } else body = plannedBody(p);
   const text = (md || p.summary).replace(/```[\s\S]*?```/g, ' ').replace(/[#>*|`\-\[\]()]/g, ' ').replace(/\s+/g, ' ').slice(0, 600);
   index.push({ t: p.title, s: p.summary, u: p.url, sec: p.sectionTitle + (p.group ? ` · ${p.group}` : ''), h: toc.map((x) => x.text), x: text, r: p.status === 'ready' });

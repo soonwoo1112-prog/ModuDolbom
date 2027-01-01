@@ -296,6 +296,1211 @@ https://soonwoo1112-prog.github.io/ModuDolbom/docs/llms.txt
 
 ---
 
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/voice.html -->
+
+# 성격과 목소리
+
+> **이 문서를 읽고 나면**
+> - 모두돌봄이 어떤 사람처럼 말하는지 알 수 있어요.
+> - 보호자 화면과 시터 화면에서 말투를 어떻게 맞추는지 알 수 있어요.
+
+## 성격
+
+모두돌봄은 **같은 동네에 사는, 강아지를 좋아하는 이웃**처럼 말해요. 회사 안내 데스크도, 들뜬 광고도 아니에요.
+
+| 성격 | 이렇게 보여요 | 이렇게 되지 않아요 |
+|---|---|---|
+| 이웃 같아요 | "같은 동네 이웃에게 산책을 부탁해요" | "검증된 펫시터 매칭 서비스" |
+| 차분해요 | 느낌표, 이모지 없이 짧게 | "환영해요!", "오늘도 힘내세요" |
+| 솔직해요 | 없는 건 없다고: "후기 아직 없음" | 0개를 숨기거나 부풀리기 |
+| 강아지 편이에요 | 강아지 이름이 문장의 주인공: "보리와 산책 맡기기" | "예약 생성하기" |
+
+## 목소리
+
+- **해요체로 짧게.** 한 문장에 한 가지만 말해요.
+- **사람의 행동으로.** 시스템이 처리한 일이 아니라 사용자가 한 일을 말해요. "요청 처리가 완료됐어요"가 아니라 "요청을 보냈어요".
+- **익숙한 말로.** "GPS 트래킹"보다 "산책 경로", "불가능합니다"보다 "할 수 없어요".
+- **존칭은 줄여요.** "등록하실 수 있어요"가 아니라 "등록할 수 있어요". 사람을 부를 때만 "님"을 붙여요.
+- **동네를 넣어요.** "오늘 역삼동에서 산책한 강아지"처럼 동네 이름이 보이면 이웃이라는 느낌이 생겨요.
+
+## 보호자 화면과 시터 화면
+
+같은 목소리를 쓰되, 기대하는 것이 달라서 강조하는 것이 달라요.
+
+| | 보호자 | 시터 |
+|---|---|---|
+| 걱정하는 것 | 우리 강아지가 잘 걷고 있을까 | 오늘 할 일과 받을 돈 |
+| 먼저 보여 줄 말 | 강아지 이름, 산책 소식, 같은 아파트 | 시간, 장소, 금액 |
+| 예 | "보리가 산책 중이에요" | "오늘 산책 2건, 오후 2:00부터" |
+
+시터는 프리랜서예요. 지시하거나 가르치는 말("반드시 지켜 주세요")보다 사실과 선택지를 줘요.
+
+## 해요 / 하지 마요
+
+```do 행동을 그대로 말하고, 강아지 이름을 넣어요
+<div>
+  <h2 class="r-title">요청을 보냈어요</h2>
+  <p class="r-sub">보리 산책을 맡아 줄 시터가 답하면 알려 드려요</p>
+</div>
+```
+
+```dont 처리 결과를 딱딱하게 말하고, 느낌표를 붙여요
+<div>
+  <h2 class="r-title">요청 처리 완료!</h2>
+  <p class="r-sub">매칭 결과는 추후 알림으로 발송됩니다.</p>
+</div>
+```
+
+자세한 규칙(숫자, 시간, 버튼, 오류 문구)은 [글쓰기](../foundations/writing.html)에 있어요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/logo.html -->
+
+# 로고
+
+> **이 문서를 읽고 나면**
+> - 로고 파일의 종류와 쓰는 곳을 알 수 있어요.
+> - 여백, 최소 크기, 하지 말 것을 알 수 있어요.
+
+마크의 이름은 **나란히 걷기**예요. 이웃(큰 원)과 강아지 발바닥(작은 원과 발가락 셋)이 웃는 길 위를 함께 걸어요. 원 다섯 개와 호 하나로 그린 기하 도형이에요.
+
+## 파일
+
+
+로고 파일: `design/brand/logo/mark.svg`
+
+
+로고 파일: `design/brand/logo/mark-white.svg`
+
+
+로고 파일: `design/brand/logo/lockup.svg`
+
+
+로고 파일: `design/brand/logo/app-icon.svg`
+
+| 파일 | 쓰는 곳 |
+|---|---|
+| `mark.svg` | 마크만, 숲색. 앱 안 홈 화면 왼쪽 위 |
+| `mark-white.svg` | 어두운 바탕 위 |
+| `mark-ink.svg` | 한 가지 색만 쓸 수 있을 때(인쇄, 도장) |
+| `lockup.svg`, `lockup-white.svg` | 마크와 글자. 글자는 SUIT ExtraBold를 윤곽선으로 바꿔서 서체 파일 없이 써요 |
+| `wordmark.svg` | 글자만 |
+| `app-icon.svg` | 모서리가 둥근 앱 아이콘(미리보기, 웹) |
+| `app-icon-square.svg`와 PNG | 스토어 제출용. 모서리는 OS가 깎아요 |
+| `favicon.svg` | 브라우저 탭 |
+
+모든 파일은 저장소 `design/brand/logo/`에 있어요. 이 장의 그림은 그 파일을 그대로 보여 줘요. 파일을 바꾸면 이 장도 따라 바뀌어요.
+
+## 앱 안에서 쓰는 곳
+
+- 보호자 예약 홈과 시터 오늘 탭의 **왼쪽 위, 동네 이름 앞에만** 마크를 둬요.
+- 그 아래 화면(상세, 채팅, 설정)에는 넣지 않아요. 토스와 당근처럼 홈에서만 보여요.
+
+## 여백과 크기
+
+| 규칙 | 값 |
+|---|---|
+| 둘레 여백 | 마크의 작은 원 지름 이상 |
+| 최소 크기 | 마크 너비 16px, 락업 높이 20px |
+| 색 | 숲색이나 흰색 한 가지 |
+
+## 하지 마요
+
+- 원의 크기 비율을 바꾸지 않아요.
+- 길을 뒤집지 않아요. 웃는 길이 우는 얼굴이 돼요.
+- 돌리거나 늘리거나 기울이지 않아요.
+- 그라데이션, 그림자, 테두리를 넣지 않아요.
+- 사진 위에 올릴 때는 흰 마크를 쓰고, 읽히지 않으면 어두운 띠를 깔아요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/signature.html -->
+
+# 시그니처 그림
+
+> **이 문서를 읽고 나면**
+> - 모두돌봄만의 그림 두 가지(웃는 길, 강아지 얼굴 선 그림)를 어디에 쓰는지 알 수 있어요.
+> - 장식을 더하고 싶을 때 무엇을 하지 않는지 알 수 있어요.
+
+## 웃는 길
+
+로고 아래 웃는 곡선이 **산책 길**이에요. 이 곡선은 모두돌봄에만 있는 표시라, 정해진 곳에서만 같은 모양으로 써요.
+
+| 쓰는 곳 | 모습 |
+|---|---|
+| 로고 | 마크 아래 곡선 |
+| 예약 홈 카드 | 산책 경로 미리보기를 같은 곡선으로 한 번 그려요 |
+| 완료 화면 | 요청을 보낸 뒤 체크가 그려지는 화면 |
+
+- 다른 곳에 장식으로 퍼뜨리지 않아요. 배경 무늬, 구분선, 버튼 장식으로 쓰지 않아요.
+- 그려지는 움직임은 한 번만, 튀지 않게 `ease-out-expo`로 멈춰요. 움직임 줄이기 설정에서는 다 그려진 모습으로 바로 보여요.
+
+## 강아지 얼굴 선 그림
+
+사진이 없는 강아지는 **Lucide의 강아지 얼굴 선 아이콘**을 그 강아지 색 위에 그려요. 이름 첫 글자 동그라미는 "사람"으로 읽혀서 강아지에게 쓰지 않아요.
+
+```preview
+<div style="display:flex;gap:12px">
+  <div class="r-noph r-noph--sand" style="width:80px;height:80px">{{icon:dog}}</div>
+  <div class="r-noph r-noph--moss" style="width:80px;height:80px">{{icon:dog}}</div>
+  <div class="r-noph r-noph--sky" style="width:80px;height:80px">{{icon:dog}}</div>
+  <div class="r-noph r-noph--peach" style="width:80px;height:80px">{{icon:dog}}</div>
+</div>
+```
+
+- 색은 모래, 이끼, 하늘, 복숭아 네 가지예요(`bg-tint-*`, `fg-tint-*`).
+- 색은 강아지 id로 정해서, 목록 순서가 바뀌어도 같은 강아지는 늘 같은 색이에요.
+- 자세한 크기와 규칙은 [DogPhoto](../components/dog-photo.html)에서 다뤄요.
+
+## 장식은 이 둘뿐이에요
+
+다음은 쓰지 않아요. 화면이 "AI가 만든 것처럼" 보이는 흔한 원인이에요.
+
+- 그라데이션 장식, 빛나는 테두리
+- 왼쪽에 색 띠가 있는 카드
+- 이모지, 캐릭터 그림, 일러스트 스티커
+- 아이콘을 색 네모 안에 넣은 타일
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/photo.html -->
+
+# 사진
+
+> **이 문서를 읽고 나면**
+> - 강아지 사진을 어떤 비율과 모서리로 넣는지 알 수 있어요.
+> - 사진이 없을 때 강아지와 사람을 어떻게 그리는지 알 수 있어요.
+
+## 어떤 사진을 쓰나
+
+- **실제 강아지와 산책 사진만** 써요. 그림, 캐릭터, 스톡 사진을 넣지 않아요.
+- 시안에는 창업자가 시터로 일하며 찍은 사진 네 장(보리, 콩이, 두부, 구름)을 써요. `assets/photos/`에 있어요.
+- 주인공이 헷갈릴 수 있는 사진(시터 프로필 맨 위 사진처럼)에는 "김하늘 시터가 산책하며 찍은 사진" 같은 라벨을 붙여요.
+- 공개 게시물에는 산책 경로 지도를 올리지 않아요. 생활 반경이 드러나기 때문이에요.
+
+## 비율은 세 가지
+
+| 비율 | 쓰는 곳 | 모서리 |
+|---|---|---|
+| 1:1 | 강아지 타일, 목록 썸네일 | `r4`(큰 타일), `r2`(작은 썸네일) |
+| 4:3 | 산책 기록, 산책 글 | `r4` |
+| 원 | 사람 프로필 | `full` |
+
+```preview
+<div style="display:flex;gap:12px;align-items:flex-end">
+  <img src="img/bori.jpg" alt="" style="width:112px;height:112px;object-fit:cover;border-radius:16px">
+  <img src="img/kong.jpg" alt="" style="width:160px;height:120px;object-fit:cover;border-radius:16px">
+  <img src="img/dubu.jpg" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:9999px">
+</div>
+```
+
+- 사진은 칸을 꽉 채워요(`object-fit: cover`). 사진이 늘어나거나 찌그러지지 않아요.
+- 사진이 들어오기 전에는 같은 칸을 옅은 바탕(`bg-neutral-weak`)으로 채워 둬요.
+
+## 사진 위 글자
+
+사진 위에 글자를 올릴 때만 아래쪽에 어두운 띠를 깔아요. 그 밖에는 사진 위에 글자를 올리지 않고, 사진 아래에 써요.
+
+## 사진이 없을 때
+
+| 누구 | 모습 |
+|---|---|
+| 강아지 | 강아지 얼굴 선 그림 + 그 강아지 색([시그니처 그림](signature.html)) |
+| 사람(보호자, 시터) | 이름 첫 글자 + 이름에서 고른 색 |
+
+```preview
+<div style="display:flex;gap:16px;align-items:center">
+  <div class="r-noph r-noph--sand" style="width:64px;height:64px">{{icon:dog}}</div>
+  <span class="md-initial md-initial--sky" role="img" aria-label="김하늘 사진 자리" style="width:48px;height:48px">김</span>
+</div>
+```
+
+- 내 강아지에는 오른쪽 아래에 작은 카메라 표시를 달아, 사진을 넣고 싶게 해요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/color-roles.html -->
+
+# 색: 역할
+
+> **이 문서를 읽고 나면**
+> - 색 토큰 이름이 어떻게 지어졌는지 알 수 있어요.
+> - 바탕, 글자, 테두리 자리마다 어떤 토큰을 쓰는지 알 수 있어요.
+
+## 원칙
+
+화면에는 색 값(`#00733A`, `oklch(...)`)을 직접 쓰지 않고 **역할 이름**을 써요. 역할로 쓰면 다크 테마에서 알맞은 색으로 저절로 바뀌고, 나중에 브랜드 색을 바꿔도 화면을 하나하나 고치지 않아도 돼요.
+
+이름은 세 조각이에요: **자리 - 역할 - 세기**
+
+| 조각 | 값 | 뜻 |
+|---|---|---|
+| 자리 | `bg` | 바탕(면, 버튼 채움) |
+| | `fg` | 글자와 아이콘 |
+| | `stroke` | 테두리와 선 |
+| 역할 | `layer` | 화면의 층(바탕, 떠 있는 면, 가장 아래 면) |
+| | `neutral` | 검정과 회색. 대부분의 것 |
+| | `brand` | 숲 초록. [초록 쓰는 법](color-brand.html)을 따라요 |
+| | `critical`, `warning`, `informative`, `positive` | 오류, 주의, 안내, 확정 |
+| | `tint-*` | 강아지 색과 사람 자리 색(모래, 이끼, 하늘, 복숭아) |
+| 세기 | `solid` / `weak` | 꽉 찬 색 / 옅은 색 |
+| | `-pressed` | 누르는 동안 |
+| | `muted`, `subtle` | 글자의 두 번째, 세 번째 단계 |
+
+짝을 지켜요. `bg-brand-solid` 위 글자는 `fg-on-brand-solid`, `bg-critical-weak` 위 글자는 `fg-critical`처럼 표의 "쓰는 곳"에 적힌 짝으로 써요.
+
+## 바탕
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `bg-layer-default` | oklch(100% 0 150) | oklch(16% 0.006 150) | 화면 바탕. 목록과 본문이 놓이는 기본 면. |
+| `bg-layer-floating` | oklch(100% 0 150) | oklch(21% 0.008 150) | 떠 있는 면: 바텀시트, 스낵바 아래 시트, 메뉴. |
+| `bg-layer-basement` | oklch(96.5% 0.004 150) | oklch(12% 0.005 150) | 가장 아래 면: 목록 묶음 사이 8px 띠, 지도 바탕, 예약 카드와 채팅 위 예약 바, 시간 휠과 달력 바탕. |
+| `bg-neutral-weak` | oklch(95.5% 0.004 150) | oklch(25% 0.008 150) | 약한 채움: 칩, 보조 버튼(Neutral Weak), 스켈레톤, 사진 자리, 선택된 목록 행과 주소 행. |
+| `bg-neutral-weak-pressed` | oklch(92.5% 0.004 150) | oklch(30% 0.008 150) | bg-neutral-weak를 누르는 동안. |
+| `bg-neutral-solid` | oklch(25% 0.01 150) | oklch(93% 0.006 150) | 강한 중립 채움: 선택된 칩, 스낵바, 정산 금액 카드. 위 글자는 fg-on-neutral-solid. 버튼에는 쓰지 않습니다. |
+| `bg-neutral-solid-pressed` | oklch(33% 0.01 150) | oklch(85% 0.006 150) | bg-neutral-solid를 누르는 동안. |
+| `bg-disabled` | oklch(94% 0.004 150) | oklch(24% 0.006 150) | 비활성 버튼과 입력창 바탕. 위 글자는 fg-disabled. |
+| `bg-overlay` | #00000080 | #000000a6 | 바텀시트와 다이얼로그 뒤 어둡게 덮는 막. |
+| `bg-transparent-pressed` | #0000000f | #ffffff14 | 바탕이 투명한 요소(목록 행, 아이콘 버튼, 탭)를 누르는 동안. |
+
+## 글자와 아이콘
+
+글자의 세 단계는 **제목과 본문(`fg-neutral`) → 설명(`fg-neutral-muted`) → 캡션과 시간(`fg-neutral-subtle`)** 이에요. 한 화면에서 이 셋이면 충분해요.
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `fg-neutral` | oklch(20% 0.01 150) | oklch(96% 0.004 150) | 본문과 제목. 모든 bg-layer와 bg-neutral-weak 위. |
+| `fg-neutral-muted` | oklch(40% 0.01 150) | oklch(84% 0.006 150) | 두 번째 글자: 한 줄 소개, 설명. |
+| `fg-neutral-subtle` | oklch(52% 0.008 150) | oklch(72% 0.006 150) | 세 번째 글자: 캡션, 시간, 태그 그룹, 비선택 탭 레이블. 모든 바탕 위 4.5:1 이상. |
+| `fg-placeholder` | oklch(52% 0.006 150) | oklch(68% 0.006 150) | 입력창 자리표시자. |
+| `fg-disabled` | oklch(72% 0.004 150) | oklch(45% 0.006 150) | 비활성 글자. 대비 기준에서 제외되므로 의미를 싣지 않습니다. |
+| `fg-on-neutral-solid` | oklch(100% 0 150) | oklch(16% 0.006 150) | bg-neutral-solid 위 글자와 아이콘. |
+
+대비는 그 글자가 놓이는 바탕 위에서 잰 값이에요(라이트, 다크). 빨간 숫자는 기준(글자 4.5, 테두리 3)보다 낮다는 뜻이에요. 비활성 글자와 꾸미는 선(목록 구분선, 장식 테두리)은 기준에서 빠져요.
+
+## 테두리와 선
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `stroke-neutral-subtle` | oklch(92% 0.004 150) | oklch(24% 0.008 150) | 목록 구분선, 카드 테두리처럼 의미 없는 선. |
+| `stroke-neutral-weak` | oklch(88% 0.004 150) | oklch(30% 0.008 150) | Neutral Outline 버튼과 칩 테두리(장식용). |
+| `stroke-neutral-solid` | oklch(60% 0.006 150) | oklch(58% 0.006 150) | 입력창, 체크박스처럼 경계가 뜻을 가지는 컨트롤 테두리. 3:1 이상. |
+| `stroke-neutral-contrast` | oklch(20% 0.01 150) | oklch(96% 0.004 150) | 포커스된 입력창 테두리, 선택된 Outline 칩. |
+| `stroke-brand-solid` | oklch(46% 0.12 152) | oklch(70% 0.13 152) | Brand Outline 버튼 테두리. |
+| `stroke-critical-solid` | oklch(50% 0.19 27) | oklch(70% 0.16 27) | 오류 입력창 테두리. |
+| `stroke-focus-ring` | oklch(52% 0.16 250) | oklch(74% 0.12 250) | 키보드 포커스 링, 2px 실선. 모든 바탕 위 3:1 이상. |
+
+## 상태 색
+
+오류, 주의, 안내, 확정은 **단어와 함께** 써요. 색만 보고 뜻을 알아야 하는 화면은 만들지 않아요.
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `bg-critical-solid` | oklch(53% 0.19 27) | oklch(53% 0.19 27) | 되돌릴 수 없는 위험 행동 버튼(예약 취소 확정). 위 글자는 fg-on-critical-solid. |
+| `bg-critical-weak` | oklch(96.5% 0.018 27) | oklch(26% 0.05 27) | 오류 콜아웃과 배지 바탕. 위 글자는 fg-critical. |
+| `bg-informative-weak` | oklch(96.5% 0.018 250) | oklch(26% 0.05 250) | 안내 콜아웃 바탕(보험 안내). 위 글자는 fg-informative 또는 fg-neutral. |
+| `bg-warning-weak` | oklch(97% 0.04 90) | oklch(28% 0.05 85) | 주의 콜아웃 바탕. 위 글자는 fg-warning 또는 fg-neutral. |
+| `fg-on-critical-solid` | oklch(100% 0 150) | oklch(100% 0 150) | bg-critical-solid 위 글자. |
+| `fg-critical` | oklch(50% 0.19 27) | oklch(72% 0.16 27) | 오류 문장, 위험 메뉴 항목. |
+| `fg-informative` | oklch(50% 0.16 250) | oklch(74% 0.12 250) | 안내 문장과 산책 경로선. |
+| `fg-positive` | oklch(46% 0.12 152) | oklch(76% 0.14 152) | 확정, 산책 완료. 브랜드와 같은 초록 계열이라 항상 단어와 함께 씁니다. |
+| `fg-warning` | oklch(50% 0.11 70) | oklch(82% 0.13 85) | 주의 문장. |
+
+## 강아지 색과 사람 자리 색
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `bg-tint-sand` | oklch(94% 0.03 80) | oklch(30% 0.04 75) | 사진이 없는 사람 자리(이니셜 원) 바탕, 이름에서 고른 네 색 중 하나. 위 글자는 fg-tint-sand. |
+| `fg-tint-sand` | oklch(42% 0.07 70) | oklch(86% 0.06 75) | bg-tint-sand 위 이니셜과 배변 기록 핀. |
+| `bg-tint-sky` | oklch(94% 0.03 240) | oklch(30% 0.04 240) | 이니셜 원 바탕(하늘). 위 글자는 fg-tint-sky. |
+| `fg-tint-sky` | oklch(42% 0.08 245) | oklch(84% 0.07 245) | bg-tint-sky 위 이니셜과 쉬 기록 핀. |
+| `bg-tint-moss` | oklch(94% 0.035 140) | oklch(30% 0.045 140) | 이니셜 원 바탕(이끼). 위 글자는 fg-tint-moss. |
+| `fg-tint-moss` | oklch(40% 0.08 145) | oklch(85% 0.08 145) | bg-tint-moss 위 이니셜. |
+| `bg-tint-peach` | oklch(94% 0.035 40) | oklch(30% 0.045 40) | 이니셜 원 바탕(복숭아). 위 글자는 fg-tint-peach. |
+| `fg-tint-peach` | oklch(45% 0.09 40) | oklch(85% 0.08 40) | bg-tint-peach 위 이니셜. |
+| `fg-rating` | oklch(76% 0.15 78) | oklch(80% 0.15 78) | 별점의 별 아이콘에만. 글자에는 쓰지 않고, 옆에 숫자를 함께 씁니다(4.9). |
+
+## 하지 마요
+
+- 색 값을 화면에 직접 쓰지 않아요.
+- 역할이 맞지 않는 토큰을 "색이 비슷해서" 빌려 쓰지 않아요. 예: 확정 배지에 `fg-brand`를 쓰지 않고 `fg-positive`를 써요.
+- 회색 단계를 새로 만들지 않아요. `muted`와 `subtle` 사이가 필요해 보이면 위계를 다시 봐요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/color-palette.html -->
+
+# 색: 팔레트와 다크
+
+> **이 문서를 읽고 나면**
+> - 색 토큰 전체의 라이트, 다크 값을 한눈에 볼 수 있어요.
+> - 다크 테마에서 무엇이 어떻게 바뀌는지 알 수 있어요.
+
+## 원칙
+
+- 바탕은 평평한 흰색, 색은 숲 초록 하나예요. 회색에는 초록빛이 아주 살짝 돌아요(색상 150).
+- 값은 `oklch`(밝기, 채도, 색상)로 적어요. 밝기 숫자만 보고도 대비를 가늠할 수 있어서예요.
+- **다크 테마는 뒤집기가 아니에요.** 단계마다 따로 골랐어요. 바탕은 초록빛이 살짝 도는 짙은 회색이고, 떠 있는 면일수록 조금 밝아요. 브랜드 채움은 그대로 두고, 초록 글자(`fg-brand`)만 밝게 올려요.
+
+## 전체
+
+표의 왼쪽 두 칸이 라이트와 다크예요. 칸에 손을 올리면 값이 보여요. 이 표는 `design/system/tokens.json`에서 바로 그려서, 토큰을 바꾸면 따라 바뀌어요.
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `bg-layer-default` | oklch(100% 0 150) | oklch(16% 0.006 150) | 화면 바탕. 목록과 본문이 놓이는 기본 면. |
+| `bg-layer-floating` | oklch(100% 0 150) | oklch(21% 0.008 150) | 떠 있는 면: 바텀시트, 스낵바 아래 시트, 메뉴. |
+| `bg-layer-basement` | oklch(96.5% 0.004 150) | oklch(12% 0.005 150) | 가장 아래 면: 목록 묶음 사이 8px 띠, 지도 바탕, 예약 카드와 채팅 위 예약 바, 시간 휠과 달력 바탕. |
+| `bg-neutral-weak` | oklch(95.5% 0.004 150) | oklch(25% 0.008 150) | 약한 채움: 칩, 보조 버튼(Neutral Weak), 스켈레톤, 사진 자리, 선택된 목록 행과 주소 행. |
+| `bg-neutral-weak-pressed` | oklch(92.5% 0.004 150) | oklch(30% 0.008 150) | bg-neutral-weak를 누르는 동안. |
+| `bg-neutral-solid` | oklch(25% 0.01 150) | oklch(93% 0.006 150) | 강한 중립 채움: 선택된 칩, 스낵바, 정산 금액 카드. 위 글자는 fg-on-neutral-solid. 버튼에는 쓰지 않습니다. |
+| `bg-neutral-solid-pressed` | oklch(33% 0.01 150) | oklch(85% 0.006 150) | bg-neutral-solid를 누르는 동안. |
+| `bg-brand-solid` | oklch(50% 0.13 152) | oklch(50% 0.13 152) | 숲 초록 채움. 화면에서 가장 중요한 행동 하나(요청 보내기, 산책 시작)와 선택된 체크박스. 위 글자는 fg-on-brand-solid. |
+| `bg-brand-solid-pressed` | oklch(44% 0.115 152) | oklch(44% 0.115 152) | bg-brand-solid를 누르는 동안. |
+| `bg-brand-weak` | oklch(96.5% 0.025 152) | oklch(26% 0.05 152) | 옅은 초록: "같은 아파트" 배지, 브랜드 배지 바탕. 반복 기간 띠와 선택된 목록 행에는 쓰지 않습니다(bg-neutral-weak). 위 글자는 fg-brand 또는 fg-neutral. |
+| `bg-brand-weak-pressed` | oklch(93% 0.045 152) | oklch(31% 0.06 152) | bg-brand-weak를 누르는 동안. |
+| `bg-critical-solid` | oklch(53% 0.19 27) | oklch(53% 0.19 27) | 되돌릴 수 없는 위험 행동 버튼(예약 취소 확정). 위 글자는 fg-on-critical-solid. |
+| `bg-critical-weak` | oklch(96.5% 0.018 27) | oklch(26% 0.05 27) | 오류 콜아웃과 배지 바탕. 위 글자는 fg-critical. |
+| `bg-informative-weak` | oklch(96.5% 0.018 250) | oklch(26% 0.05 250) | 안내 콜아웃 바탕(보험 안내). 위 글자는 fg-informative 또는 fg-neutral. |
+| `bg-warning-weak` | oklch(97% 0.04 90) | oklch(28% 0.05 85) | 주의 콜아웃 바탕. 위 글자는 fg-warning 또는 fg-neutral. |
+| `bg-disabled` | oklch(94% 0.004 150) | oklch(24% 0.006 150) | 비활성 버튼과 입력창 바탕. 위 글자는 fg-disabled. |
+| `fg-neutral` | oklch(20% 0.01 150) | oklch(96% 0.004 150) | 본문과 제목. 모든 bg-layer와 bg-neutral-weak 위. |
+| `fg-neutral-muted` | oklch(40% 0.01 150) | oklch(84% 0.006 150) | 두 번째 글자: 한 줄 소개, 설명. |
+| `fg-neutral-subtle` | oklch(52% 0.008 150) | oklch(72% 0.006 150) | 세 번째 글자: 캡션, 시간, 태그 그룹, 비선택 탭 레이블. 모든 바탕 위 4.5:1 이상. |
+| `fg-placeholder` | oklch(52% 0.006 150) | oklch(68% 0.006 150) | 입력창 자리표시자. |
+| `fg-disabled` | oklch(72% 0.004 150) | oklch(45% 0.006 150) | 비활성 글자. 대비 기준에서 제외되므로 의미를 싣지 않습니다. |
+| `fg-brand` | oklch(46% 0.12 152) | oklch(76% 0.14 152) | 초록 글자: bg-brand-weak 위 배지 글자, 반복 산책하는 날의 숫자와 점. 선택된 탭은 fg-neutral(굵게)이에요. |
+| `fg-on-brand-solid` | oklch(100% 0 150) | oklch(100% 0 150) | bg-brand-solid 위 글자와 아이콘. |
+| `fg-on-neutral-solid` | oklch(100% 0 150) | oklch(16% 0.006 150) | bg-neutral-solid 위 글자와 아이콘. |
+| `fg-on-critical-solid` | oklch(100% 0 150) | oklch(100% 0 150) | bg-critical-solid 위 글자. |
+| `fg-critical` | oklch(50% 0.19 27) | oklch(72% 0.16 27) | 오류 문장, 위험 메뉴 항목. |
+| `fg-informative` | oklch(50% 0.16 250) | oklch(74% 0.12 250) | 안내 문장과 산책 경로선. |
+| `fg-positive` | oklch(46% 0.12 152) | oklch(76% 0.14 152) | 확정, 산책 완료. 브랜드와 같은 초록 계열이라 항상 단어와 함께 씁니다. |
+| `fg-warning` | oklch(50% 0.11 70) | oklch(82% 0.13 85) | 주의 문장. |
+| `stroke-neutral-subtle` | oklch(92% 0.004 150) | oklch(24% 0.008 150) | 목록 구분선, 카드 테두리처럼 의미 없는 선. |
+| `stroke-neutral-weak` | oklch(88% 0.004 150) | oklch(30% 0.008 150) | Neutral Outline 버튼과 칩 테두리(장식용). |
+| `stroke-neutral-solid` | oklch(60% 0.006 150) | oklch(58% 0.006 150) | 입력창, 체크박스처럼 경계가 뜻을 가지는 컨트롤 테두리. 3:1 이상. |
+| `stroke-neutral-contrast` | oklch(20% 0.01 150) | oklch(96% 0.004 150) | 포커스된 입력창 테두리, 선택된 Outline 칩. |
+| `stroke-brand-solid` | oklch(46% 0.12 152) | oklch(70% 0.13 152) | Brand Outline 버튼 테두리. |
+| `stroke-critical-solid` | oklch(50% 0.19 27) | oklch(70% 0.16 27) | 오류 입력창 테두리. |
+| `stroke-focus-ring` | oklch(52% 0.16 250) | oklch(74% 0.12 250) | 키보드 포커스 링, 2px 실선. 모든 바탕 위 3:1 이상. |
+| `bg-overlay` | #00000080 | #000000a6 | 바텀시트와 다이얼로그 뒤 어둡게 덮는 막. |
+| `bg-transparent-pressed` | #0000000f | #ffffff14 | 바탕이 투명한 요소(목록 행, 아이콘 버튼, 탭)를 누르는 동안. |
+| `bg-tint-sand` | oklch(94% 0.03 80) | oklch(30% 0.04 75) | 사진이 없는 사람 자리(이니셜 원) 바탕, 이름에서 고른 네 색 중 하나. 위 글자는 fg-tint-sand. |
+| `fg-tint-sand` | oklch(42% 0.07 70) | oklch(86% 0.06 75) | bg-tint-sand 위 이니셜과 배변 기록 핀. |
+| `bg-tint-sky` | oklch(94% 0.03 240) | oklch(30% 0.04 240) | 이니셜 원 바탕(하늘). 위 글자는 fg-tint-sky. |
+| `fg-tint-sky` | oklch(42% 0.08 245) | oklch(84% 0.07 245) | bg-tint-sky 위 이니셜과 쉬 기록 핀. |
+| `bg-tint-moss` | oklch(94% 0.035 140) | oklch(30% 0.045 140) | 이니셜 원 바탕(이끼). 위 글자는 fg-tint-moss. |
+| `fg-tint-moss` | oklch(40% 0.08 145) | oklch(85% 0.08 145) | bg-tint-moss 위 이니셜. |
+| `bg-tint-peach` | oklch(94% 0.035 40) | oklch(30% 0.045 40) | 이니셜 원 바탕(복숭아). 위 글자는 fg-tint-peach. |
+| `fg-tint-peach` | oklch(45% 0.09 40) | oklch(85% 0.08 40) | bg-tint-peach 위 이니셜. |
+| `fg-rating` | oklch(76% 0.15 78) | oklch(80% 0.15 78) | 별점의 별 아이콘에만. 글자에는 쓰지 않고, 옆에 숫자를 함께 씁니다(4.9). |
+
+## 다크 테마에서 바뀌는 것
+
+| | 라이트 | 다크 |
+|---|---|---|
+| 화면 바탕 | 흰색 | 짙은 회색 |
+| 떠 있는 면 | 흰색 | 바탕보다 한 단계 밝은 회색 |
+| 가장 아래 면(띠) | 옅은 회색 | 바탕보다 어두운 회색 |
+| 숲 초록 채움 | 그대로 | 그대로 |
+| 초록 글자 | 짙은 초록 | 밝은 초록 |
+| 그림자 | 옅게 | 진하게(어두운 바탕에서도 보이게) |
+| 로고 마크 | 숲색 | 흰 마크나 밝게 올린 초록 |
+
+## 점검할 것
+
+- [ ] 두 테마 모두에서 글자 대비가 4.5 이상이에요(위 표의 대비 칸)
+- [ ] 입력창, 체크박스 테두리와 포커스 링은 3 이상이에요
+- [ ] 다크 테마 화면을 따로 한 번 봤어요
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/color-brand.html -->
+
+# 색: 초록 쓰는 법
+
+> **이 문서를 읽고 나면**
+> - 숲 초록을 어디에 쓰고 어디에 쓰지 않는지 알 수 있어요.
+> - 한 화면에서 초록이 바르게 쓰였는지 점검할 수 있어요.
+
+## 원칙
+
+**초록은 한 화면에서 가장 중요한 행동 하나에만 써요.** 초록이 드물수록 그 버튼이 또렷해지고, 화면이 차분해 보여요. 나머지 버튼, 칩, 탭, 고른 상태는 모두 중립(검정과 회색)이에요.
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `bg-brand-solid` | oklch(50% 0.13 152) | oklch(50% 0.13 152) | 숲 초록 채움. 화면에서 가장 중요한 행동 하나(요청 보내기, 산책 시작)와 선택된 체크박스. 위 글자는 fg-on-brand-solid. |
+| `bg-brand-solid-pressed` | oklch(44% 0.115 152) | oklch(44% 0.115 152) | bg-brand-solid를 누르는 동안. |
+| `bg-brand-weak` | oklch(96.5% 0.025 152) | oklch(26% 0.05 152) | 옅은 초록: "같은 아파트" 배지, 브랜드 배지 바탕. 반복 기간 띠와 선택된 목록 행에는 쓰지 않습니다(bg-neutral-weak). 위 글자는 fg-brand 또는 fg-neutral. |
+| `bg-brand-weak-pressed` | oklch(93% 0.045 152) | oklch(31% 0.06 152) | bg-brand-weak를 누르는 동안. |
+| `fg-brand` | oklch(46% 0.12 152) | oklch(76% 0.14 152) | 초록 글자: bg-brand-weak 위 배지 글자, 반복 산책하는 날의 숫자와 점. 선택된 탭은 fg-neutral(굵게)이에요. |
+| `fg-on-brand-solid` | oklch(100% 0 150) | oklch(100% 0 150) | bg-brand-solid 위 글자와 아이콘. |
+| `stroke-brand-solid` | oklch(46% 0.12 152) | oklch(70% 0.13 152) | Brand Outline 버튼 테두리. |
+
+## 초록이 가는 곳
+
+| 자리 | 토큰 | 예 |
+|---|---|---|
+| 그 화면의 가장 중요한 버튼 하나 | `bg-brand-solid` | 시터 찾기, 요청 보내기, 예약 확정, 산책 시작 |
+| 체크된 체크박스 | `bg-brand-solid` | 약관 동의 |
+| "같은 아파트" 배지 | `bg-brand-weak` + `fg-brand` | 시터 이름 옆 |
+| 반복 산책하는 날 | `fg-brand` 숫자와 점 | 달력 |
+| 확정, 산책 완료 | `fg-positive` + 단어 | "확정" 배지 |
+
+## 초록이 가지 않는 곳
+
+| 자리 | 대신 쓰는 것 |
+|---|---|
+| 고른 카드, 고른 줄 | 2px `fg-neutral` 테두리와 검은 체크 |
+| 고른 칩, 고른 날짜 | `bg-neutral-solid` 채움 |
+| 지금 탭 | `fg-neutral` 굵게 |
+| 두 번째, 세 번째 버튼 | 중립 버튼(`bg-neutral-weak`) |
+| 링크처럼 보이는 글 | 밑줄이 있는 `fg-neutral` |
+| 장식, 배경 | 쓰지 않아요 |
+
+```do 초록은 아래 버튼 하나, 고른 것은 검은 테두리
+<div style="display:grid;gap:8px">
+  <div class="r-rows">
+    <div class="r-row" aria-checked="true" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">30분</b><span class="r-tick" style="background:var(--bg-neutral-solid);color:var(--fg-on-neutral-solid);box-shadow:none">{{icon:check}}</span></div>
+    <div class="r-row" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">60분</b><span class="r-tick"></span></div>
+  </div>
+  <button class="r-btn r-btn--brand" type="button">30분 산책 맡기기</button>
+</div>
+```
+
+```dont 고른 것까지 초록이면 어느 것이 버튼인지 흐려져요
+<div style="display:grid;gap:8px">
+  <div class="r-rows">
+    <div class="r-row" style="justify-content:space-between;box-shadow:inset 0 0 0 2px var(--bg-brand-solid);background:var(--bg-brand-weak)"><b style="font:600 16px/22px var(--font-sans);color:var(--fg-brand)">30분</b><span class="r-tick" style="background:var(--bg-brand-solid);color:#fff;box-shadow:none">{{icon:check}}</span></div>
+    <div class="r-row" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">60분</b><span class="r-tick"></span></div>
+  </div>
+  <button class="r-btn r-btn--brand" type="button">30분 산책 맡기기</button>
+</div>
+```
+
+## 한 화면 점검
+
+- [ ] 초록 채움이 한 곳뿐이에요(체크박스 제외)
+- [ ] 고른 것은 검은 테두리나 검은 채움이에요
+- [ ] 확정과 완료는 초록 글자 옆에 단어가 있어요
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/typography.html -->
+
+# 글자
+
+> **이 문서를 읽고 나면**
+> - 어떤 글자 스타일을 어디에 쓰는지 알 수 있어요.
+> - 줄 간격, 자간, 굵기를 정하는 규칙을 알 수 있어요.
+
+## 원칙
+
+- **서체는 SUIT 하나예요.** 제목부터 본문까지 모두 SUIT를 써요. 둥글고 다정한 숫자와 넓은 굵기 범위 때문에 골랐어요. 없을 때는 Apple SD Gothic Neo, Pretendard, Noto Sans KR 순서로 대신해요.
+- **크기는 10단계만:** 12, 13, 14, 16, 17, 20, 22, 26, 30, 34px.
+- **굵기는 다섯 가지만:** 400 본문, 500 레이블, 600 이름과 버튼, 700 제목, 800 로그인과 완료 화면의 큰 말.
+- **한 화면의 글자 크기는 네 가지까지.** 보통 제목, 본문(16), 보조(13), 버튼(17).
+- 화면에는 크기를 직접 쓰지 않고 **스타일 이름**을 써요(`body`, `screen-title`).
+
+## 제목 스타일
+
+
+| 스타일 | 크기 / 줄 | 굵기 | 자간 | 쓰는 곳 |
+| --- | --- | --- | --- | --- |
+| `hero-title` | 30px / 40px | 800 | -0.8px | 로그인처럼 첫인상을 정하는 화면의 큰 말 한 줄(ExtraBold). 앱 전체에서 로그인과 완료 화면에만. |
+| `screen-title` | 26px / 36px | 700 | -0.6px | 화면에서 할 일을 묻는 큰 제목. 한 화면에 하나, 마침표 없이. 두 줄까지. |
+| `section-title` | 20px / 28px | 700 | -0.3px | 섹션 제목. |
+| `card-title` | 17px / 24px | 700 | 0 | 카드, 선택 카드, 주소 행의 첫 줄. |
+| `price` | 20px / 28px | 700 | -0.2px | 가격과 산책 길이처럼 행 왼쪽에 서는 숫자(고정폭 숫자). |
+| `figure` | 34px / 42px | 700 | -0.8px | 산책 시간과 거리처럼 혼자 서는 큰 숫자(고정폭 숫자). |
+| `wheel` | 22px / 44px | 700 | 0 | 시간 휠의 고른 값. 고르지 않은 값은 17px Medium fg-neutral-subtle. |
+
+## 역할 스타일
+
+버튼 글자, 목록 제목, 본문, 레이블, 보조 정보처럼 화면 곳곳에 되풀이되는 글자예요.
+
+
+| 스타일 | 크기 / 줄 | 굵기 | 자간 | 쓰는 곳 |
+| --- | --- | --- | --- | --- |
+| `button-large` | 17px / 24px | 600 | 0 | 화면 아래 큰 버튼(56px)과 소셜 로그인 버튼의 글자(SemiBold). |
+| `button-medium` | 16px / 22px | 600 | 0 | 중간 버튼(40px)의 글자. |
+| `button-small` | 14px / 20px | 600 | 0 | 작은 버튼(36px), 알약 버튼의 글자. |
+| `list-title` | 16px / 22px | 600 | 0 | 목록 행 제목, 강아지·시터 이름(SemiBold). 한 줄. |
+| `body` | 16px / 24px | 400 | 0 | 본문, 채팅, 화면 제목 아래 설명. 여러 줄. |
+| `body-strong` | 16px / 24px | 600 | 0 | 본문 안 강조(SemiBold). 버튼 글자에는 button-*를 써요. |
+| `label` | 14px / 20px | 500 | 0 | 입력창 위 이름, 칩 글자. |
+| `detail` | 13px / 19px | 400 | 0 | 목록 행의 보조 정보, 입력창 아래 안내와 오류. |
+| `tag` | 12px / 16px | 500 | 0 | 배지와 가장 작은 정보(Medium). 이보다 작게 쓰지 않아요. |
+
+## 단계(t1~t10)
+
+역할 스타일로 안 되는 자리에서만 써요. 크기는 위의 10단계와 같아요.
+
+
+| 스타일 | 크기 / 줄 | 굵기 | 자간 | 쓰는 곳 |
+| --- | --- | --- | --- | --- |
+| `t1` | 12px / 16px | 400 | 0 | 글자 스케일 t1(12px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t2` | 13px / 19px | 400 | 0 | 글자 스케일 t2(13px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t3` | 14px / 20px | 400 | 0 | 글자 스케일 t3(14px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t4` | 16px / 24px | 400 | 0 | 글자 스케일 t4(16px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t5` | 17px / 24px | 400 | 0 | 글자 스케일 t5(17px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t6` | 20px / 28px | 400 | 0 | 글자 스케일 t6(20px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t7` | 22px / 30px | 400 | 0 | 글자 스케일 t7(22px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t8` | 26px / 36px | 400 | 0 | 글자 스케일 t8(26px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t9` | 30px / 40px | 400 | 0 | 글자 스케일 t9(30px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+| `t10` | 34px / 42px | 400 | 0 | 글자 스케일 t10(34px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. |
+
+## 줄 간격과 자간
+
+| 글 | 줄 간격 | 자간 |
+|---|---|---|
+| 여러 줄 한국어 글 | 글자 크기의 1.5배(16px → 24px) | 0 |
+| 한 줄로 끝나는 제목, 버튼 | 1.35~1.4배(17px → 24px) | 0 |
+| 20px 이상 큰 제목 | 1.35~1.4배 | 조금 좁혀요(-0.2 ~ -0.8px) |
+
+17px 이하 글자의 자간은 늘 0이에요.
+
+## 줄 바꿈과 숫자
+
+- 단어 단위로 줄을 바꿔요(`word-break: keep-all`). "산책을 / 맡겨요"처럼 단어가 잘리지 않아요.
+- 가격, 시간, 거리 같은 숫자는 폭이 같은 숫자(`tabular-nums`)로 써요. 목록에서 자리가 흔들리지 않아요.
+
+## 글자 크기 설정
+
+- 코드에서 크기를 rem(16px = 1rem)으로 써요. 휴대폰 글자 크기 설정을 따라 커져요.
+- 앱은 iOS Dynamic Type과 Android 글꼴 크기를 따르고, 최대 1.5배(iOS 1.35배)로 제한해요.
+- 125%에서도 글자가 잘리지 않고 줄이 바뀌는지 확인해요.
+
+## 해요 / 하지 마요
+
+```do 제목 하나, 설명은 한 단계 작고 흐리게
+<div><h2 class="r-title">누구를 산책시킬까요?</h2><p class="r-sub">두 마리를 같이 맡겨도 돼요</p></div>
+```
+
+```dont 비슷한 크기와 굵기가 여러 개면 무엇이 먼저인지 흐려져요
+<div><h2 style="margin:0;font:700 22px/30px var(--font-sans)">산책 예약</h2><p style="margin:4px 0 0;font:700 20px/28px var(--font-sans)">누구를 산책시킬까요?</p><p style="margin:4px 0 0;font:600 17px/24px var(--font-sans)">두 마리를 같이 맡겨도 돼요</p></div>
+```
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/spacing.html -->
+
+# 간격
+
+> **이 문서를 읽고 나면**
+> - 여백에 쓰는 값과 그 이름을 알 수 있어요.
+> - 화면의 자리마다 몇 px을 쓰는지 알 수 있어요.
+
+## 원칙
+
+- **4px 격자예요.** 새 화면에서는 4, 8, 12, 16, 20, 24, 32, 40, 56만 써요.
+- 반 단계(2, 6, 10, 14px)는 예전 화면과의 호환을 위해 남아 있고, 새로 쓰지 않아요. 아래 표에서 흐린 줄이에요.
+- 값보다 **자리 이름**을 먼저 써요. 좌우 여백은 `gutter`, 제목과 설명 사이는 `stack-title`처럼요. 자리 이름이 있으면 그 이름을 써요.
+
+
+| 토큰 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| `x0_5` | 2px | (새로 쓰지 않음) 목록 제목과 보조 정보 사이. |
+| `x1` | 4px | 아이콘과 글자 사이. |
+| `x1_5` | 6px | (새로 쓰지 않음) 칩 레이블 좌우. |
+| `x2` | 8px | 칩 사이, 버튼 사이. |
+| `x2_5` | 10px | (새로 쓰지 않음) 중간 버튼 위아래 안쪽. |
+| `x3` | 12px | 목록 행 위아래 안쪽, 컴포넌트 사이 기본 간격. |
+| `x3_5` | 14px | (새로 쓰지 않음) 작은 버튼 좌우 안쪽. |
+| `x4` | 16px | 카드와 입력창 안쪽, 목록 행 위아래. 화면 좌우 여백은 gutter(20px)예요. |
+| `x5` | 20px | 상단 바와 화면 제목 사이, 큰 버튼 좌우 안쪽. |
+| `x6` | 24px | 섹션 사이. |
+| `x8` | 32px | 큰 묶음 사이. |
+| `x10` | 40px | 빈 상태 위아래. |
+| `x14` | 56px | 화면 맨 아래 여백(screen bottom). |
+| `gutter` | 20px | 화면 좌우 여백. 제목, 본문, 목록 글자, 버튼이 모두 이 선에서 시작해요. 사진 가로 띠만 화면 끝까지 닿아요. |
+| `stack-title` | 8px | 화면 제목과 그 아래 설명 사이. |
+| `stack-section` | 32px | 제목 묶음과 첫 내용 사이, 내용 묶음 사이. |
+| `cta-gap` | 12px | 하단 버튼 위 여백과 버튼 사이. |
+
+## 자리마다 쓰는 값
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 화면 좌우 | 20px | `gutter` |
+| 위 바 → 화면 제목 | 12px | `x3` |
+| 화면 제목 → 설명 | 8px | `stack-title` |
+| 설명 → 첫 내용 | 32px | `stack-section` |
+| 내용 묶음 사이 | 32px | `stack-section` |
+| 카드 안쪽 | 20px | `x5` |
+| 목록 행 위아래 | 16px | `x4` |
+| 선택지 사이(카드, 줄) | 8px | `x2` |
+| 아이콘과 글자 사이 | 4~8px | `x1`, `x2` |
+| 아래 버튼 칸 위 | 12px | `cta-gap` |
+| 아래 버튼 두 개 사이 | 12px | `cta-gap` |
+| 아래 버튼 칸 아래 | 안전 영역 + 12px(없으면 20px) | |
+| 빈 화면 위아래 | 40px | `x10` |
+
+```preview
+<div style="position:relative">
+  <h2 class="r-title">어떻게 함께할까요?</h2>
+  <p class="r-sub">나중에 더보기에서 다른 역할도 시작할 수 있어요</p>
+  <div style="height:32px;margin:0 -20px;background:repeating-linear-gradient(0deg,transparent 0 3px,var(--bg-informative-weak) 3px 4px);display:flex;align-items:center;padding-left:20px;font:500 12px/16px var(--font-sans);color:var(--fg-informative)">stack-section 32px</div>
+  <div class="r-cards" style="display:grid;gap:8px">
+    <div class="r-card"><span class="r-card__text"><b>산책을 맡길래요</b><small>바쁜 날, 같은 동네 이웃에게 강아지 산책을 부탁해요</small></span><span class="r-tick"></span></div>
+    <div class="r-card"><span class="r-card__text"><b>산책을 맡아 줄래요</b><small>시간 날 때 이웃 강아지를 산책시키고 돈을 받아요</small></span><span class="r-tick"></span></div>
+  </div>
+</div>
+```
+
+## 하지 마요
+
+- 표에 없는 값(5, 7, 15, 18px)을 쓰지 않아요.
+- 좌우 여백을 화면마다 다르게 하지 않아요(16과 20을 섞지 않기).
+- 위아래 여백을 눈대중으로 맞추지 않아요. `npm run audit`가 격자 밖 값을 찾아 줘요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/layout.html -->
+
+# 레이아웃
+
+> **이 문서를 읽고 나면**
+> - 화면 한 장이 어떤 영역으로 나뉘는지 알 수 있어요.
+> - 왼쪽 선, 안전 영역, 화면 끝까지 닿는 것의 규칙을 알 수 있어요.
+
+## 원칙
+
+- **왼쪽 선은 하나예요.** 제목, 본문, 목록 글자, 입력창, 버튼이 모두 왼쪽 20px(`gutter`)에서 시작해요. 줄이 맞으면 화면이 정돈돼 보이고, 어긋나면 어딘가 어색해 보여요.
+- 화면 끝까지 닿는 것은 **사진 가로 띠**와 **구분 띠**(`bg-layer-basement` 8px)뿐이에요.
+- 기준 화면 폭은 390px(iPhone 14, 15)이에요. 작은 화면(375px)과 큰 화면(430px)에서도 좌우 여백은 20px 그대로이고, 내용 폭이 늘거나 줄어요.
+
+## 화면의 세 영역
+
+| 영역 | 높이 | 들어가는 것 |
+|---|---|---|
+| 위 바(TopNav) | 56px(`top-navigation`) + 위 안전 영역 | 뒤로 가기, 제목, 오른쪽 버튼. 탭 첫 화면은 로고와 동네 이름 |
+| 본문 | 나머지 | 화면 제목 묶음, 내용. 스크롤돼요 |
+| 아래 칸 | 버튼 칸(BottomCTA) 또는 아래 탭(BottomNav 56px) | 그 화면의 가장 중요한 행동, 또는 탭 다섯 개 |
+
+```preview
+<div style="width:280px;margin:0 auto;border-radius:24px;box-shadow:inset 0 0 0 1px var(--stroke-neutral-weak);overflow:hidden;font:500 12px/16px var(--font-sans);color:var(--fg-neutral-muted)">
+  <div style="height:20px;background:var(--bg-layer-basement);display:flex;align-items:center;justify-content:center">위 안전 영역</div>
+  <div style="height:44px;display:flex;align-items:center;padding:0 16px;box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)">위 바 56px</div>
+  <div style="height:180px;padding:12px 16px;display:grid;align-content:start;gap:8px;background:repeating-linear-gradient(90deg,var(--bg-informative-weak) 0 16px,transparent 16px calc(100% - 16px),var(--bg-informative-weak) calc(100% - 16px))"><b style="font:700 16px/22px var(--font-sans);color:var(--fg-neutral)">화면 제목</b><span>본문(스크롤)</span><span style="color:var(--fg-informative)">좌우 gutter 20px</span></div>
+  <div style="padding:12px 16px 8px"><div class="r-btn r-btn--brand" style="height:40px;font-size:14px">가장 중요한 행동</div></div>
+  <div style="height:20px;background:var(--bg-layer-basement);display:flex;align-items:center;justify-content:center">아래 안전 영역</div>
+</div>
+```
+
+## 안전 영역
+
+- 위 안전 영역(상태 표시줄, 카메라)과 아래 안전 영역(홈 막대)에는 누를 것을 두지 않아요.
+- 아래 버튼 칸의 아래 여백은 **안전 영역 + 12px**, 안전 영역이 없는 기기는 20px이에요.
+- 지도, 사진처럼 화면을 꽉 채우는 것은 안전 영역 뒤까지 그려도 돼요. 그 위의 버튼만 안전 영역 안에 둬요.
+
+## 가로 띠
+
+사진이나 강아지를 가로로 넘겨 보는 띠는 화면 끝까지 닿아요. 첫 칸은 왼쪽 20px 선에서 시작하고, 끝 칸 뒤에도 20px을 남겨요. 그래서 넘기기 전에도 왼쪽 선이 맞아요.
+
+## 점검할 것
+
+- [ ] 글자와 버튼의 왼쪽 끝이 모두 20px 선에 있어요
+- [ ] 누를 것이 안전 영역 안에 있어요
+- [ ] 375px 화면에서 버튼 글자가 잘리지 않아요
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/radius.html -->
+
+# 모서리
+
+> **이 문서를 읽고 나면**
+> - 모서리 단계와 쓰는 곳을 알 수 있어요.
+> - 크기가 다른 것끼리 모서리를 어떻게 짝짓는지 알 수 있어요.
+
+## 원칙
+
+- 모서리는 **크기를 따라 커져요.** 작은 것은 작게, 큰 것은 크게 둥글어요. 같은 화면에서 크기가 비슷한 것끼리는 같은 모서리를 써요.
+- 알약 모양(`full`)은 칩, 아바타, 알림 배지처럼 **짧고 동그란 것**에만 써요. 56px 큰 버튼은 알약이 아니라 `r4`예요.
+
+
+| 토큰 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| `r1` | 4px | 중간 배지. |
+| `r1_5` | 6px | 큰 배지. |
+| `r2` | 8px | 작은·중간 버튼, 중간 입력창, 스낵바, 사진 썸네일. |
+| `r3` | 12px | 중간 입력창, 콜아웃, 작은 카드. |
+| `r4` | 16px | 큰 버튼(56px), 큰 입력창, 카드, 선택 카드, 강아지 사진 타일. |
+| `r6` | 24px | 바텀시트 위쪽 모서리. |
+| `full` | 9999px | 칩, 아바타, 알림 배지. |
+
+## 크기별 짝
+
+| 것 | 높이 | 모서리 |
+|---|---|---|
+| 배지 | 20~24px | `r1`, `r1_5` |
+| 작은 썸네일, 스낵바 | | `r2` |
+| 중간 버튼, 중간 입력창, 콜아웃 | 40px | `r3` |
+| 큰 버튼, 큰 입력창, 카드, 선택 카드, 강아지 타일 | 52~56px 이상 | `r4` |
+| 바텀시트 위쪽 | | `r6` |
+| 칩, 아바타, 알림 배지, 알약 버튼 | | `full` |
+
+카드 안에 다른 둥근 것이 들어가면, 안쪽 모서리는 바깥보다 한 단계 작게 해요(카드 `r4` 안 썸네일 `r2`).
+
+## 하지 마요
+
+- 표에 없는 모서리(10px, 20px)를 쓰지 않아요.
+- 한 줄에 놓인 버튼끼리 모서리를 다르게 하지 않아요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/elevation.html -->
+
+# 면과 깊이
+
+> **이 문서를 읽고 나면**
+> - 화면의 면을 어떻게 나누는지 알 수 있어요.
+> - 그림자와 유리를 어디에만 쓰는지 알 수 있어요.
+
+## 원칙
+
+- **면은 평평해요.** 질감, 색 그라데이션, 장식 그림자를 쓰지 않아요.
+- 층은 세 가지예요: 화면 바탕(`bg-layer-default`), 떠 있는 면(`bg-layer-floating`), 가장 아래 면(`bg-layer-basement`).
+- 구분은 **선 1px** 또는 **띠 8px**로 해요. 카드 안에 카드를 넣지 않아요.
+
+
+| 토큰 | light | dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| `bg-layer-default` | oklch(100% 0 150) | oklch(16% 0.006 150) | 화면 바탕. 목록과 본문이 놓이는 기본 면. |
+| `bg-layer-floating` | oklch(100% 0 150) | oklch(21% 0.008 150) | 떠 있는 면: 바텀시트, 스낵바 아래 시트, 메뉴. |
+| `bg-layer-basement` | oklch(96.5% 0.004 150) | oklch(12% 0.005 150) | 가장 아래 면: 목록 묶음 사이 8px 띠, 지도 바탕, 예약 카드와 채팅 위 예약 바, 시간 휠과 달력 바탕. |
+
+## 선과 띠
+
+| 나눌 것 | 쓰는 것 |
+|---|---|
+| 같은 묶음 안 줄과 줄 | 1px `stroke-neutral-subtle` 선 |
+| 서로 다른 묶음 | 8px `bg-layer-basement` 띠(화면 끝까지) |
+| 카드 둘레 | 1px `stroke-neutral-weak` 테두리, 그림자 없음 |
+
+```preview
+<div style="margin:-24px -20px">
+  <div style="padding:16px 20px;font:600 16px/22px var(--font-sans);box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)">보리</div>
+  <div style="padding:16px 20px;font:600 16px/22px var(--font-sans)">콩이</div>
+  <div class="r-band"></div>
+  <div style="padding:16px 20px;font:600 16px/22px var(--font-sans)">결제 수단</div>
+</div>
+```
+
+## 그림자
+
+
+| 토큰 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| `shadow-floating` | light: 0 2px 10px rgba(0, 0, 0, 0.08) · dark: 0 2px 10px rgba(0, 0, 0, 0.5) | 떠 있는 요소(메뉴, 플로팅 버튼)에만. 목록과 카드에는 그림자를 쓰지 않습니다. |
+
+그림자는 **떠 있는 것**에만 써요: 메뉴, 확인 창, 글쓰기 버튼. 목록과 카드에는 쓰지 않아요.
+
+## 유리
+
+- 유리(뒤가 흐릿하게 비치는 반투명 면)는 **떠 있는 컨트롤에만** 써요: 지도와 사진 위 버튼, 사진 위 설명 라벨.
+- 카드, 시트, 목록에는 쓰지 않아요.
+- 유리 위 글자도 대비 4.5 이상이 되게, 뒤가 밝든 어둡든 확인해요.
+
+## 겹침 막
+
+바텀시트와 확인 창 뒤는 `bg-overlay`로 어둡게 덮어요. 막을 누르면 시트가 닫혀요(확인 창은 닫히지 않아요).
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/iconography.html -->
+
+# 아이콘
+
+> **이 문서를 읽고 나면**
+> - 어떤 아이콘이 있고 어디에 쓰는지 알 수 있어요.
+> - 크기, 선 굵기, 글자와 짝짓는 법을 알 수 있어요.
+
+## 원칙
+
+- **Lucide**(ISC 라이선스) 선 아이콘 한 벌만 써요. 선 굵기 2px, 끝은 둥글게.
+- 필요한 것만 골라 `design/system/icons/`에 모아 둬요. 새 아이콘이 필요하면 Lucide에서 골라 이 폴더에 더하고, 폴더의 README 표에 쓰는 곳을 적어요.
+- **글자 기호(‹ ✓ +)나 이모지를 아이콘 대신 쓰지 않아요.** 글꼴마다 굵기와 위치가 달라 화면이 덜 다듬어져 보여요.
+
+## 목록
+
+아래는 폴더의 파일을 그대로 그린 거예요. 파일을 더하면 여기에도 생겨요. 사전 글과 미리보기에서는 `{{icon:이름}}`으로 불러요.
+
+
+- `alert`
+- `bell`
+- `calendar`
+- `camera`
+- `check`
+- `chevron-down`
+- `chevron-left`
+- `chevron-right`
+- `dog`
+- `footprints`
+- `heart`
+- `mail`
+- `map-pin`
+- `menu`
+- `message`
+- `paw`
+- `plus`
+- `users`
+- `x`
+
+## 크기
+
+| 크기 | 토큰 | 쓰는 곳 |
+|---|---|---|
+| 24px | `icon` | 기본. 위 바, 아래 탭, 목록 앞 아이콘 |
+| 20px | `icon-small` | 줄 안 보조 아이콘(화살표), 버튼 안 아이콘 |
+| 16px | | 도움말과 오류 문장 앞. 이보다 작게 쓰지 않아요 |
+| 14px | | 선택 표시 원(`tick`) 안의 체크만 |
+
+## 글자와 짝
+
+- 아이콘과 글자 사이는 4~8px(`x1`, `x2`)이에요.
+- 아이콘 색은 옆 글자 색과 같게 해요. 보조 아이콘은 한 단계 흐리게(`fg-neutral-subtle`).
+- 아이콘을 색 네모나 동그라미 안에 넣어 장식하지 않아요. 빈 화면의 큰 아이콘만 56px 원 안에 24px로 넣어요.
+
+## 아이콘만 있는 버튼
+
+- 누르는 영역은 44px 이상(`touch-min`)이에요. 아이콘이 24px이어도 둘레를 넓혀요.
+- 읽히는 이름을 꼭 붙여요(`aria-label="뒤로 가기"`).
+- 뜻이 분명한 곳(뒤로, 닫기, 알림, 더보기)에만 써요. 그 밖에는 글자를 함께 써요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/motion.html -->
+
+# 움직임
+
+> **이 문서를 읽고 나면**
+> - 움직임에 쓰는 시간과 곡선을 알 수 있어요.
+> - 들어오기, 고르기, 누르기가 실제로 어떻게 움직이는지 볼 수 있어요.
+
+## 원칙
+
+- **상태가 바뀔 때만 움직여요.** 가만히 있는 화면을 꾸미려고 움직이지 않아요.
+- **짧고 튀지 않게.** 크기를 넘었다가 돌아오는 튕김(스프링)은 쓰지 않아요. 모두 제자리에 부드럽게 멈춰요.
+- 화면 전환은 iOS와 Android의 기본 움직임을 따라요.
+- **움직임 줄이기** 설정이 켜져 있으면 크기 변화와 이동을 끄고, 색 변화만 남겨요.
+
+
+| 토큰 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| `duration-press` | 120ms | 누르는 동안 줄어들기와 색 바뀜. |
+| `duration-select` | 180ms | 고름 표시(테두리, 체크)가 나타나기. |
+| `duration-enter` | 280ms | 다음 질문, 시트, 토스트가 들어오기. |
+| `duration-screen` | 350ms | 화면 전환(플랫폼 기본을 따라요). |
+| `ease-standard` | cubic-bezier(0.2, 0, 0, 1) | 대부분의 변화. |
+| `ease-out-expo` | cubic-bezier(0.16, 1, 0.3, 1) | 들어오는 요소. 크기를 넘어서 튀지 않아요. |
+| `press-scale` | 0.97 | 누르는 동안 버튼·카드 크기(가로 200px 넘는 것은 0.98). |
+| `enter-distance` | 12px | 들어오는 요소가 아래에서 올라오는 거리. |
+
+## 견본
+
+미리보기 안 버튼을 눌러 보세요.
+
+```preview
+<style>
+.mv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mv-box{height:96px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--stroke-neutral-weak);display:grid;place-items:center;overflow:hidden}
+.mv-enter{width:64px;height:32px;border-radius:8px;background:var(--bg-neutral-solid)}
+.mv-go .mv-enter{animation:mv-in var(--duration-enter,280ms) var(--ease-out-expo,cubic-bezier(.16,1,.3,1)) both}
+@keyframes mv-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mv-tick{width:24px;height:24px;border-radius:9999px;box-shadow:inset 0 0 0 1.5px var(--stroke-neutral-weak);display:grid;place-items:center;color:transparent;transition:background-color 180ms,box-shadow 180ms,color 180ms}
+.mv-go .mv-tick{background:var(--bg-neutral-solid);box-shadow:none;color:#fff}
+.mv-tick svg{width:14px;height:14px}
+.mv-press{width:96px;height:40px;border-radius:12px;background:var(--bg-neutral-weak);transition:transform 120ms cubic-bezier(.2,0,0,1),background-color 120ms}
+.mv-box:active .mv-press{transform:scale(.97);background:var(--bg-neutral-weak-pressed)}
+.mv-cap{font:500 13px/19px var(--font-sans);color:var(--fg-neutral-muted);text-align:center;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.mv-go .mv-enter{animation:none}.mv-box:active .mv-press{transform:none}}
+</style>
+<div class="mv-row">
+  <div><div class="mv-box" id="a"><div class="mv-enter"></div></div><p class="mv-cap">들어오기 280ms</p></div>
+  <div><div class="mv-box" id="b"><div class="mv-tick">{{icon:check}}</div></div><p class="mv-cap">고르기 180ms</p></div>
+  <div><div class="mv-box"><div class="mv-press"></div></div><p class="mv-cap">누르고 있기 120ms</p></div>
+</div>
+<button class="r-btn r-btn--neutral r-btn--md" type="button" style="margin-top:16px" onclick="['a','b'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('mv-go');void e.offsetWidth;e.classList.add('mv-go')})">다시 보기</button>
+```
+
+## 언제 무엇을
+
+| 바뀌는 것 | 움직임 | 시간과 곡선 |
+|---|---|---|
+| 누르는 동안 | 색 한 단계 + 크기 0.97배(가로 200px 넘으면 0.98) | `duration-press`, `ease-standard` |
+| 고름 표시(테두리, 체크) | 나타나기 | `duration-select` |
+| 고르면 바로 넘어가는 화면 | 고른 표시를 180ms 보여 준 뒤 넘어가기 | `duration-select` 후 다음 |
+| 다음 질문, 시트, 스낵바 | 아래에서 12px 올라오며 나타나기 | `duration-enter`, `ease-out-expo`, `enter-distance` |
+| 답한 줄 | 위로 쌓이기 | `duration-enter` |
+| 화면 전환 | 플랫폼 기본 | `duration-screen` |
+
+## 모두돌봄에서 움직이는 곳
+
+- 새 질문이 아래에서 올라오고, 답한 줄이 위로 쌓여요.
+- 강아지를 고르면 홈 아래 덩어리가 접혀 사라져요.
+- 요청을 보내면 체크가 그려지는 완료 화면이 떠요.
+- 홈의 예약 카드에 웃는 길 경로가 한 번 그려져요.
+- 피드를 내리면 글쓰기 버튼이 알약에서 원으로 접혀요.
+
+움직임 줄이기 설정에서는 줄어들기, 반짝임(스켈레톤), 경로 그리기, 접힘이 모두 멈추고 끝난 모습으로 보여요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/feedback.html -->
+
+# 누름 피드백
+
+> **이 문서를 읽고 나면**
+> - 누르는 순간 무엇이 바뀌는지 알 수 있어요.
+> - 진동을 언제 주는지 알 수 있어요.
+
+## 원칙
+
+누를 수 있는 것은 **손가락이 닿는 순간** 반응해요. 반응이 있어야 "눌렸다"는 것을 알고, 반응이 같아야 앱이 한 벌로 느껴져요. 반응은 세 가지예요: 색, 크기, 진동.
+
+## 색
+
+누르는 동안 바탕이 한 단계 진해져요. 토큰마다 `-pressed` 짝이 있어요.
+
+| 기본 | 누르는 동안 |
+|---|---|
+| `bg-brand-solid` | `bg-brand-solid-pressed` |
+| `bg-neutral-weak` | `bg-neutral-weak-pressed` |
+| `bg-neutral-solid` | `bg-neutral-solid-pressed` |
+| 투명(목록 행, 아이콘 버튼, 탭) | `bg-transparent-pressed` |
+
+**불투명도로 누름을 표현하지 않아요.** 흐려지면 "비활성"처럼 보여요.
+
+## 크기
+
+- 버튼, 카드, 선택지는 누르는 동안 `press-scale`(0.97배)로 줄어들어요. 가로 200px이 넘는 큰 것은 0.98배예요. 큰 것이 0.97배면 너무 많이 움직여 보이기 때문이에요.
+- 가운데를 기준으로 줄고, **주변 요소는 움직이지 않아요.**
+- 목록 한 줄처럼 화면 폭을 다 쓰는 것은 줄지 않고 색만 바뀌어요.
+- 시간은 `duration-press`(120ms), 곡선은 `ease-standard`예요.
+
+```preview
+<div style="display:grid;gap:12px">
+  <button class="r-btn r-btn--brand" type="button">눌러 보세요</button>
+  <button class="r-btn r-btn--neutral" type="button">중립 버튼도 눌러 보세요</button>
+</div>
+```
+
+## 진동
+
+| 순간 | 진동 | 앱에서 |
+|---|---|---|
+| 고르기(카드, 줄, 칩) | 아주 가볍게 | iOS selection(`hapticSelect`) |
+| 끝냈어요(요청 보냄, 예약 확정) | 성공 | iOS success(`hapticSuccess`) |
+| 안 됐어요(결제 실패) | 오류 | iOS error |
+
+- 누를 때마다 진동하지 않아요. 고르기, 끝, 오류 세 순간에만 줘요.
+- 휴대폰의 진동 설정을 따라요.
+
+## 하지 마요
+
+- 누름을 불투명도나 그림자로 표현하지 않아요.
+- 누를 수 없는 것(그냥 글자, 사진)에 누름 반응을 주지 않아요.
+- 눌렀을 때 주변이 밀리거나 흔들리게 하지 않아요.
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/state.html -->
+
+# 상태
+
+> **이 문서를 읽고 나면**
+> - 부품이 가질 수 있는 상태 여섯 가지와 각각의 모습을 알 수 있어요.
+> - 상태를 색만으로 나타내지 않는 법을 알 수 있어요.
+
+## 원칙
+
+- 모든 부품은 같은 이름의 상태를 써요: **기본, 누름, 고름, 비활성, 오류, 로딩.** 부품 장의 상태 표도 이 순서예요.
+- **색만으로 구분하지 않아요.** 고름은 테두리와 체크로, 오류는 문장과 아이콘으로, 확정은 단어로도 보여요.
+- 부품 장에 없는 상태 모습은 화면에서 새로 만들지 않아요.
+
+## 여섯 가지
+
+| 상태 | 뜻 | 모습 |
+|---|---|---|
+| 기본 | 아무것도 안 한 상태 | 부품 그대로 |
+| 누름 | 손가락이 닿아 있는 동안 | 색 한 단계 + 0.97배([누름 피드백](feedback.html)) |
+| 고름 | 사용자가 고른 것 | 2px `fg-neutral` 테두리 + 흰 체크가 든 검은 원. 칩과 날짜는 `bg-neutral-solid` 채움 |
+| 비활성 | 지금 누를 수 없는 것 | `bg-disabled` 바탕, `fg-disabled` 글자 |
+| 오류 | 입력이 맞지 않음 | 2px `stroke-critical-solid` 테두리 + 아래 빨간 문장과 아이콘 |
+| 로딩 | 처리하는 중 | 버튼 안 도는 표시. 데이터 칸은 스켈레톤 |
+
+```preview
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div class="r-row" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">기본</b><span class="r-tick"></span></div>
+  <div class="r-row" aria-checked="true" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">고름</b><span class="r-tick" style="background:var(--bg-neutral-solid);color:var(--fg-on-neutral-solid);box-shadow:none">{{icon:check}}</span></div>
+  <div class="r-field"><span class="r-label">이메일</span><input class="r-input r-input--error" value="bori@" aria-invalid="true"><span class="r-help r-help--error">{{icon:alert}}이메일 주소를 다시 확인해 주세요</span></div>
+  <div class="r-field"><span class="r-label">이름</span><input class="r-input r-input--off" value="보리" disabled></div>
+</div>
+```
+
+## 비활성 대신
+
+**아직 고를 것이 남은 화면에 회색 비활성 버튼을 놓지 않아요.** 무엇을 하면 되는지 말해 주지 않기 때문이에요. 대신 버튼 자리에서 할 일을 말하거나(`r-btn--guide`), 고를 때까지 버튼을 숨겨요. 비활성은 "지금은 정말 할 수 없는 것"(예: 지난 날짜)에만 써요.
+
+## 데이터 칸의 네 모습
+
+불러오는 데이터가 있는 칸은 네 가지를 모두 그려요.
+
+| 모습 | 쓰는 부품 |
+|---|---|
+| 불러오는 중 | Skeleton |
+| 비어 있음 | EmptyState |
+| 안 됨 | Result(다시 하기 버튼) |
+| 채워짐 | 원래 내용 |
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/accessibility.html -->
+
+# 접근성
+
+> **이 문서를 읽고 나면**
+> - 누구나 쓸 수 있는 화면을 위해 지키는 기준을 알 수 있어요.
+> - 화면을 내보내기 전에 점검할 것을 알 수 있어요.
+
+## 원칙
+
+강아지를 맡기는 사람은 나이도, 시력도, 손도 다 달라요. 아래 기준은 "있으면 좋은 것"이 아니라 출시 기준이에요.
+
+## 대비
+
+| 것 | 기준 |
+|---|---|
+| 글자와 바탕 | 4.5 이상(두 테마 모두) |
+| 24px 이상 큰 글자 | 3 이상 |
+| 입력창·체크박스 테두리, 포커스 링, 뜻이 있는 아이콘 | 3 이상 |
+| 비활성 글자 | 기준에서 빠져요. 그래서 비활성 글자에 중요한 뜻을 싣지 않아요 |
+
+색 토큰마다 잰 대비는 [색: 역할](color-roles.html)의 표에 있어요.
+
+## 누르는 영역
+
+- 누를 수 있는 것은 **44×44px 이상**(`touch-min`)이에요. 36px 알약 버튼, 24px 아이콘 버튼은 둘레를 넓혀 44px을 맞춰요.
+- 누를 것끼리는 8px 이상 떨어뜨려요.
+
+## 읽히는 이름
+
+- 아이콘만 있는 버튼에는 이름을 붙여요: `aria-label="뒤로 가기"`.
+- 사진에는 무엇인지 적어요. 꾸밈 사진은 비워 둬요(`alt=""`).
+- 사진 없는 사람 자리는 "김하늘 사진 자리"처럼 읽혀요.
+- 모든 입력창은 보이는 이름(레이블)을 가져요. 자리표시자만으로 이름을 대신하지 않아요.
+- 도움말과 오류 문장은 입력창과 연결해요(`aria-describedby`).
+
+## 키보드와 포커스
+
+- 포커스는 2px `stroke-focus-ring` 실선으로 보여요.
+- 시간 휠, 달력, 선택 카드도 키보드로 움직이고 고를 수 있어요.
+- 순서는 화면에서 보이는 순서(위에서 아래, 왼쪽에서 오른쪽)예요.
+
+## 글자 크기와 움직임
+
+- 글자 크기는 rem으로 써서 휴대폰 설정을 따라요. 125%에서 잘리지 않는지 봐요.
+- 움직임 줄이기 설정에서는 크기 변화와 이동을 끄고 색 변화만 남겨요.
+
+## 점검표
+
+- [ ] 두 테마에서 글자 대비 4.5 이상
+- [ ] 누를 것 모두 44px 이상
+- [ ] 아이콘 버튼과 사진에 이름이 있어요
+- [ ] 입력창마다 보이는 레이블이 있어요
+- [ ] 상태를 색만으로 나타내지 않아요
+- [ ] 키보드만으로 끝까지 갈 수 있어요
+- [ ] 글자 크기 125%에서 잘리지 않아요
+- [ ] 움직임 줄이기에서 화면이 멈춘 모습으로 보여요
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/writing.html -->
+
+# 글쓰기
+
+> **이 문서를 읽고 나면**
+> - 제목, 설명, 버튼, 안내, 오류 문구를 같은 목소리로 쓸 수 있어요.
+> - 숫자, 날짜, 시간, 돈을 쓰는 법을 알 수 있어요.
+
+목소리(누구처럼 말하나)는 [성격과 목소리](../brand/voice.html)에 있어요. 이 장은 그 목소리를 문장으로 옮기는 규칙이에요.
+
+## 기본
+
+| 규칙 | 이렇게 | 이렇게 하지 않아요 |
+|---|---|---|
+| 해요체, 짧게 | 메일을 보냈어요 | 메일이 발송되었습니다 |
+| 사람의 행동으로 | 요청을 보냈어요 | 요청 처리가 완료됐어요 |
+| 익숙한 말 | 산책 경로 | GPS 트래킹 |
+| 존칭은 줄이기 | 등록할 수 있어요 | 등록하실 수 있으세요 |
+| 탓하지 않기 | 이메일 주소를 다시 확인해 주세요 | 잘못된 이메일입니다 |
+| 이유를 한 줄 | 공동현관 비밀번호는 확정된 시터에게, 산책 당일에만 보여요 | 비밀번호는 비공개입니다 |
+| 영어 쓰지 않기 | 로그인 | Sign in |
+
+## 마침표, 느낌표, 이모지
+
+- 제목, 버튼, 레이블, 메뉴, 한 줄 안내에는 **마침표를 찍지 않아요.**
+- 두 문장 이상인 안내만 마침표를 둬요.
+- **느낌표와 이모지는 쓰지 않아요.** 반가움은 문장 내용으로 전해요.
+
+## 제목
+
+- 화면에서 묻는 것을 그대로 물어요: "누구를 산책시킬까요?"
+- 결과 화면은 일어난 일을 말해요: "요청을 보냈어요"
+- 한 화면에 제목 하나, 짧게(한 줄 안에).
+
+## 버튼
+
+- **다음에 일어나는 일을 말해요.** "확인", "다음" 대신 "시터 찾기", "11월 9일 (월)에 걷기", "홈으로 가기".
+- 고른 답을 담아요: "보리와 산책 맡기기". 이름 뒤 조사(와/과, 을/를)는 받침에 맞춰요.
+- 고를 것이 남았으면 할 일을 말해요: "산책할 강아지를 골라 주세요".
+- 동사로 끝나는 짧은 말: "저장하기", "다시 보내기".
+
+## 입력창
+
+- 이름(레이블)은 명사로: "이메일", "강아지 이름".
+- 꼭 쓰지 않아도 되는 칸은 이름 뒤에 회색 "선택"을 붙여요. 괄호 "(선택)"은 쓰지 않아요.
+- 자리표시자는 예시로: "bori@example.com". 설명을 자리표시자에 넣지 않아요.
+
+## 오류
+
+- 무엇이 안 됐는지 + 어떻게 하면 되는지를 같이 써요: "인터넷 연결을 확인하고 다시 시도해 주세요".
+- 서버 오류 문구나 코드를 그대로 보여 주지 않아요.
+
+## 숫자, 날짜, 시간, 돈
+
+| 것 | 이렇게 | 이렇게 하지 않아요 |
+|---|---|---|
+| 숫자 | 아라비아 숫자로, 실제 값만: 3번, 120m | 세 번 |
+| 없을 때 | 후기 아직 없음 | 후기 0개 |
+| 날짜 | 11월 9일 (월) | 2026-11-09, 11/9 |
+| 시간 | 오후 2:00, 오전 7:30 | 14:00, 2PM |
+| 길이 | 30분, 짧게 동네 한 바퀴 | 30분 코스 |
+| 돈 | 15,000원 | 15000원, ₩15,000 |
+| 거리 | 120m, 1.2km | |
+
+## 상태 말
+
+짧게, 붙여 써요: 확정, 답장 대기, 대화 중, 산책중, 요청 닫힘.
+
+## 동네
+
+동네 이름을 넣으면 이웃이라는 느낌이 생겨요: "오늘 역삼동에서 산책한 강아지". 시안의 "역삼동"은 예시예요.
+
+---
+
 <!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/guide/writing-pages.html -->
 
 # 한 장 쓰는 법

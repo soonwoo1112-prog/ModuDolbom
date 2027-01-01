@@ -700,7 +700,7 @@ div.dg-size { cursor: default; min-height: 108px; }
     radial-gradient(50% 140% at 92% 150%, rgb(255 255 255 / .45), transparent 60%);
 }
 :root .md-tab { --press: 1; min-height: 56px; border-radius: var(--full); color: var(--fg-neutral-muted); font-size: 0.75rem; z-index: 0; transition: color 200ms var(--ease-easing); }
-:root .md-tab[aria-current="page"] { color: var(--fg-brand); font-weight: 700; }
+:root .md-tab[aria-current="page"] { color: var(--fg-neutral); font-weight: 700; }
 /* the lens: a capsule of clearer glass under the current tab; it lands with a small squash when the page opens
    and swells under the finger on any tab (liquid-glass-js's button press) */
 :root .md-tab::before {

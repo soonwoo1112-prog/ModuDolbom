@@ -15,27 +15,27 @@
 
 ## 브랜드
 
-- 성격과 목소리 (준비 중, 2단계): 동네 이웃처럼 말하는 법
-- 로고 (준비 중, 2단계): 마크, 락업, 앱 아이콘, 여백과 하지 말 것
-- 시그니처 그림 (준비 중, 2단계): 웃는 길과 강아지 얼굴 선 그림
-- 사진 (준비 중, 2단계): 강아지 사진, 사진이 없을 때, 사람 자리
+- [성격과 목소리](https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/voice.md): 동네 이웃처럼 말하는 법
+- [로고](https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/logo.md): 마크, 락업, 앱 아이콘, 여백과 하지 말 것
+- [시그니처 그림](https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/signature.md): 웃는 길과 강아지 얼굴 선 그림
+- [사진](https://soonwoo1112-prog.github.io/ModuDolbom/docs/brand/photo.md): 강아지 사진, 사진이 없을 때, 사람 자리
 
 ## Foundations
 
-- 색: 역할 (준비 중, 2단계): bg, fg, stroke 역할 이름과 쓰는 자리
-- 색: 팔레트와 다크 (준비 중, 2단계): 전체 값, 두 테마, 대비 수치
-- 색: 초록 쓰는 법 (준비 중, 2단계): 한 화면 한 곳과 허용되는 예외
-- 글자 (준비 중, 2단계): 스타일 26개, 10단계, 줄 간격과 자간, 글자 크기 설정
-- 간격 (준비 중, 2단계): 4px 격자와 자리마다 쓰는 값
-- 레이아웃 (준비 중, 2단계): 좌우 20px, 화면 영역, 안전 영역, 가로 띠
-- 모서리 (준비 중, 2단계): 단계와 크기별 짝
-- 면과 깊이 (준비 중, 2단계): 평평한 면, 띠, 유리, 그림자
-- 아이콘 (준비 중, 2단계): 아이콘 목록, 크기, 선 굵기, 글자와의 짝
-- 움직임 (준비 중, 2단계): 시간 네 단계, 곡선 두 가지, 움직이는 견본
-- 누름 피드백 (준비 중, 2단계): 색 바뀜, 줄어듦, 진동
-- 상태 (준비 중, 2단계): 기본, 누름, 고름, 비활성, 오류, 로딩
-- 접근성 (준비 중, 2단계): 대비, 누르는 영역, 읽히는 이름, 움직임 줄이기
-- 글쓰기 (준비 중, 2단계): 해요체, 숫자와 시간, 버튼과 오류 문구
+- [색: 역할](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/color-roles.md): bg, fg, stroke 역할 이름과 쓰는 자리
+- [색: 팔레트와 다크](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/color-palette.md): 전체 값, 두 테마, 대비 수치
+- [색: 초록 쓰는 법](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/color-brand.md): 한 화면 한 곳과 허용되는 예외
+- [글자](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/typography.md): 스타일 26개, 10단계, 줄 간격과 자간, 글자 크기 설정
+- [간격](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/spacing.md): 4px 격자와 자리마다 쓰는 값
+- [레이아웃](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/layout.md): 좌우 20px, 화면 영역, 안전 영역, 가로 띠
+- [모서리](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/radius.md): 단계와 크기별 짝
+- [면과 깊이](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/elevation.md): 평평한 면, 띠, 유리, 그림자
+- [아이콘](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/iconography.md): 아이콘 목록, 크기, 선 굵기, 글자와의 짝
+- [움직임](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/motion.md): 시간 네 단계, 곡선 두 가지, 움직이는 견본
+- [누름 피드백](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/feedback.md): 색 바뀜, 줄어듦, 진동
+- [상태](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/state.md): 기본, 누름, 고름, 비활성, 오류, 로딩
+- [접근성](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/accessibility.md): 대비, 누르는 영역, 읽히는 이름, 움직임 줄이기
+- [글쓰기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/foundations/writing.md): 해요체, 숫자와 시간, 버튼과 오류 문구
 
 ## Components
 
