@@ -57,8 +57,9 @@ test('반복: 요일과 기간으로 산책하는 날을 센다', () => {
   assert.equal(isDateChosen(s), false);
   s = pickDay(s, '2027-01-13');
   assert.deepEqual(walkDays(s), ['2027-01-04', '2027-01-06', '2027-01-11', '2027-01-13']);
-  assert.equal(dateText(s, now.day), '매주 월, 수, 1월 4일~1월 13일, 4번');
+  assert.equal(dateText(s, now.day), '매주 월, 수, 1월 4일~13일, 4번');
   assert.equal(dateButton(s), '매주 월, 수, 4번 걷기');
+  assert.equal(dateText({ ...s, end: '2027-02-03' }, now.day), '매주 월, 수, 1월 4일~2월 3일, 10번');
   // 끝나는 날까지 고른 뒤 다시 누르면 새로 시작
   s = pickDay(s, '2027-01-20');
   assert.deepEqual([s.start, s.end], ['2027-01-20', null]);

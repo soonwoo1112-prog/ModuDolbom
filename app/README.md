@@ -35,7 +35,7 @@ iOS와 Android에서 함께 쓰는 모두돌봄 앱이에요. **React Native(Exp
 - 길이 다음에 날짜(한 번, 매주 반복) → 시간(15분 단위, 날짜마다 다르게) → 만나는 곳 → 확인. 아직 요청은 저장하지 않아요(시터 목록과 함께 만들어요).
 - 계산 규칙은 `src/lib/schedule.ts`(모두 한국 시간), 화면은 `src/components/booking/`에 있어요.
 - 주소는 카카오 우편번호 검색(키 필요 없음, `react-native-webview`)으로 찾고, 열린 동네의 주소만 받아요.
-- **아직 실제 Supabase에 적용하지 않은 변경:** `20270102010000_address_entry`(들어오는 방법, 공동현관 비밀번호, 동네 칸). 적용 전에는 주소를 저장할 수 없어요.
+- **Supabase:** `20270101160848_address_entry`(들어오는 방법, 공동현관 비밀번호, 동네 칸)를 2027-01-02에 적용했어요.
 - 계획: `docs/superpowers/specs/2027-01-02-booking-when-where-design.md`
 
 ## 처음 실행하기

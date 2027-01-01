@@ -115,7 +115,7 @@ const weekdayText = (s: Schedule) => `매주 ${WEEK_ORDER.filter((w) => s.weekda
 export function dateText(s: Schedule, today: string): string {
   if (s.kind === 'repeat') {
     if (!s.start) return '';
-    return `${weekdayText(s)}, ${short(s.start)}${s.noEnd || !s.end ? '부터 계속' : `~${short(s.end)}, ${walkDays(s).length}번`}`;
+    return `${weekdayText(s)}, ${short(s.start)}${s.noEnd || !s.end ? '부터 계속' : `~${s.end.slice(0, 7) === s.start.slice(0, 7) ? `${date(s.end)}일` : short(s.end)}, ${walkDays(s).length}번`}`;
   }
   if (s.days.length === 1) return long(s.days[0]) + (s.days[0] === today ? ', 오늘' : '');
   const names = s.days.map((d, i) => (i > 0 && d.slice(0, 7) === s.days[i - 1].slice(0, 7) ? `${date(d)}일` : short(d)));

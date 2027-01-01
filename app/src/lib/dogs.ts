@@ -23,7 +23,7 @@ const PREVIEW_DOGS: Dog[] = [
   { id: 'preview-kong', owner_id: 'preview', name: '콩이', size: 'small', breed: '푸들 믹스', birth_year: 2021, notes: null, photo_path: null, created_at: '' },
 ];
 
-/** 내 강아지 목록. 등록한 순서대로. 화면에서 refresh()를 불러 채워요(예: useFocusEffect). */
+/** 내 강아지 목록. 등록한 순서대로. 화면에서 refresh()를 불러 채워요(useOnFocus). */
 export function useMyDogs() {
   const { session } = useAuth();
   const [dogs, setDogs] = useState<Dog[]>(isSupabaseConfigured ? [] : PREVIEW_DOGS);
