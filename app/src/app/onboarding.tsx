@@ -10,6 +10,7 @@ import type { IconName } from '@/components/Icon';
 import { TextField } from '@/components/TextField';
 import { TopNav } from '@/components/TopNav';
 import { useAuth } from '@/lib/auth';
+import { useMyDong } from '@/lib/my-dong';
 import { supabase } from '@/lib/supabase';
 import { hapticSuccess } from '@/lib/haptics';
 import { spacing, useColors } from '@/theme';
@@ -29,6 +30,7 @@ const ROLES: { id: Role; icon: IconName; title: string; body: string }[] = [
 export default function Onboarding() {
   const c = useColors();
   const { session, refreshProfile, signOut } = useAuth();
+  const { dong } = useMyDong();
   const [step, setStep] = useState<1 | 2>(1);
   const [role, setRole] = useState<Role | null>(null);
   const [name, setName] = useState('');
@@ -51,6 +53,8 @@ export default function Onboarding() {
       display_name: displayName,
       is_guardian: role === 'guardian',
       is_sitter: role === 'sitter',
+      // 로그인 전에 고른 동네. 실제로 사는지는 나중에 거주지 인증으로 확인해요
+      ...(dong ? { neighborhood: dong.name } : null),
     });
     if (profileError) {
       setSaving(false);

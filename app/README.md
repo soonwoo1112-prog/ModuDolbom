@@ -22,6 +22,13 @@ iOS와 Android에서 함께 쓰는 모두돌봄 앱이에요. **React Native(Exp
 - **지금의 제한:** Supabase 기본 메일은 Supabase 팀에 등록된 이메일로만, 시간당 아주 적은 수만 보내져요. 출시 전에 메일 발송 서비스(예: Resend)를 연결하고, 그때 6자리 코드 방식으로 바꿔요.
 - **Supabase 설정:** Authentication > URL Configuration의 Redirect URLs에 `exp://**`(Expo Go)와 `modudolbom://**`(앱)이 들어가 있어야 해요.
 
+## 로그인 전 동네 확인 (2027-01-01)
+
+- 로그인 전에 동네를 먼저 골라요. **반포동**이면 로그인으로, 아니면 대기 신청(역할, 연락처, 동의)으로 가고 그 동네에 신청한 이웃 수를 보여 줘요.
+- 여는 동네는 `src/lib/area.ts`의 `OPEN_DONG_CODES`, 서울 동 목록은 `src/data/seoul-dongs.ts`에 있어요.
+- **아직 실제 Supabase에 적용하지 않은 변경 2개:** `20270101153000_waitlist`(대기 신청), `20270101153100_lock_verification`(인증 완료 칸 잠금). 적용 전에는 대기 신청이 "신청하지 못했어요"로 끝나요. 반포동을 골라 로그인하는 길은 그대로 돼요.
+- 계획과 출시 전에 확인할 것: `docs/superpowers/specs/2027-01-01-neighborhood-gate-design.md`
+
 ## 처음 실행하기
 
 ```bash
@@ -52,7 +59,8 @@ npx expo start
 |---|---|
 | `npm run typecheck` | 타입 검사 |
 | `npm run lint` | 코드 규칙 검사 |
-| `npm run test:db` | 로컬 PostgreSQL로 마이그레이션과 예약 흐름 테스트 (PostgreSQL 15 이상 필요) |
+| `npm run test:unit` | 동네 찾기, 연락처 정리 테스트 (Node 22.18 이상) |
+| `npm run test:db` | 로컬 PostgreSQL로 마이그레이션, 예약 흐름, 대기 신청 테스트 (PostgreSQL 15 이상 필요) |
 | `npm run gen:tokens` | 디자인 토큰 다시 만들기 (아래 참고) |
 
 ## 폴더 구성

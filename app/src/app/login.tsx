@@ -14,6 +14,7 @@ import { TextField } from '@/components/TextField';
 import { TopNav } from '@/components/TopNav';
 import { authRedirectUrl, useAuth } from '@/lib/auth';
 import { hapticSuccess } from '@/lib/haptics';
+import { useMyDong } from '@/lib/my-dong';
 import { supabase } from '@/lib/supabase';
 import { radius, size, spacing, useColors } from '@/theme';
 
@@ -47,6 +48,7 @@ function comingSoon(name: string) {
 /** 캔버스 R-1, R-1a, R-1b. 시작하기 → 이메일 → 메일 보냄 */
 export default function Login() {
   const { linkError } = useAuth();
+  const { dong, setDong } = useMyDong();
   const [mode, setMode] = useState<'start' | 'email' | 'sent'>('start');
   const [email, setEmail] = useState('');
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -186,6 +188,13 @@ export default function Login() {
 
   return (
     <Shell>
+      <Pressable accessibilityRole="button" accessibilityLabel={`동네 바꾸기, 지금 ${dong?.name ?? ''}`} onPress={() => setDong(null)} style={styles.place}>
+        <Icon name="map-pin" size={size.iconSmall} color="fgNeutralMuted" />
+        <AppText variant="label" color="fgNeutralMuted">
+          {dong?.name}
+        </AppText>
+        <Icon name="chevron-down" size={16} color="fgNeutralSubtle" />
+      </Pressable>
       <View style={styles.flex}>
         <Hero />
         <View style={styles.heroText}>
@@ -374,6 +383,7 @@ function DoneIcon() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   main: { paddingHorizontal: spacing.gutter, paddingTop: spacing.x3, paddingBottom: spacing.x8 },
+  place: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.x1, minHeight: 44, paddingHorizontal: spacing.gutter },
   sub: { marginTop: spacing.stackTitle },
   section: { marginTop: spacing.stackSection },
   dev: { marginTop: spacing.x6 },

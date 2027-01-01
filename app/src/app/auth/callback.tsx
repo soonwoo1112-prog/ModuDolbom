@@ -6,6 +6,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { signInWithCode, useAuth } from '@/lib/auth';
+import { useMyDong } from '@/lib/my-dong';
 import { spacing, useColors } from '@/theme';
 
 /** 이만큼 지나도 로그인이 안 되면 다시 받기 버튼을 보여 줘요 */
@@ -20,6 +21,9 @@ const SLOW_MS = 12000;
 export default function AuthCallback() {
   const c = useColors();
   const { session, profile, profileReady, linkError } = useAuth();
+  const { dong } = useMyDong();
+  // 동네를 아직 안 골랐으면 로그인 화면이 없어서 동네 고르기로 가요
+  const loginHref = dong ? '/login' : '/area';
   const [slow, setSlow] = useState(false);
   const [codeError, setCodeError] = useState<string | null>(null);
   const { code } = useLocalSearchParams<{ code?: string }>();
@@ -44,7 +48,7 @@ export default function AuthCallback() {
   }, []);
 
   if (session && profileReady) return <Redirect href={profile ? '/' : '/onboarding'} />;
-  if (linkError || codeError) return <Redirect href="/login" />;
+  if (linkError || codeError) return <Redirect href={loginHref} />;
 
   return (
     <View style={[styles.wrap, { backgroundColor: c.bgLayerDefault }]}>
@@ -57,7 +61,7 @@ export default function AuthCallback() {
           <AppText variant="detail" color="fgNeutralSubtle" style={styles.center}>
             생각보다 오래 걸려요. 인터넷 연결을 확인하거나 메일을 다시 받아 주세요
           </AppText>
-          <Button variant="neutral" size="medium" label="로그인 화면으로" onPress={() => router.replace('/login')} />
+          <Button variant="neutral" size="medium" label="로그인 화면으로" onPress={() => router.replace(loginHref)} />
           {__DEV__ ? (
             // 개발 중에만: 앱이 받은 주소(로그인이 안 될 때 원인을 찾는 용도)
             <AppText variant="tag" color="fgNeutralSubtle" style={styles.center} selectable>
