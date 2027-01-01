@@ -20,9 +20,14 @@ export type Database = {
     Tables: {
       addresses: {
         Row: {
+          building_name: string | null
           complex_id: string | null
           created_at: string
           detail: string | null
+          dong_code: string | null
+          dong_name: string | null
+          entry_code: string | null
+          entry_method: string
           id: string
           is_default: boolean
           label: string
@@ -34,9 +39,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          building_name?: string | null
           complex_id?: string | null
           created_at?: string
           detail?: string | null
+          dong_code?: string | null
+          dong_name?: string | null
+          entry_code?: string | null
+          entry_method?: string
           id?: string
           is_default?: boolean
           label?: string
@@ -47,9 +57,14 @@ export type Database = {
           road_address: string
         }
         Update: {
+          building_name?: string | null
           complex_id?: string | null
           created_at?: string
           detail?: string | null
+          dong_code?: string | null
+          dong_name?: string | null
+          entry_code?: string | null
+          entry_method?: string
           id?: string
           is_default?: boolean
           label?: string
