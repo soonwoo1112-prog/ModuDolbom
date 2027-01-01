@@ -11,6 +11,7 @@ import { Icon } from '@/components/Icon';
 import { TextField } from '@/components/TextField';
 import { TopNav } from '@/components/TopNav';
 import { isOpenDong, normalizeContact, OPEN_DONGS, searchDongs, withTopic, type Dong } from '@/lib/area';
+import { useAuth } from '@/lib/auth';
 import { hapticSelect, hapticSuccess } from '@/lib/haptics';
 import { useMyDong } from '@/lib/my-dong';
 import { fetchWaitCount, joinWaitlist, type WaitRole } from '@/lib/waitlist';
@@ -24,6 +25,7 @@ const OPEN_NAMES = OPEN_DONGS.map((d) => d.name).join(', ');
  */
 export default function Area() {
   const c = useColors();
+  const { linkError } = useAuth();
   const { setDong } = useMyDong();
   const [query, setQuery] = useState('');
   const [waiting, setWaiting] = useState<Dong | null>(null);
@@ -50,6 +52,12 @@ export default function Area() {
           <AppText variant="body" color="fgNeutralSubtle" style={styles.sub}>
             지금은 {OPEN_NAMES}에서만 열려 있어요. 다른 동네는 열리면 알려 드릴게요
           </AppText>
+          {linkError ? (
+            // 동네를 고르기 전인 휴대폰에서 메일 링크를 열었을 때
+            <AppText variant="detail" color="fgCritical" style={styles.sub} accessibilityLiveRegion="polite">
+              {linkError}
+            </AppText>
+          ) : null}
           <View style={styles.section}>
             <TextField label="동네 이름" value={query} onChangeText={setQuery} placeholder="예: 반포동" autoCorrect={false} returnKeyType="search" />
           </View>

@@ -3,6 +3,7 @@ import * as Linking from 'expo-linking';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 
+import { tokenFromEmailLink } from './auth-link';
 import type { Tables } from './database.types';
 import { supabase } from './supabase';
 
@@ -50,7 +51,7 @@ async function signInFromUrl(url: string): Promise<boolean> {
   const code = params.get('code');
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (error) throw error;
+    if (error) throw new Error(linkErrorText(error));
     return true;
   }
 
@@ -63,11 +64,27 @@ async function signInFromUrl(url: string): Promise<boolean> {
   return true;
 }
 
+/** 붙여 넣은 메일 링크로 로그인해요. 어느 기기에서 요청했는지와 상관없이 돼요. 성공하면 null, 아니면 안내 문구 */
+export async function signInWithEmailLink(link: string): Promise<string | null> {
+  const token_hash = tokenFromEmailLink(link);
+  if (!token_hash) return '로그인 링크가 아니에요. 메일의 Sign in 링크 주소를 복사해 주세요';
+  if (!supabase) return null;
+  const { error } = await supabase.auth.verifyOtp({ token_hash, type: 'email' });
+  return error ? '이미 썼거나 만료된 링크예요. 메일을 다시 받아 주세요' : null;
+}
+
+/** 다른 기기에서 요청한 링크를 열면 이 기기에는 확인할 열쇠가 없어요 */
+function linkErrorText(error: Error): string {
+  return error.name === 'AuthPKCECodeVerifierMissingError'
+    ? '로그인 메일을 요청한 휴대폰에서 링크를 열어 주세요'
+    : '로그인 링크를 열지 못했어요. 메일을 다시 받아 주세요';
+}
+
 /** 콜백 화면이 주소의 code로 직접 로그인할 때 써요(주소를 놓쳤을 때 대비) */
 export async function signInWithCode(code: string): Promise<string | null> {
   if (!supabase) return null;
   const { error } = await supabase.auth.exchangeCodeForSession(code);
-  return error ? '로그인 링크를 열지 못했어요. 메일을 다시 받아 주세요.' : null;
+  return error ? linkErrorText(error) : null;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {

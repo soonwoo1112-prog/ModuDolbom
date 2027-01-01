@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 import { AppText } from '@/components/AppText';
 import { BottomCTA } from '@/components/BottomCTA';
 import { Button, GuideButton } from '@/components/Button';
+import { DevEmailLink } from '@/components/DevEmailLink';
 import { Icon } from '@/components/Icon';
 import { PressableScale } from '@/components/PressableScale';
 import { TextField } from '@/components/TextField';
@@ -130,9 +131,12 @@ export default function Login() {
             </View>
             {__DEV__ ? (
               // 개발 중에만 보여요: Supabase Redirect URLs 목록과 비교하는 용도
-              <AppText variant="tag" color="fgNeutralSubtle" style={styles.dev} selectable>
-                개발용 · 로그인 후 돌아올 주소: {authRedirectUrl}
-              </AppText>
+              <>
+                <AppText variant="tag" color="fgNeutralSubtle" style={styles.dev} selectable>
+                  개발용 · 로그인 후 돌아올 주소: {authRedirectUrl}
+                </AppText>
+                <DevEmailLink />
+              </>
             ) : null}
           </ScrollView>
           <BottomCTA insetBottom={false}>
@@ -163,6 +167,7 @@ export default function Login() {
               {error}
             </AppText>
           ) : null}
+          {__DEV__ ? <DevEmailLink /> : null}
         </View>
         <BottomCTA>
           {Platform.OS === 'ios' ? <Button label="메일 앱 열기" onPress={() => Linking.openURL('message:').catch(() => {})} /> : null}
