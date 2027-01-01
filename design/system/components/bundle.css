@@ -155,7 +155,7 @@ textarea.md-input { min-height: 94px; padding: var(--x3_5) var(--x4); resize: ve
 .md-topnav--root { grid-template-columns: minmax(0, 1fr) auto; padding-left: var(--x5); }
 .md-topnav__title { font: 700 1.0625rem/1.5rem var(--font-sans); margin: 0; text-align: center; }
 .md-topnav--root .md-topnav__title { text-align: left; font-size: 1.25rem; line-height: 1.75rem; }
-/* Root title, Button type: the neighbourhood picker. t6 Bold + chevron, so it reads as a control and never as a second heading above the screen title. */
+/* Root title, Button type: the neighbourhood picker. 20px Bold + chevron, so it reads as a control and never as a second heading above the screen title. */
 .md-topnav__location { --press: 0.95; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -4px; padding: 0 8px 0 4px; border: 0; border-radius: var(--r2); background: transparent; color: var(--fg-neutral); font: 700 1.0625rem/1.5rem var(--font-sans); cursor: pointer; }
 .md-topnav__location:active { background: var(--bg-transparent-pressed); }
 .md-topnav__location svg { width: 18px; height: 18px; color: var(--fg-neutral-subtle); }

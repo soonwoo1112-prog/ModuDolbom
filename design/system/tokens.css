@@ -165,16 +165,16 @@
   --text-label: 500 14px/20px var(--font-sans); /* 입력창 위 이름, 칩 글자. 자간 0. */
   --text-detail: 400 13px/19px var(--font-sans); /* 목록 행의 보조 정보, 입력창 아래 안내와 오류. 자간 0. */
   --text-tag: 500 12px/16px var(--font-sans); /* 배지와 가장 작은 정보(Medium). 이보다 작게 쓰지 않아요. 자간 0. */
-  --text-t1: 400 11px/16px var(--font-sans); /* 글자 스케일 t1. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t2: 400 12px/17px var(--font-sans); /* 글자 스케일 t2. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t3: 400 13px/19px var(--font-sans); /* 글자 스케일 t3. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t4: 400 14px/20px var(--font-sans); /* 글자 스케일 t4. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t5: 400 16px/24px var(--font-sans); /* 글자 스케일 t5. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t6: 400 18px/26px var(--font-sans); /* 글자 스케일 t6. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t7: 400 20px/28px var(--font-sans); /* 글자 스케일 t7. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t8: 400 22px/30px var(--font-sans); /* 글자 스케일 t8. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t9: 400 24px/32px var(--font-sans); /* 글자 스케일 t9. 400, 500, 600, 700로 써요. 자간 0. */
-  --text-t10: 400 26px/36px var(--font-sans); /* 글자 스케일 t10. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t1: 400 12px/16px var(--font-sans); /* 글자 스케일 t1(12px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t2: 400 13px/19px var(--font-sans); /* 글자 스케일 t2(13px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t3: 400 14px/20px var(--font-sans); /* 글자 스케일 t3(14px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t4: 400 16px/24px var(--font-sans); /* 글자 스케일 t4(16px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t5: 400 17px/24px var(--font-sans); /* 글자 스케일 t5(17px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t6: 400 20px/28px var(--font-sans); /* 글자 스케일 t6(20px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t7: 400 22px/30px var(--font-sans); /* 글자 스케일 t7(22px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t8: 400 26px/36px var(--font-sans); /* 글자 스케일 t8(26px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t9: 400 30px/40px var(--font-sans); /* 글자 스케일 t9(30px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
+  --text-t10: 400 34px/42px var(--font-sans); /* 글자 스케일 t10(34px). 새 화면의 글자 크기 10단계 그대로예요. 400, 500, 600, 700로 써요. 자간 0. */
 }
 .hero-title {
   font-family: var(--font-display);
@@ -290,71 +290,71 @@
 }
 .t1 {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
   font-weight: 400;
   letter-spacing: 0;
 }
 .t2 {
   font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 17px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.t3 {
-  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 19px;
   font-weight: 400;
   letter-spacing: 0;
 }
-.t4 {
+.t3 {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
   letter-spacing: 0;
 }
-.t5 {
+.t4 {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 24px;
   font-weight: 400;
   letter-spacing: 0;
 }
-.t6 {
+.t5 {
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 17px;
+  line-height: 24px;
   font-weight: 400;
   letter-spacing: 0;
 }
-.t7 {
+.t6 {
   font-family: var(--font-sans);
   font-size: 20px;
   line-height: 28px;
   font-weight: 400;
   letter-spacing: 0;
 }
-.t8 {
+.t7 {
   font-family: var(--font-sans);
   font-size: 22px;
   line-height: 30px;
   font-weight: 400;
   letter-spacing: 0;
 }
+.t8 {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
 .t9 {
   font-family: var(--font-sans);
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 30px;
+  line-height: 40px;
   font-weight: 400;
   letter-spacing: 0;
 }
 .t10 {
   font-family: var(--font-sans);
-  font-size: 26px;
-  line-height: 36px;
+  font-size: 34px;
+  line-height: 42px;
   font-weight: 400;
   letter-spacing: 0;
 }

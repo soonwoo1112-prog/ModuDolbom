@@ -54,7 +54,7 @@
 a.md-btn, a.md-iconbtn { text-decoration: none; }
 /* Every top bar is its own section: a 1px line under it, always (not only on scroll). */
 .md-topnav { box-shadow: inset 0 -1px 0 var(--stroke-neutral-subtle); position: relative; z-index: 1; }
-/* Root top navigation, Button title type: the neighbourhood picker. t6 Bold with a chevron, so it reads as a control, not a second heading. */
+/* Root top navigation, Button title type: the neighbourhood picker. 20px Bold with a chevron, so it reads as a control, not a second heading. */
 .md-topnav__location { --press: 0.95; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -4px; padding: 0 8px 0 4px; border: 0; border-radius: var(--r2); background: transparent; color: var(--fg-neutral); font: 700 1.0625rem/1.5rem var(--font-sans); cursor: pointer; }
 .md-topnav__location:active { background: var(--bg-transparent-pressed); }
 .md-topnav__location svg { width: 18px; height: 18px; color: var(--fg-neutral-subtle); }
