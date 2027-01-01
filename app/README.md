@@ -38,6 +38,14 @@ iOS와 Android에서 함께 쓰는 모두돌봄 앱이에요. **React Native(Exp
 - **Supabase:** `20270101160848_address_entry`(들어오는 방법, 공동현관 비밀번호, 동네 칸)를 2027-01-02에 적용했어요.
 - 계획: `docs/superpowers/specs/2027-01-02-booking-when-where-design.md`
 
+## 시터 서비스 설정 (2027-01-02)
+
+- 시터 오늘 탭: 설정 전 → 가입 심사 중 → 승인됨. 더보기에서 서비스 설정과 다른 역할로 바꾸기.
+- 계산 규칙은 `src/lib/sitter-settings.ts`, 저장은 서버 함수 `save_sitter_settings`가 한 번에 해요.
+- **시터 승인(운영자):** Supabase SQL 편집기에서 `select private.approve_sitter('사용자 ID');`. 사는 곳 확인도 함께 표시돼요.
+- **아직 실제 Supabase에 적용하지 않은 변경:** `20270102020000_sitter_settings`. 적용 전에는 시터 화면이 "시터 정보를 불러오지 못했어요"로 나와요.
+- 계획: `docs/superpowers/specs/2027-01-02-sitter-request-design.md`
+
 ## 처음 실행하기
 
 ```bash

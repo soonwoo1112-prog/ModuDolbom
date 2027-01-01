@@ -33,8 +33,8 @@ export default function Home() {
       </View>
 
       <View style={styles.actions}>
-        <Button label="보호자로 둘러보기" onPress={() => router.push('/guardian')} />
-        <Button variant="neutral" label="시터로 둘러보기" onPress={() => router.push('/sitter')} />
+        <Button label={isSupabaseConfigured ? '보호자 화면' : '보호자로 둘러보기'} onPress={() => router.push('/guardian')} />
+        <Button variant="neutral" label={isSupabaseConfigured ? '시터 화면' : '시터로 둘러보기'} onPress={() => router.push('/sitter')} />
       </View>
     </SafeAreaView>
   );

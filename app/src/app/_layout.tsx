@@ -98,6 +98,7 @@ function RootStack() {
         <Stack.Screen name="guardian" />
         <Stack.Screen name="sitter" />
         <Stack.Screen name="dog/new" />
+        <Stack.Screen name="sitter-settings" />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn || !profileReady} redirectTo={home}>
         <Stack.Screen name="auth/callback" />

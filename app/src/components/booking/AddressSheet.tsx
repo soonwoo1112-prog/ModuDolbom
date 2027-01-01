@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import { AddressSearch } from '@/components/AddressSearch';
 import { AppText } from '@/components/AppText';
 import { BottomCTA } from '@/components/BottomCTA';
 import { Button, GuideButton } from '@/components/Button';
@@ -10,11 +11,8 @@ import { Icon } from '@/components/Icon';
 import { TextField } from '@/components/TextField';
 import { TopNav } from '@/components/TopNav';
 import { ADDRESS_LABELS, ENTRY_METHODS, type Address, type AddressDraft } from '@/lib/addresses';
-import { isOpenDong, OPEN_DONGS, withTopic } from '@/lib/area';
-import { parsePostcode } from '@/lib/postcode';
+import type { PickedAddress } from '@/lib/postcode';
 import { radius, size, spacing, useColors } from '@/theme';
-
-import { PostcodeSearch } from './PostcodeSearch';
 
 type Props = {
   /** 고칠 주소. 없으면 새 주소 */
@@ -37,7 +35,6 @@ export function AddressSheet({ address, onClose, onSave }: Props) {
     return { label, road_address, detail, entry_method, entry_code, dong_code, dong_name, building_name, complex_id };
   });
   const [searching, setSearching] = useState(!address);
-  const [searchError, setSearchError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const set = (patch: Partial<AddressDraft>) => {
@@ -45,15 +42,8 @@ export function AddressSheet({ address, onClose, onSave }: Props) {
     setError(null);
   };
 
-  function picked(message: string) {
-    if (message === 'error') return setSearchError('주소 검색을 열지 못했어요. 인터넷 연결을 확인해 주세요');
-    const a = parsePostcode(message);
-    if (!a) return;
-    if (!isOpenDong(a.dongCode)) {
-      return setSearchError(`${withTopic(a.dongName)} 아직 열리지 않았어요. ${OPEN_DONGS.map((d) => d.name).join(', ')} 주소를 골라 주세요`);
-    }
+  function picked(a: PickedAddress) {
     set({ road_address: a.road, dong_code: a.dongCode, dong_name: a.dongName, building_name: a.buildingName, complex_id: a.complexId });
-    setSearchError(null);
     setSearching(false);
   }
 
@@ -80,16 +70,7 @@ export function AddressSheet({ address, onClose, onSave }: Props) {
         <SafeAreaView edges={Platform.OS === 'ios' ? [] : ['top']} style={[styles.flex, { backgroundColor: c.bgLayerDefault }]}>
           <TopNav title={searching ? '주소 찾기' : address ? '주소 수정' : '새 주소'} onBack={back} backLabel={back === onClose ? '닫기' : '뒤로 가기'} />
           {searching ? (
-            <>
-              {searchError ? (
-                <View style={[styles.notice, { backgroundColor: c.bgCriticalWeak }]} accessibilityLiveRegion="polite">
-                  <AppText variant="body">{searchError}</AppText>
-                </View>
-              ) : null}
-              <View style={styles.flex}>
-                <PostcodeSearch onMessage={picked} />
-              </View>
-            </>
+            <AddressSearch onPick={picked} />
           ) : (
             <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
               <ScrollView contentContainerStyle={styles.main} keyboardShouldPersistTaps="handled">
@@ -173,5 +154,4 @@ const styles = StyleSheet.create({
   field: { gap: spacing.x2 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.x2 },
   road: { flexDirection: 'row', alignItems: 'center', gap: spacing.x2, minHeight: size.inputLarge, borderRadius: radius.r4, paddingHorizontal: spacing.x4, paddingVertical: spacing.x3 },
-  notice: { marginHorizontal: spacing.gutter, marginBottom: spacing.x3, borderRadius: radius.r4, padding: spacing.x4 },
 });
