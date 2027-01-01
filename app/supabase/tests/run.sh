@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 로컬 PostgreSQL로 마이그레이션과 예약 흐름 테스트를 돌린다. Supabase 계정 없이 확인할 수 있다.
+# 로컬 PostgreSQL로 마이그레이션과 예약 흐름, 대기 신청 테스트를 돌린다. Supabase 계정 없이 확인할 수 있다.
 # 필요: PostgreSQL 15 이상(initdb, pg_ctl, psql). 실행: bash supabase/tests/run.sh
 set -euo pipefail
 
@@ -25,4 +25,4 @@ for f in "$root"/migrations/*.sql; do
   echo "마이그레이션: $(basename "$f")"
   psql_ "-f '$f'"
 done
-psql_ "-o /dev/null -f '$here/booking-flow.test.sql'" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /  /'
+psql_ "-o /dev/null -f '$here/booking-flow.test.sql' -f '$here/waitlist.test.sql'" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /  /'

@@ -607,6 +607,36 @@ export type Database = {
           },
         ]
       }
+      waitlist_signups: {
+        Row: {
+          consented_at: string
+          contact: string
+          created_at: string
+          dong_code: string
+          dong_name: string
+          id: string
+          role: string
+        }
+        Insert: {
+          consented_at?: string
+          contact: string
+          created_at?: string
+          dong_code: string
+          dong_name: string
+          id?: string
+          role: string
+        }
+        Update: {
+          consented_at?: string
+          contact?: string
+          created_at?: string
+          dong_code?: string
+          dong_name?: string
+          id?: string
+          role?: string
+        }
+        Relationships: []
+      }
       walk_events: {
         Row: {
           happened_at: string
@@ -748,6 +778,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      join_waitlist: {
+        Args: {
+          p_consent: boolean
+          p_contact: string
+          p_dong_code: string
+          p_dong_name: string
+          p_role: string
+        }
+        Returns: number
+      }
       respond_to_request: {
         Args: {
           p_answer: Database["public"]["Enums"]["target_status"]
@@ -769,6 +809,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      waitlist_count: { Args: { p_dong_code: string }; Returns: number }
     }
     Enums: {
       booking_status: "pending" | "confirmed" | "canceled" | "completed"
