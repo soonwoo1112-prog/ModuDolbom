@@ -26,7 +26,7 @@ iOS와 Android에서 함께 쓰는 모두돌봄 앱이에요. **React Native(Exp
 
 - 로그인 전에 동네를 먼저 골라요. **반포동**이면 로그인으로, 아니면 대기 신청(역할, 연락처, 동의)으로 가고 그 동네에 신청한 이웃 수를 보여 줘요.
 - 여는 동네는 `src/lib/area.ts`의 `OPEN_DONG_CODES`, 서울 동 목록은 `src/data/seoul-dongs.ts`에 있어요.
-- **아직 실제 Supabase에 적용하지 않은 변경 2개:** `20270101153000_waitlist`(대기 신청), `20270101153100_lock_verification`(인증 완료 칸 잠금). 적용 전에는 대기 신청이 "신청하지 못했어요"로 끝나요. 반포동을 골라 로그인하는 길은 그대로 돼요.
+- **Supabase:** Modudolbom 프로젝트에 2027-01-01에 적용했어요(`20270101151453_waitlist` 대기 신청, `20270101151712_lock_verification` 인증 완료 칸 잠금). 신청 목록은 대시보드의 `waitlist_signups` 표에서 봐요.
 - 계획과 출시 전에 확인할 것: `docs/superpowers/specs/2027-01-01-neighborhood-gate-design.md`
 
 ## 처음 실행하기
