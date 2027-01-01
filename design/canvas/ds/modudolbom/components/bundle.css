@@ -31,7 +31,7 @@ body {
 .md-label { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
 .md-detail { font-size: 0.8125rem; line-height: 1.1875rem; color: var(--fg-neutral-subtle); }
 .md-tagtext { font-size: 0.75rem; line-height: 1rem; color: var(--fg-neutral-subtle); }
-.md-stack { display: grid; gap: var(--x3); padding: var(--x4); }
+.md-stack { display: grid; gap: var(--x3); padding: var(--x4) var(--x5); }
 .md-row { display: flex; flex-wrap: wrap; gap: var(--x2); align-items: center; }
 
 /* Pressed feedback: SEED shrinks a pressed element by 2px of its basis = max(height, width/4, 24). Each component sets --press. */
@@ -125,18 +125,18 @@ textarea.md-input { min-height: 120px; padding: var(--x4); resize: vertical; }
 
 /* ── List ── */
 .md-list { display: grid; }
-.md-list-header { padding: var(--x5) var(--x4) var(--x2); font: 700 0.875rem/1.25rem var(--font-sans); color: var(--fg-neutral-muted); }
+.md-list-header { padding: var(--x5) var(--x5) var(--x2); font: 700 0.875rem/1.25rem var(--font-sans); color: var(--fg-neutral-muted); }
 .md-item {
   --press: 0.979;
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--x3);
-  padding: var(--x3) var(--x4); background: var(--bg-layer-default); color: inherit; text-decoration: none; cursor: pointer;
+  padding: var(--x3) var(--x5); background: var(--bg-layer-default); color: inherit; text-decoration: none; cursor: pointer;
 }
 .md-item:active { background: var(--bg-transparent-pressed); }
 .md-item--top { align-items: start; }
 .md-item__body { display: grid; gap: var(--x0_5); min-width: 0; }
 .md-item__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x2); }
 .md-item__muted { color: var(--fg-neutral-muted); font-size: 0.875rem; line-height: 1.25rem; }
-.md-item[aria-checked="true"], .md-item:has(input:checked) { background: var(--bg-brand-weak); }
+.md-item[aria-checked="true"], .md-item:has(input:checked) { background: var(--bg-neutral-weak); }
 .md-avatar { width: var(--avatar-list); height: var(--avatar-list); border-radius: var(--full); background: var(--bg-neutral-weak); color: var(--fg-neutral-subtle); display: grid; place-items: center; overflow: hidden; flex: none; box-shadow: inset 0 0 0 1px var(--stroke-neutral-subtle); }
 .md-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .md-avatar svg { width: 24px; height: 24px; }
@@ -191,7 +191,7 @@ textarea.md-input { min-height: 120px; padding: var(--x4); resize: vertical; }
 .md-skel--circle { border-radius: var(--full); }
 .md-skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--bg-transparent-pressed), transparent); animation: md-shimmer 1.4s var(--ease-easing) infinite; }
 @keyframes md-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.md-result { display: grid; justify-items: center; text-align: center; gap: var(--x2); padding: var(--x10) var(--x4); }
+.md-result { display: grid; justify-items: center; text-align: center; gap: var(--x2); padding: var(--x10) var(--x5); }
 .md-result p { margin: 0; max-width: 30ch; color: var(--fg-neutral-muted); font-size: 0.875rem; line-height: 1.25rem; }
 .md-result .md-btn { margin-top: var(--x3); }
 

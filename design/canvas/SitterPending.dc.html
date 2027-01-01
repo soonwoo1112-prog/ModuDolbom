@@ -23,7 +23,7 @@ a{color:var(--fg-brand)}a:hover{color:var(--fg-brand)}
 <h2>{{title}}</h2>
 <p>{{body}}</p>
 </section>
-<ol class="x-next" aria-label="가입 단계"><sc-for list="{{steps}}" as="t" hint-placeholder-count="4"><li><b>{{t.mark}}</b><span>{{t.label}}<small>{{t.note}}</small></span></li></sc-for></ol>
+<ol class="x-next" aria-label="가입 단계"><sc-for list="{{steps}}" as="t" hint-placeholder-count="4"><li><b data-done="{{t.done}}"><sc-if value="{{t.done}}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if><sc-if value="{{t.todo}}" hint-placeholder-val="{{ false }}">{{t.mark}}</sc-if></b><span>{{t.label}}<small>{{t.note}}</small></span></li></sc-for></ol>
 </main>
 <div class="rd-actions"><a class="md-btn md-btn--brand md-btn--large md-pressable" href="{{href}}" style="box-sizing: border-box;">{{cta}}</a></div>
 </div>
@@ -37,10 +37,10 @@ class Component extends DCLogic {
       title: ok ? '시터 가입이 승인됐어요' : '가입 심사 중이에요',
       body: ok ? '이제 역삼동 이웃의 산책 요청을 받을 수 있어요' : '운영팀이 확인하고 있어요. 결과는 알림과 문자로 알려 드려요',
       steps: [
-        { mark: '✓', label: '본인 인증', note: '마쳤어요' },
-        { mark: '✓', label: '정산 계좌', note: '1원 확인을 마쳤어요' },
-        { mark: '✓', label: '시팅 팁 퀴즈', note: '4문제를 풀었어요' },
-        { mark: ok ? '✓' : '4', label: '운영팀 확인', note: ok ? '승인됐어요' : '확인하고 있어요' }
+        { mark: '1', done: true, todo: false, label: '본인 인증', note: '마쳤어요' },
+        { mark: '2', done: true, todo: false, label: '정산 계좌', note: '1원 확인을 마쳤어요' },
+        { mark: '3', done: true, todo: false, label: '시팅 팁 퀴즈', note: '4문제를 풀었어요' },
+        { mark: '4', done: ok, todo: !ok, label: '운영팀 확인', note: ok ? '승인됐어요' : '확인하고 있어요' }
       ],
       href: ok ? 'SitterService.dc.html' : 'SitterProfileEdit.dc.html',
       cta: ok ? '산책 받을 시간 정하기' : '기다리는 동안 프로필 꾸미기'
