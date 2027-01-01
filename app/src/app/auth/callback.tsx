@@ -15,12 +15,12 @@ const SLOW_MS = 12000;
 /**
  * 메일의 로그인 링크를 누르면 앱이 이 화면으로 열려요.
  * 실제 로그인은 AuthProvider가 주소를 읽어서 처리하고, 이 화면은 그동안 보여요.
- * 로그인되면 가입을 마친 사람은 첫 화면으로, 처음인 사람은 가입(역할 고르기)으로 가요.
+ * 로그인되면 _layout이 이 화면을 닫고 가입(역할 고르기)이나 역할에 맞는 탭으로 보내요.
  * 실패하면 로그인 화면으로 돌아가고, 이유는 로그인 화면에 보여요.
  */
 export default function AuthCallback() {
   const c = useColors();
-  const { session, profile, profileReady, linkError } = useAuth();
+  const { session, linkError } = useAuth();
   const { dong } = useMyDong();
   // 동네를 아직 안 골랐으면 로그인 화면이 없어서 동네 고르기로 가요
   const loginHref = dong ? '/login' : '/area';
@@ -47,7 +47,6 @@ export default function AuthCallback() {
     return () => clearTimeout(t);
   }, []);
 
-  if (session && profileReady) return <Redirect href={profile ? '/' : '/onboarding'} />;
   if (linkError || codeError) return <Redirect href={loginHref} />;
 
   return (

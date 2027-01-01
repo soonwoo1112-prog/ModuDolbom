@@ -1,4 +1,4 @@
-import { Redirect, router } from 'expo-router';
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,15 +9,12 @@ import { isSupabaseConfigured } from '@/lib/supabase';
 import { spacing, useColors } from '@/theme';
 
 /**
- * 첫 화면: 역할에 맞는 탭으로 보내요.
- * 보호자이면서 시터이거나, 서버 없이 둘러보는 미리보기일 때만 어느 쪽으로 갈지 고르게 해요.
+ * 보호자이면서 시터이거나, 서버 없이 둘러보는 미리보기일 때만 나와서 어느 쪽으로 갈지 고르게 해요.
+ * 역할이 하나면 _layout이 그 탭으로 바로 보내요.
  */
 export default function Home() {
   const c = useColors();
   const { profile } = useAuth();
-
-  if (profile?.is_guardian && !profile.is_sitter) return <Redirect href="/guardian" />;
-  if (profile?.is_sitter && !profile.is_guardian) return <Redirect href="/sitter" />;
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: c.bgLayerDefault }]}>
