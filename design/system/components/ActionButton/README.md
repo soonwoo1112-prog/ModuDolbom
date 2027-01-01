@@ -5,7 +5,7 @@ SEED Action Button 구조를 따르는 버튼입니다. 숲 초록(`bg-brand-sol
 - **크기**
   - Small(`button-small` 36px): 목록 행 안 버튼.
   - Medium(`button-medium` 40px, `r2`): 기본.
-  - Large(`button-large` 52px, `r3`): 화면이나 단계 끝의 주 버튼, 폭 100%.
+  - Large(`button-large` 56px, `r4`, 글자 `button-large` 17px SemiBold): 화면이나 단계 끝의 주 버튼, 폭 100%.
   - **알약(`cb__btn`, 36px, `full`)**: 같은 무게의 행동 두세 개를 나란히 둘 때. 채팅 위 예약 바(예약 확정·수정·정보), 시터 오늘 탭의 새 요청(대화하기·거절). 흰 면에 1px `stroke-neutral-weak` 테두리, 아이콘 15px. 초록 알약(`cb__btn--brand`)은 그 줄의 주 행동 하나에만. 누르는 영역은 위아래로 넓혀 44px.
 - **Variant**
   - `md-btn--brand`(Brand Solid): 시터 찾기, 요청 보내기, 홈으로 가기, 산책 시작. 화면당 하나.

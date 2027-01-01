@@ -11,7 +11,7 @@
 - `design/system/quality-bar.md`: 출시 기준, 한국 앱 비교, 어투 가이드.
 - `design/canvas/*.dc.html`: 화면 하나에 파일 하나. `canvas.json`이 위치, 제목, 페이지를 정해요.
 - `design/exports/`: 사람이 보는 결과물(다시 만들어지므로 직접 고치지 않아요).
-- `design/system/api/`, `manifest.json`, `tokens.css`: 디자인 시스템 아티팩트 페이지가 만든 파일이에요(토큰 v3 기준). 직접 고치지 않고, 화면이 불러 쓰는 토큰 CSS는 `design/tokens.css`예요.
+- `design/system/api/`, `manifest.json`, `tokens.css`: 디자인 시스템 아티팩트 페이지가 만든 파일이에요(토큰 v4 기준). 직접 고치지 않고, 화면이 불러 쓰는 토큰 CSS는 `design/tokens.css`예요.
 - `app-preview/`: 캔버스 화면을 휴대폰처럼 눌러 보는 미리보기(Vite + Preact).
 
 ## 화면 파일(.dc.html) 규칙
