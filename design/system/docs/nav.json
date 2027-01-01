@@ -1,0 +1,862 @@
+{
+  "title": "모두돌봄 디자인 사전",
+  "sections": [
+    {
+      "id": "start",
+      "title": "시작하기",
+      "pages": [
+        {
+          "slug": "index",
+          "title": "사전 보는 법",
+          "summary": "이 사전이 무엇이고, 어디서부터 보면 되는지",
+          "status": "ready"
+        },
+        {
+          "slug": "principles",
+          "title": "모두돌봄 디자인이란",
+          "summary": "모든 화면이 지키는 원칙 다섯 가지와 출시 기준",
+          "status": "ready"
+        },
+        {
+          "slug": "new-screen",
+          "title": "새 화면 만드는 순서",
+          "summary": "템플릿 고르기부터 점검표까지, 사전만 보고 화면을 만드는 다섯 단계",
+          "status": "ready"
+        },
+        {
+          "slug": "glossary",
+          "title": "용어집",
+          "summary": "보호자, 시터, 확정 같은 제품 말과 gutter, 토큰 같은 디자인 말",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "title": "브랜드",
+      "pages": [
+        {
+          "slug": "voice",
+          "title": "성격과 목소리",
+          "summary": "동네 이웃처럼 말하는 법",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "성격 세 가지",
+            "목소리와 톤",
+            "보호자 화면과 시터 화면의 차이"
+          ]
+        },
+        {
+          "slug": "logo",
+          "title": "로고",
+          "summary": "마크, 락업, 앱 아이콘, 여백과 하지 말 것",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "파일 목록",
+            "최소 크기와 여백",
+            "밝은·어두운 바탕",
+            "하지 말 것"
+          ]
+        },
+        {
+          "slug": "signature",
+          "title": "시그니처 그림",
+          "summary": "웃는 길과 강아지 얼굴 선 그림",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "웃는 길을 쓰는 세 곳",
+            "강아지 얼굴 선 그림",
+            "장식은 이것 하나"
+          ]
+        },
+        {
+          "slug": "photo",
+          "title": "사진",
+          "summary": "강아지 사진, 사진이 없을 때, 사람 자리",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "비율 세 가지",
+            "사진 위 글자",
+            "사진 없는 강아지(강아지 색)",
+            "사람 자리(이름 첫 글자)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "pages": [
+        {
+          "slug": "color-roles",
+          "title": "색: 역할",
+          "summary": "bg, fg, stroke 역할 이름과 쓰는 자리",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "역할 문법(bg, fg, stroke)",
+            "쓰는 자리 표",
+            "하지 말 것"
+          ]
+        },
+        {
+          "slug": "color-palette",
+          "title": "색: 팔레트와 다크",
+          "summary": "전체 값, 두 테마, 대비 수치",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "밝은 테마",
+            "어두운 테마",
+            "대비 수치"
+          ]
+        },
+        {
+          "slug": "color-brand",
+          "title": "색: 초록 쓰는 법",
+          "summary": "한 화면 한 곳과 허용되는 예외",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "초록이 가는 곳",
+            "예외: 체크박스, 같은 아파트 배지, 확정 배지",
+            "한 화면 점검"
+          ]
+        },
+        {
+          "slug": "typography",
+          "title": "글자",
+          "summary": "스타일 26개, 10단계, 줄 간격과 자간, 글자 크기 설정",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "스타일 견본",
+            "10단계",
+            "줄 간격과 자간",
+            "한 화면 네 가지 크기",
+            "글자 크기 설정에서"
+          ]
+        },
+        {
+          "slug": "spacing",
+          "title": "간격",
+          "summary": "4px 격자와 자리마다 쓰는 값",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "4px 격자",
+            "자리마다 쓰는 값(그림)",
+            "반 단계는 새로 쓰지 않기"
+          ]
+        },
+        {
+          "slug": "layout",
+          "title": "레이아웃",
+          "summary": "좌우 20px, 화면 영역, 안전 영역, 가로 띠",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "좌우 20px 하나",
+            "화면 영역: 위 바, 본문, 아래 버튼 칸",
+            "안전 영역",
+            "화면 끝까지 닿는 가로 띠"
+          ]
+        },
+        {
+          "slug": "radius",
+          "title": "모서리",
+          "summary": "단계와 크기별 짝",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "단계",
+            "크기별 짝"
+          ]
+        },
+        {
+          "slug": "elevation",
+          "title": "면과 깊이",
+          "summary": "평평한 면, 띠, 유리, 그림자",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "평평한 면",
+            "띠와 선",
+            "유리는 떠 있는 것에만",
+            "그림자"
+          ]
+        },
+        {
+          "slug": "iconography",
+          "title": "아이콘",
+          "summary": "아이콘 목록, 크기, 선 굵기, 글자와의 짝",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "아이콘 목록(검색)",
+            "크기 세 가지",
+            "글자와 짝",
+            "아이콘만 있는 버튼"
+          ]
+        },
+        {
+          "slug": "motion",
+          "title": "움직임",
+          "summary": "시간 네 단계, 곡선 두 가지, 움직이는 견본",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "시간 네 단계",
+            "곡선 두 가지",
+            "들어오기·나가기·고르기·화면 전환 견본",
+            "튕김 없음",
+            "움직임 줄이기"
+          ]
+        },
+        {
+          "slug": "feedback",
+          "title": "누름 피드백",
+          "summary": "색 바뀜, 줄어듦, 진동",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "누름 색",
+            "줄어듦(거리 기준)",
+            "진동 세 가지"
+          ]
+        },
+        {
+          "slug": "state",
+          "title": "상태",
+          "summary": "기본, 누름, 고름, 비활성, 오류, 로딩",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "상태 여섯 가지",
+            "부품마다 같은 말로",
+            "색만으로 구분하지 않기"
+          ]
+        },
+        {
+          "slug": "accessibility",
+          "title": "접근성",
+          "summary": "대비, 누르는 영역, 읽히는 이름, 움직임 줄이기",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "대비",
+            "누르는 영역 44px",
+            "읽히는 이름",
+            "움직임 줄이기"
+          ]
+        },
+        {
+          "slug": "writing",
+          "title": "글쓰기",
+          "summary": "해요체, 숫자와 시간, 버튼과 오류 문구",
+          "status": "planned",
+          "stage": 2,
+          "plan": [
+            "해요체",
+            "숫자·날짜·시간·돈",
+            "버튼 문구",
+            "오류 문구",
+            "하지 말 것"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "groups": [
+        {
+          "title": "행동",
+          "pages": [
+            {
+              "slug": "button",
+              "title": "Button",
+              "summary": "화면의 행동을 실행하는 버튼",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "icon-button",
+              "title": "IconButton",
+              "summary": "아이콘 하나로 된 버튼",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "text-button",
+              "title": "TextButton",
+              "summary": "글자만 있는 조용한 버튼",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "floating-button",
+              "title": "FloatingButton",
+              "summary": "화면 위에 떠 있는 글쓰기 버튼",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "bottom-cta",
+              "title": "BottomCTA",
+              "summary": "화면 아래 고정 버튼 칸",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            }
+          ]
+        },
+        {
+          "title": "고르기",
+          "pages": [
+            {
+              "slug": "checkbox",
+              "title": "Checkbox",
+              "summary": "여러 개를 고르는 칸",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "radio",
+              "title": "Radio",
+              "summary": "하나만 고르는 칸",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "switch",
+              "title": "Switch",
+              "summary": "바로 켜고 끄는 설정",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "chip",
+              "title": "Chip",
+              "summary": "조건을 고르는 작은 알약",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "segmented",
+              "title": "Segmented",
+              "summary": "2~4개 중 하나를 나란히",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "choice-card",
+              "title": "ChoiceCard",
+              "summary": "역할처럼 큰 선택지",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "option-row",
+              "title": "OptionRow",
+              "summary": "산책 길이처럼 한 줄 선택지",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "tick",
+              "title": "Tick",
+              "summary": "고른 표시 원",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        },
+        {
+          "title": "입력",
+          "pages": [
+            {
+              "slug": "text-field",
+              "title": "TextField",
+              "summary": "한 줄 입력창",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "textarea",
+              "title": "Textarea",
+              "summary": "여러 줄 입력창",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "input-button",
+              "title": "InputButton",
+              "summary": "누르면 고르기 창이 열리는 입력칸",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "search-bar",
+              "title": "SearchBar",
+              "summary": "검색어 입력",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "stepper",
+              "title": "Stepper",
+              "summary": "숫자를 하나씩 올리고 내리기",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "date-picker",
+              "title": "DatePicker",
+              "summary": "달력에서 날짜와 기간 고르기",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "time-wheel",
+              "title": "TimeWheel",
+              "summary": "휠로 시간 고르기",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "photo-slot",
+              "title": "PhotoSlot",
+              "summary": "사진을 넣는 칸",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        },
+        {
+          "title": "목록과 정보",
+          "pages": [
+            {
+              "slug": "list-row",
+              "title": "ListRow",
+              "summary": "목록 한 줄",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "list-header",
+              "title": "ListHeader",
+              "summary": "목록 묶음의 제목",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "badge",
+              "title": "Badge",
+              "summary": "속성과 상태를 보여 주는 작은 글자",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "tag-group",
+              "title": "TagGroup",
+              "summary": "점으로 이어진 보조 정보",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "person-avatar",
+              "title": "PersonAvatar",
+              "summary": "사람 사진과 이름 첫 글자",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "dog-photo",
+              "title": "DogPhoto",
+              "summary": "강아지 사진과 사진 없는 강아지",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "notice",
+              "title": "Notice",
+              "summary": "안내 상자",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "divider",
+              "title": "Divider",
+              "summary": "구분선과 띠",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        },
+        {
+          "title": "이동",
+          "pages": [
+            {
+              "slug": "top-nav",
+              "title": "TopNav",
+              "summary": "화면 위 바",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "bottom-nav",
+              "title": "BottomNav",
+              "summary": "아래 탭 다섯 개",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "tabs",
+              "title": "Tabs",
+              "summary": "한 화면 안 탭",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        },
+        {
+          "title": "겹침",
+          "pages": [
+            {
+              "slug": "bottom-sheet",
+              "title": "BottomSheet",
+              "summary": "아래에서 올라오는 시트",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "dialog",
+              "title": "Dialog",
+              "summary": "확인이 필요한 창",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "snackbar",
+              "title": "Snackbar",
+              "summary": "잠깐 나타나는 결과 안내",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "menu",
+              "title": "Menu",
+              "summary": "더보기 메뉴",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        },
+        {
+          "title": "기다림과 결과",
+          "pages": [
+            {
+              "slug": "skeleton",
+              "title": "Skeleton",
+              "summary": "불러오는 동안의 뼈대",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "loader",
+              "title": "Loader",
+              "summary": "버튼 안의 도는 표시",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "progress-stepper",
+              "title": "ProgressStepper",
+              "summary": "단계 표시",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "empty-state",
+              "title": "EmptyState",
+              "summary": "아직 아무것도 없을 때",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "result",
+              "title": "Result",
+              "summary": "끝났을 때와 안 됐을 때",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        },
+        {
+          "title": "모두돌봄만의",
+          "pages": [
+            {
+              "slug": "dog-tile",
+              "title": "DogTile",
+              "summary": "예약 홈에서 강아지 고르기",
+              "status": "planned",
+              "stage": 3,
+              "tier": "core"
+            },
+            {
+              "slug": "answer-row",
+              "title": "AnswerRow",
+              "summary": "위에 쌓이는 고른 답",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "sitter-row",
+              "title": "SitterRow",
+              "summary": "시터 고르기의 한 줄",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "request-card",
+              "title": "RequestCard",
+              "summary": "보낸 요청과 받은 요청",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "chat-bar",
+              "title": "ChatBar",
+              "summary": "채팅 위 예약 바",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "walk-log",
+              "title": "WalkLog",
+              "summary": "산책 기록",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "walk-live",
+              "title": "WalkLive",
+              "summary": "산책 중 지도와 소식",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "social-post",
+              "title": "SocialPost",
+              "summary": "소셜 글 한 장",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            },
+            {
+              "slug": "social-login",
+              "title": "SocialLoginButton",
+              "summary": "카카오, Apple 로그인 버튼",
+              "status": "planned",
+              "stage": 4,
+              "tier": "basic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "Patterns",
+      "pages": [
+        {
+          "slug": "ask-step",
+          "title": "한 단계씩 묻기",
+          "summary": "질문 하나, 답은 위로 쌓기",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "booking",
+          "title": "예약 흐름",
+          "summary": "강아지부터 요청 보내기까지",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "first-empty",
+          "title": "처음과 빈 화면",
+          "summary": "처음 쓰는 사람에게 보여 줄 것",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "loading",
+          "title": "불러오기",
+          "summary": "시간에 따라 고르는 표시",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "error",
+          "title": "오류와 다시 하기",
+          "summary": "무엇이 안 됐고 어떻게 하면 되는지",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "confirm",
+          "title": "확인과 되돌리기",
+          "summary": "취소, 삭제, 차단",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "permission",
+          "title": "권한 요청",
+          "summary": "위치, 알림, 사진",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "notification",
+          "title": "알림과 배지",
+          "summary": "무엇을 언제 알릴지",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "photo-upload",
+          "title": "사진 올리기",
+          "summary": "고르기, 올리기, 실패",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "compose",
+          "title": "소셜 글쓰기",
+          "summary": "산책 글과 동네 이야기",
+          "status": "planned",
+          "stage": 5
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "화면 템플릿",
+      "pages": [
+        {
+          "slug": "root-tab",
+          "title": "루트 탭 화면",
+          "summary": "예약, 오늘, 소셜 같은 탭 첫 화면",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "question",
+          "title": "질문 화면",
+          "summary": "한 화면 한 질문",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "list",
+          "title": "목록 화면",
+          "summary": "채팅 목록, 결제 내역",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "detail",
+          "title": "상세 화면",
+          "summary": "강아지와 시터 프로필",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "chat",
+          "title": "채팅 화면",
+          "summary": "예약 바와 말풍선",
+          "status": "planned",
+          "stage": 5
+        },
+        {
+          "slug": "done",
+          "title": "완료와 결과 화면",
+          "summary": "요청을 보냈어요, 가입 심사 중",
+          "status": "planned",
+          "stage": 5
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "사전 쓰는 법",
+      "pages": [
+        {
+          "slug": "writing-pages",
+          "title": "한 장 쓰는 법",
+          "summary": "컴포넌트, Foundation, Pattern 템플릿과 미리보기 쓰는 법",
+          "status": "ready"
+        },
+        {
+          "slug": "resources",
+          "title": "자료",
+          "summary": "토큰 파일, 아이콘, 로고, 변경 기록, llms.txt",
+          "status": "ready"
+        }
+      ]
+    }
+  ]
+}

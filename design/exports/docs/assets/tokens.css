@@ -1,0 +1,221 @@
+/* 모두돌봄 tokens — mirrors design/system/tokens.json (the source of truth). SEED-structured, forest green brand. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg-layer-default: oklch(100% 0 150);
+  --bg-layer-floating: oklch(100% 0 150);
+  --bg-layer-basement: oklch(96.5% 0.004 150);
+  --bg-neutral-weak: oklch(95.5% 0.004 150);
+  --bg-neutral-weak-pressed: oklch(92.5% 0.004 150);
+  --bg-neutral-solid: oklch(25% 0.01 150);
+  --bg-neutral-solid-pressed: oklch(33% 0.01 150);
+  --bg-brand-solid: oklch(50% 0.13 152);
+  --bg-brand-solid-pressed: oklch(44% 0.115 152);
+  --bg-brand-weak: oklch(96.5% 0.025 152);
+  --bg-brand-weak-pressed: oklch(93% 0.045 152);
+  --bg-critical-solid: oklch(53% 0.19 27);
+  --bg-critical-weak: oklch(96.5% 0.018 27);
+  --bg-informative-weak: oklch(96.5% 0.018 250);
+  --bg-warning-weak: oklch(97% 0.04 90);
+  --bg-disabled: oklch(94% 0.004 150);
+  --fg-neutral: oklch(20% 0.01 150);
+  --fg-neutral-muted: oklch(40% 0.01 150);
+  --fg-neutral-subtle: oklch(52% 0.008 150);
+  --fg-placeholder: oklch(52% 0.006 150);
+  --fg-disabled: oklch(72% 0.004 150);
+  --fg-brand: oklch(46% 0.12 152);
+  --fg-on-brand-solid: oklch(100% 0 150);
+  --fg-on-neutral-solid: oklch(100% 0 150);
+  --fg-on-critical-solid: oklch(100% 0 150);
+  --fg-critical: oklch(50% 0.19 27);
+  --fg-informative: oklch(50% 0.16 250);
+  --fg-positive: oklch(46% 0.12 152);
+  --fg-warning: oklch(50% 0.11 70);
+  --stroke-neutral-subtle: oklch(92% 0.004 150);
+  --stroke-neutral-weak: oklch(88% 0.004 150);
+  --stroke-neutral-solid: oklch(60% 0.006 150);
+  --stroke-neutral-contrast: oklch(20% 0.01 150);
+  --stroke-brand-solid: oklch(46% 0.12 152);
+  --stroke-critical-solid: oklch(50% 0.19 27);
+  --stroke-focus-ring: oklch(52% 0.16 250);
+  --bg-overlay: #00000080;
+  --bg-transparent-pressed: #0000000f;
+  --shadow-floating: 0 2px 10px rgba(0, 0, 0, 0.08);
+  /* added 2026-11-11: person stand-in tints, rating star, display face (design/system/tokens.json) */
+  --bg-tint-sand: oklch(94% 0.03 80); --fg-tint-sand: oklch(42% 0.07 70);
+  --bg-tint-sky: oklch(94% 0.03 240); --fg-tint-sky: oklch(42% 0.08 245);
+  --bg-tint-moss: oklch(94% 0.035 140); --fg-tint-moss: oklch(40% 0.08 145);
+  --bg-tint-peach: oklch(94% 0.035 40); --fg-tint-peach: oklch(45% 0.09 40);
+  --fg-rating: oklch(76% 0.15 78);
+  --font-display: "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-layer-default: oklch(16% 0.006 150);
+    --bg-layer-floating: oklch(21% 0.008 150);
+    --bg-layer-basement: oklch(12% 0.005 150);
+    --bg-neutral-weak: oklch(25% 0.008 150);
+    --bg-neutral-weak-pressed: oklch(30% 0.008 150);
+    --bg-neutral-solid: oklch(93% 0.006 150);
+    --bg-neutral-solid-pressed: oklch(85% 0.006 150);
+    --bg-brand-solid: oklch(50% 0.13 152);
+    --bg-brand-solid-pressed: oklch(44% 0.115 152);
+    --bg-brand-weak: oklch(26% 0.05 152);
+    --bg-brand-weak-pressed: oklch(31% 0.06 152);
+    --bg-critical-solid: oklch(53% 0.19 27);
+    --bg-critical-weak: oklch(26% 0.05 27);
+    --bg-informative-weak: oklch(26% 0.05 250);
+    --bg-warning-weak: oklch(28% 0.05 85);
+    --bg-disabled: oklch(24% 0.006 150);
+    --fg-neutral: oklch(96% 0.004 150);
+    --fg-neutral-muted: oklch(84% 0.006 150);
+    --fg-neutral-subtle: oklch(72% 0.006 150);
+    --fg-placeholder: oklch(68% 0.006 150);
+    --fg-disabled: oklch(45% 0.006 150);
+    --fg-brand: oklch(76% 0.14 152);
+    --fg-on-brand-solid: oklch(100% 0 150);
+    --fg-on-neutral-solid: oklch(16% 0.006 150);
+    --fg-on-critical-solid: oklch(100% 0 150);
+    --fg-critical: oklch(72% 0.16 27);
+    --fg-informative: oklch(74% 0.12 250);
+    --fg-positive: oklch(76% 0.14 152);
+    --fg-warning: oklch(82% 0.13 85);
+    --stroke-neutral-subtle: oklch(24% 0.008 150);
+    --stroke-neutral-weak: oklch(30% 0.008 150);
+    --stroke-neutral-solid: oklch(58% 0.006 150);
+    --stroke-neutral-contrast: oklch(96% 0.004 150);
+    --stroke-brand-solid: oklch(70% 0.13 152);
+    --stroke-critical-solid: oklch(70% 0.16 27);
+    --stroke-focus-ring: oklch(74% 0.12 250);
+    --bg-overlay: #000000a6;
+    --bg-transparent-pressed: #ffffff14;
+    --shadow-floating: 0 2px 10px rgba(0, 0, 0, 0.5);
+    --bg-tint-sand: oklch(30% 0.04 75); --fg-tint-sand: oklch(86% 0.06 75);
+    --bg-tint-sky: oklch(30% 0.04 240); --fg-tint-sky: oklch(84% 0.07 245);
+    --bg-tint-moss: oklch(30% 0.045 140); --fg-tint-moss: oklch(85% 0.08 145);
+    --bg-tint-peach: oklch(30% 0.045 40); --fg-tint-peach: oklch(85% 0.08 40);
+    --fg-rating: oklch(80% 0.15 78);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-layer-default: oklch(16% 0.006 150);
+  --bg-layer-floating: oklch(21% 0.008 150);
+  --bg-layer-basement: oklch(12% 0.005 150);
+  --bg-neutral-weak: oklch(25% 0.008 150);
+  --bg-neutral-weak-pressed: oklch(30% 0.008 150);
+  --bg-neutral-solid: oklch(93% 0.006 150);
+  --bg-neutral-solid-pressed: oklch(85% 0.006 150);
+  --bg-brand-solid: oklch(50% 0.13 152);
+  --bg-brand-solid-pressed: oklch(44% 0.115 152);
+  --bg-brand-weak: oklch(26% 0.05 152);
+  --bg-brand-weak-pressed: oklch(31% 0.06 152);
+  --bg-critical-solid: oklch(53% 0.19 27);
+  --bg-critical-weak: oklch(26% 0.05 27);
+  --bg-informative-weak: oklch(26% 0.05 250);
+  --bg-warning-weak: oklch(28% 0.05 85);
+  --bg-disabled: oklch(24% 0.006 150);
+  --fg-neutral: oklch(96% 0.004 150);
+  --fg-neutral-muted: oklch(84% 0.006 150);
+  --fg-neutral-subtle: oklch(72% 0.006 150);
+  --fg-placeholder: oklch(68% 0.006 150);
+  --fg-disabled: oklch(45% 0.006 150);
+  --fg-brand: oklch(76% 0.14 152);
+  --fg-on-brand-solid: oklch(100% 0 150);
+  --fg-on-neutral-solid: oklch(16% 0.006 150);
+  --fg-on-critical-solid: oklch(100% 0 150);
+  --fg-critical: oklch(72% 0.16 27);
+  --fg-informative: oklch(74% 0.12 250);
+  --fg-positive: oklch(76% 0.14 152);
+  --fg-warning: oklch(82% 0.13 85);
+  --stroke-neutral-subtle: oklch(24% 0.008 150);
+  --stroke-neutral-weak: oklch(30% 0.008 150);
+  --stroke-neutral-solid: oklch(58% 0.006 150);
+  --stroke-neutral-contrast: oklch(96% 0.004 150);
+  --stroke-brand-solid: oklch(70% 0.13 152);
+  --stroke-critical-solid: oklch(70% 0.16 27);
+  --stroke-focus-ring: oklch(74% 0.12 250);
+  --bg-overlay: #000000a6;
+  --bg-transparent-pressed: #ffffff14;
+  --shadow-floating: 0 2px 10px rgba(0, 0, 0, 0.5);
+  --bg-tint-sand: oklch(30% 0.04 75); --fg-tint-sand: oklch(86% 0.06 75);
+  --bg-tint-sky: oklch(30% 0.04 240); --fg-tint-sky: oklch(84% 0.07 245);
+  --bg-tint-moss: oklch(30% 0.045 140); --fg-tint-moss: oklch(85% 0.08 145);
+  --bg-tint-peach: oklch(30% 0.045 40); --fg-tint-peach: oklch(85% 0.08 40);
+  --fg-rating: oklch(80% 0.15 78);
+}
+
+:root {
+  --x0_5: 2px;
+  --x1: 4px;
+  --x1_5: 6px;
+  --x2: 8px;
+  --x2_5: 10px;
+  --x3: 12px;
+  --x3_5: 14px;
+  --x4: 16px;
+  --x5: 20px;
+  --x6: 24px;
+  --x8: 32px;
+  --x10: 40px;
+  --x14: 56px;
+  --r1: 4px;
+  --r1_5: 6px;
+  --r2: 8px;
+  --r3: 12px;
+  --r4: 16px;
+  --r6: 24px;
+  --full: 9999px;
+  --button-xsmall: 32px;
+  --button-small: 36px;
+  --button-medium: 40px;
+  --button-large: 56px;
+  --gutter: 20px; --stack-title: 8px; --stack-section: 32px; --cta-gap: 12px;
+  --touch-min: 44px; --icon-small: 20px; --tick: 24px;
+  --input-large: 52px;
+  --chip-medium: 36px;
+  --top-navigation: 56px;
+  --bottom-navigation: 56px;
+  --avatar-list: 48px;
+  --icon: 24px;
+  --font-sans: "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --dur-color: 150ms; --dur-press: 150ms;
+  --duration-press: 120ms; --duration-select: 180ms; --duration-enter: 280ms; --duration-screen: 350ms; --ease-standard: cubic-bezier(0.2, 0, 0, 1); --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); --press-scale: 0.97; --enter-distance: 12px;
+  --ease-easing: cubic-bezier(0.35, 0, 0.35, 1); --ease-enter: cubic-bezier(0, 0, 0.15, 1); --ease-exit: cubic-bezier(0.35, 0, 1, 1);
+  /* Hallmark role names, for its scaffold and sloplint */
+  --color-paper: var(--bg-layer-default); --color-paper-2: var(--bg-layer-basement); --color-paper-3: var(--bg-neutral-weak);
+  --color-ink: var(--fg-neutral); --color-ink-2: var(--fg-neutral-muted); --color-muted: var(--fg-neutral-subtle); --color-rule: var(--stroke-neutral-subtle);
+  --color-accent: var(--bg-brand-solid); --color-accent-ink: var(--fg-on-brand-solid); --color-focus: var(--stroke-focus-ring);
+  --color-error: var(--fg-critical); --color-success: var(--fg-positive);
+  --font-body: var(--font-sans); --font-display: var(--font-sans); /* SUIT for all text, 2026-12-30 */
+}
+
+/* Semantic text styles (generated from design/system/tokens.json v4, SUIT) */
+.hero-title { font-size: 30px; line-height: 40px; font-weight: 800; letter-spacing: -0.8px; }
+.screen-title { font-size: 26px; line-height: 36px; font-weight: 700; letter-spacing: -0.6px; }
+.section-title { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.3px; }
+.card-title { font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: 0px; }
+.price { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.2px; }
+.figure { font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: -0.8px; }
+.wheel { font-size: 22px; line-height: 44px; font-weight: 700; letter-spacing: 0px; }
+.button-large { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: 0px; }
+.button-medium { font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0px; }
+.button-small { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0px; }
+.list-title { font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0px; }
+.body { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0px; }
+.body-strong { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0px; }
+.label { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0px; }
+.detail { font-size: 13px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.tag { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0px; }
+.t1 { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0px; }
+.t2 { font-size: 13px; line-height: 19px; font-weight: 400; letter-spacing: 0px; }
+.t3 { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0px; }
+.t4 { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0px; }
+.t5 { font-size: 17px; line-height: 24px; font-weight: 400; letter-spacing: 0px; }
+.t6 { font-size: 20px; line-height: 28px; font-weight: 400; letter-spacing: 0px; }
+.t7 { font-size: 22px; line-height: 30px; font-weight: 400; letter-spacing: 0px; }
+.t8 { font-size: 26px; line-height: 36px; font-weight: 400; letter-spacing: 0px; }
+.t9 { font-size: 30px; line-height: 40px; font-weight: 400; letter-spacing: 0px; }
+.t10 { font-size: 34px; line-height: 42px; font-weight: 400; letter-spacing: 0px; }

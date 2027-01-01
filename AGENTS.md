@@ -13,6 +13,7 @@
 - `design/exports/`: 사람이 보는 결과물(다시 만들어지므로 직접 고치지 않아요).
 - `design/system/api/`, `manifest.json`, `tokens.css`: 디자인 시스템 아티팩트 페이지가 만든 파일이에요(토큰 v4 기준). 직접 고치지 않고, 화면이 불러 쓰는 토큰 CSS는 `design/tokens.css`예요.
 - `app-preview/`: 캔버스 화면을 휴대폰처럼 눌러 보는 미리보기(Vite + Preact).
+- `design/system/docs/`: 디자인 사전의 원본(마크다운). 목차는 `nav.json`, 새 장은 `_templates/`에서 복사해요. 쓰는 법은 `docs/guide/writing-pages.md`. 사이트는 `npm run docs`로 `design/exports/docs/`에 만들어지고, AI 도구용 목차는 `https://soonwoo1112-prog.github.io/ModuDolbom/docs/llms.txt`예요.
 
 ## 화면 파일(.dc.html) 규칙
 
@@ -25,6 +26,7 @@
 
 ## 디자인 규칙 (요약, 자세한 것은 DESIGN.md)
 
+- 새 화면은 디자인 사전(`design/system/docs/`)의 템플릿과 부품을 조합해 만들어요. 사전에 없는 부품이 필요하면 화면보다 사전에 먼저 한 장을 써요.
 - 글꼴은 SUIT 하나. 글자 크기는 토큰 단계에 있는 것만(12, 13, 14, 16, 17, 20, 22, 26, 30, 34px).
 - 여백은 4, 8, 12, 16, 20, 24, 32, 40, 56px만. 화면 좌우 여백은 20px 하나.
 - 초록(`bg-brand-solid`)은 한 화면에서 가장 중요한 버튼 하나에만. 고른 상태는 중립(2px `fg-neutral` 테두리 + 검은 체크).
@@ -40,6 +42,7 @@
 
 - 고친 뒤 `cd app-preview && npm install && npm run build`가 되는지 확인해요.
 - 여백과 글자 크기 점검: `npm run build` 뒤 `npm run audit`.
+- 사전만 다시 만들기: `npm run docs`(`npm run build`에도 들어 있어요).
 - 결과물 다시 만들기: `npm run export`(Playwright 필요). `design`에 합쳐지면 GitHub Actions가 알아서 다시 만들고 Pages에 올려요.
 - 새 브랜치에서 작업하고 `design`으로 PR을 열어요. `main`과 `app` 브랜치는 건드리지 않아요.
 - 비밀번호, 키 같은 비밀 값은 저장소에 넣지 않아요.

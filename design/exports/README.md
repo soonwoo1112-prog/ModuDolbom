@@ -6,6 +6,7 @@
 |---|---|---|
 | 모두돌봄 예약 흐름 (캔버스, 페이지 1~4) | [screens.md](screens.md): GitHub에서 바로 보이는 화면 목록<br>`flow.html`: 캔버스처럼 배치하고 화살표로 이은 흐름 지도 | `design/canvas/<화면>.dc.html` 한 화면에 한 파일<br>`design/canvas/canvas.json` 화면 위치, 제목, 페이지 |
 | 모두돌봄 미리보기 (휴대폰처럼 눌러 보기) | `preview.html` | 캔버스 파일 그대로 써요. 목록은 `app-preview/src/main.js`의 `APP` |
+| 디자인 사전 (새 화면을 만들 때 펴 보는 사전) | `docs/`: Pages 주소 뒤에 `docs/`를 붙여 열어요. AI 도구에는 `docs/llms.txt` | `design/system/docs/` 장마다 마크다운 한 파일, 목차는 `nav.json` |
 | 모두돌봄 디자인 시스템 | `design-system.html`: 색, 글자, 간격, 모서리, 크기, 움직임, 컴포넌트 | `design/system/tokens.json` 토큰의 원본<br>`design/system/components.md` 컴포넌트 크기·상태<br>`design/system/quality-bar.md` 출시 기준<br>`DESIGN.md` 규칙 |
 
 ## 보는 법
