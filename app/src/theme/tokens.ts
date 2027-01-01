@@ -1,5 +1,5 @@
 // 자동 생성 파일이에요. 직접 고치지 말고 scripts/gen-tokens.mjs를 실행하세요.
-// 원본: design 브랜치 design/system/tokens.json (모두돌봄 v4)
+// 원본: design 브랜치 design/system/tokens.json (모두돌봄 v5)
 
 export const colors = {
   "light": {
@@ -219,71 +219,71 @@ export const typography = {
   },
   "t1": {
     "family": "sans",
-    "fontSize": 11,
+    "fontSize": 12,
     "lineHeight": 16,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t2": {
     "family": "sans",
-    "fontSize": 12,
-    "lineHeight": 17,
-    "fontWeight": "400",
-    "letterSpacing": 0
-  },
-  "t3": {
-    "family": "sans",
     "fontSize": 13,
     "lineHeight": 19,
     "fontWeight": "400",
     "letterSpacing": 0
   },
-  "t4": {
+  "t3": {
     "family": "sans",
     "fontSize": 14,
     "lineHeight": 20,
     "fontWeight": "400",
     "letterSpacing": 0
   },
-  "t5": {
+  "t4": {
     "family": "sans",
     "fontSize": 16,
     "lineHeight": 24,
     "fontWeight": "400",
     "letterSpacing": 0
   },
-  "t6": {
+  "t5": {
     "family": "sans",
-    "fontSize": 18,
-    "lineHeight": 26,
+    "fontSize": 17,
+    "lineHeight": 24,
     "fontWeight": "400",
     "letterSpacing": 0
   },
-  "t7": {
+  "t6": {
     "family": "sans",
     "fontSize": 20,
     "lineHeight": 28,
     "fontWeight": "400",
     "letterSpacing": 0
   },
-  "t8": {
+  "t7": {
     "family": "sans",
     "fontSize": 22,
     "lineHeight": 30,
     "fontWeight": "400",
     "letterSpacing": 0
   },
+  "t8": {
+    "family": "sans",
+    "fontSize": 26,
+    "lineHeight": 36,
+    "fontWeight": "400",
+    "letterSpacing": 0
+  },
   "t9": {
     "family": "sans",
-    "fontSize": 24,
-    "lineHeight": 32,
+    "fontSize": 30,
+    "lineHeight": 40,
     "fontWeight": "400",
     "letterSpacing": 0
   },
   "t10": {
     "family": "sans",
-    "fontSize": 26,
-    "lineHeight": 36,
+    "fontSize": 34,
+    "lineHeight": 42,
     "fontWeight": "400",
     "letterSpacing": 0
   }
