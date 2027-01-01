@@ -532,14 +532,63 @@ export type Database = {
           },
         ]
       }
+      sitter_homes: {
+        Row: {
+          building_name: string | null
+          complex_id: string | null
+          dong_code: string
+          dong_name: string
+          road_address: string
+          show_same_complex: boolean
+          updated_at: string
+          user_id: string
+          verified_at: string | null
+        }
+        Insert: {
+          building_name?: string | null
+          complex_id?: string | null
+          dong_code: string
+          dong_name: string
+          road_address: string
+          show_same_complex?: boolean
+          updated_at?: string
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          building_name?: string | null
+          complex_id?: string | null
+          dong_code?: string
+          dong_name?: string
+          road_address?: string
+          show_same_complex?: boolean
+          updated_at?: string
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sitter_homes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "sitter_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       sitter_profiles: {
         Row: {
+          accepts_repeat: boolean
+          accepts_sizes: Database["public"]["Enums"]["dog_size"][]
+          accepts_two: boolean
           approved_at: string | null
           bio: string | null
           booking_deadline_days: number
           created_at: string
           free_cancel_days: number
           intro_line: string | null
+          is_visible: boolean
+          max_walks_per_day: number
           price_30: number | null
           price_60: number | null
           price_90: number | null
@@ -550,12 +599,17 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          accepts_repeat?: boolean
+          accepts_sizes?: Database["public"]["Enums"]["dog_size"][]
+          accepts_two?: boolean
           approved_at?: string | null
           bio?: string | null
           booking_deadline_days?: number
           created_at?: string
           free_cancel_days?: number
           intro_line?: string | null
+          is_visible?: boolean
+          max_walks_per_day?: number
           price_30?: number | null
           price_60?: number | null
           price_90?: number | null
@@ -565,12 +619,17 @@ export type Database = {
           user_id: string
         }
         Update: {
+          accepts_repeat?: boolean
+          accepts_sizes?: Database["public"]["Enums"]["dog_size"][]
+          accepts_two?: boolean
           approved_at?: string | null
           bio?: string | null
           booking_deadline_days?: number
           created_at?: string
           free_cancel_days?: number
           intro_line?: string | null
+          is_visible?: boolean
+          max_walks_per_day?: number
           price_30?: number | null
           price_60?: number | null
           price_90?: number | null
@@ -824,6 +883,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      save_sitter_settings: { Args: { p: Json }; Returns: undefined }
       waitlist_count: { Args: { p_dong_code: string }; Returns: number }
     }
     Enums: {

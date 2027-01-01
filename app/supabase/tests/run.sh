@@ -25,4 +25,4 @@ for f in "$root"/migrations/*.sql; do
   echo "마이그레이션: $(basename "$f")"
   psql_ "-f '$f'"
 done
-psql_ "-o /dev/null -f '$here/booking-flow.test.sql' -f '$here/address.test.sql' -f '$here/waitlist.test.sql'" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /  /'
+psql_ "-o /dev/null -f '$here/booking-flow.test.sql' -f '$here/address.test.sql' -f '$here/sitter-settings.test.sql' -f '$here/waitlist.test.sql'" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /  /'
