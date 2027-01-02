@@ -13,6 +13,8 @@ Lucide(ISC 라이선스, https://lucide.dev)에서 모두돌봄이 쓰는 것만
 | chevron-down | 펼치기 |
 | check | 선택 표시(틱 원 안 14px) |
 | plus | 강아지 등록하기, 추가 |
+| minus | 숫자 하나 줄이기(Stepper) |
+| search | 검색 칸(SearchBar) |
 | x | 닫기, 지우기 |
 | camera | 사진 추가 |
 | mail | 이메일로 시작하기 |
@@ -26,3 +28,4 @@ Lucide(ISC 라이선스, https://lucide.dev)에서 모두돌봄이 쓰는 것만
 | users | 소셜 탭, 함께 걷기 |
 | calendar | 캘린더 탭 |
 | menu | 더보기 탭 |
+| ellipsis-vertical | 화면 안 더보기 메뉴(채팅, 프로필 위 바 오른쪽) |

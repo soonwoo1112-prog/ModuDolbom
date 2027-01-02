@@ -39,7 +39,7 @@
 ```preview
 <div style="margin:-24px -20px;display:grid;gap:12px">
   <header class="r-nav r-nav--home"><button class="r-place" type="button"><img src="img/logo/mark.svg" alt="">역삼동{{icon:chevron-down}}</button><button class="r-nav__btn" type="button" aria-label="알림">{{icon:bell}}</button></header>
-  <header class="r-nav" style="box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title">시터 프로필</h1><button class="r-nav__btn" type="button" aria-label="더보기">{{icon:menu}}</button></header>
+  <header class="r-nav" style="box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title">시터 프로필</h1><button class="r-nav__btn" type="button" aria-label="더보기">{{icon:ellipsis-vertical}}</button></header>
   <header class="r-nav"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title"></h1><span class="r-nav__step">1/2</span></header>
 </div>
 ```

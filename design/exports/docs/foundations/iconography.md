@@ -24,14 +24,17 @@
 - `chevron-left`
 - `chevron-right`
 - `dog`
+- `ellipsis-vertical`
 - `footprints`
 - `heart`
 - `mail`
 - `map-pin`
 - `menu`
 - `message`
+- `minus`
 - `paw`
 - `plus`
+- `search`
 - `users`
 - `x`
 

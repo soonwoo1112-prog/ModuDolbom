@@ -54,7 +54,8 @@ marked.use({
     code({ text, lang }) {
       const [kind, ...rest] = (lang || '').trim().split(/\s+/);
       if (kind === 'preview' || kind === 'do' || kind === 'dont') return frame(text, kind, rest.join(' '));
-      return `<pre class="code"><code>${esc(text)}</code></pre>`;
+      const iconNote = /\{\{icon:[a-z0-9-]+\}\}/.test(text) ? '<p class="code-note"><code>{{icon:이름}}</code> 자리에는 <code>design/system/icons/이름.svg</code>의 내용을 넣어요(앱은 <code>&lt;Icon name="이름" /&gt;</code>).</p>' : '';
+      return `<pre class="code"><code>${esc(text)}</code></pre>${iconNote}`;
     },
     heading({ tokens, depth }) {
       const inner = this.parser.parseInline(tokens);

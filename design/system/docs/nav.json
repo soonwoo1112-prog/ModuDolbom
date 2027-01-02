@@ -294,7 +294,7 @@
               "slug": "icon-button",
               "title": "IconButton",
               "summary": "아이콘 하나로 된 버튼",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -302,7 +302,7 @@
               "slug": "text-button",
               "title": "TextButton",
               "summary": "글자만 있는 조용한 버튼",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -310,7 +310,7 @@
               "slug": "floating-button",
               "title": "FloatingButton",
               "summary": "화면 위에 떠 있는 글쓰기 버튼",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -331,7 +331,7 @@
               "slug": "checkbox",
               "title": "Checkbox",
               "summary": "여러 개를 고르는 칸",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -339,7 +339,7 @@
               "slug": "radio",
               "title": "Radio",
               "summary": "하나만 고르는 칸",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -347,7 +347,7 @@
               "slug": "switch",
               "title": "Switch",
               "summary": "바로 켜고 끄는 설정",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -363,7 +363,7 @@
               "slug": "segmented",
               "title": "Segmented",
               "summary": "2~4개 중 하나를 나란히",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -387,7 +387,7 @@
               "slug": "tick",
               "title": "Tick",
               "summary": "고른 표시 원",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }
@@ -408,7 +408,7 @@
               "slug": "textarea",
               "title": "Textarea",
               "summary": "여러 줄 입력창",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -416,7 +416,7 @@
               "slug": "input-button",
               "title": "InputButton",
               "summary": "누르면 고르기 창이 열리는 입력칸",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -424,7 +424,7 @@
               "slug": "search-bar",
               "title": "SearchBar",
               "summary": "검색어 입력",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -432,7 +432,7 @@
               "slug": "stepper",
               "title": "Stepper",
               "summary": "숫자를 하나씩 올리고 내리기",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -440,7 +440,7 @@
               "slug": "date-picker",
               "title": "DatePicker",
               "summary": "달력에서 날짜와 기간 고르기",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -448,7 +448,7 @@
               "slug": "time-wheel",
               "title": "TimeWheel",
               "summary": "휠로 시간 고르기",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -456,7 +456,7 @@
               "slug": "photo-slot",
               "title": "PhotoSlot",
               "summary": "사진을 넣는 칸",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }
@@ -477,7 +477,7 @@
               "slug": "list-header",
               "title": "ListHeader",
               "summary": "목록 묶음의 제목",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -485,7 +485,7 @@
               "slug": "badge",
               "title": "Badge",
               "summary": "속성과 상태를 보여 주는 작은 글자",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -493,7 +493,7 @@
               "slug": "tag-group",
               "title": "TagGroup",
               "summary": "점으로 이어진 보조 정보",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -501,7 +501,7 @@
               "slug": "person-avatar",
               "title": "PersonAvatar",
               "summary": "사람 사진과 이름 첫 글자",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -517,7 +517,7 @@
               "slug": "notice",
               "title": "Notice",
               "summary": "안내 상자",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -525,7 +525,7 @@
               "slug": "divider",
               "title": "Divider",
               "summary": "구분선과 띠",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }
@@ -546,7 +546,7 @@
               "slug": "bottom-nav",
               "title": "BottomNav",
               "summary": "아래 탭 다섯 개",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -554,7 +554,7 @@
               "slug": "tabs",
               "title": "Tabs",
               "summary": "한 화면 안 탭",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }
@@ -583,7 +583,7 @@
               "slug": "snackbar",
               "title": "Snackbar",
               "summary": "잠깐 나타나는 결과 안내",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -591,7 +591,7 @@
               "slug": "menu",
               "title": "Menu",
               "summary": "더보기 메뉴",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }
@@ -604,7 +604,7 @@
               "slug": "skeleton",
               "title": "Skeleton",
               "summary": "불러오는 동안의 뼈대",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -612,7 +612,7 @@
               "slug": "loader",
               "title": "Loader",
               "summary": "버튼 안의 도는 표시",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -620,7 +620,7 @@
               "slug": "progress-stepper",
               "title": "ProgressStepper",
               "summary": "단계 표시",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -628,7 +628,7 @@
               "slug": "empty-state",
               "title": "EmptyState",
               "summary": "아직 아무것도 없을 때",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -636,7 +636,7 @@
               "slug": "result",
               "title": "Result",
               "summary": "끝났을 때와 안 됐을 때",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }
@@ -657,7 +657,7 @@
               "slug": "answer-row",
               "title": "AnswerRow",
               "summary": "위에 쌓이는 고른 답",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -665,7 +665,7 @@
               "slug": "sitter-row",
               "title": "SitterRow",
               "summary": "시터 고르기의 한 줄",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -673,7 +673,7 @@
               "slug": "request-card",
               "title": "RequestCard",
               "summary": "보낸 요청과 받은 요청",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -681,7 +681,7 @@
               "slug": "chat-bar",
               "title": "ChatBar",
               "summary": "채팅 위 예약 바",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -689,7 +689,7 @@
               "slug": "walk-log",
               "title": "WalkLog",
               "summary": "산책 기록",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -697,7 +697,7 @@
               "slug": "walk-live",
               "title": "WalkLive",
               "summary": "산책 중 지도와 소식",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -705,7 +705,7 @@
               "slug": "social-post",
               "title": "SocialPost",
               "summary": "소셜 글 한 장",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             },
@@ -713,7 +713,7 @@
               "slug": "social-login",
               "title": "SocialLoginButton",
               "summary": "카카오, Apple 로그인 버튼",
-              "status": "planned",
+              "status": "ready",
               "stage": 4,
               "tier": "basic"
             }

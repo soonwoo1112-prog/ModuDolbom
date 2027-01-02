@@ -347,7 +347,7 @@ div.dg-size { cursor: default; min-height: 108px; }
 .st-block > span:first-child { display: flex; flex-direction: column; gap: 2px; font: 500 1rem/1.5rem var(--font-sans); }
 .st-block small { font: 400 0.8125rem/1.1875rem var(--font-sans); color: var(--fg-neutral-subtle); }
 .md-switch { appearance: none; -webkit-appearance: none; margin: 0; flex: none; width: 44px; height: 26px; border-radius: var(--full); cursor: pointer; background: radial-gradient(circle at 13px 13px, var(--bg-layer-default) 9px, transparent 9.5px), var(--stroke-neutral-solid); transition: background-color 150ms var(--ease-easing, ease); }
-.md-switch:checked { background: radial-gradient(circle at 31px 13px, var(--bg-layer-default) 9px, transparent 9.5px), var(--bg-brand-solid); }
+.md-switch:checked { background: radial-gradient(circle at 31px 13px, var(--bg-layer-default) 9px, transparent 9.5px), var(--bg-neutral-solid); }
 .md-switch:focus-visible { outline: 2px solid var(--stroke-focus-ring); outline-offset: 2px; }
 .st-stepper { display: inline-flex; align-items: center; gap: 4px; }
 .st-stepper button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--full); background: var(--bg-neutral-weak); color: var(--fg-neutral); cursor: pointer; }

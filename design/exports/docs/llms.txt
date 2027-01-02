@@ -43,76 +43,76 @@
 ### 행동
 
 - [Button](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/button.md): 화면의 행동을 실행하는 버튼
-- IconButton (준비 중, 4단계): 아이콘 하나로 된 버튼
-- TextButton (준비 중, 4단계): 글자만 있는 조용한 버튼
-- FloatingButton (준비 중, 4단계): 화면 위에 떠 있는 글쓰기 버튼
+- [IconButton](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/icon-button.md): 아이콘 하나로 된 버튼
+- [TextButton](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/text-button.md): 글자만 있는 조용한 버튼
+- [FloatingButton](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/floating-button.md): 화면 위에 떠 있는 글쓰기 버튼
 - [BottomCTA](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/bottom-cta.md): 화면 아래 고정 버튼 칸
 
 ### 고르기
 
-- Checkbox (준비 중, 4단계): 여러 개를 고르는 칸
-- Radio (준비 중, 4단계): 하나만 고르는 칸
-- Switch (준비 중, 4단계): 바로 켜고 끄는 설정
+- [Checkbox](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/checkbox.md): 여러 개를 고르는 칸
+- [Radio](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/radio.md): 하나만 고르는 칸
+- [Switch](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/switch.md): 바로 켜고 끄는 설정
 - [Chip](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/chip.md): 조건을 고르는 작은 알약
-- Segmented (준비 중, 4단계): 2~4개 중 하나를 나란히
+- [Segmented](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/segmented.md): 2~4개 중 하나를 나란히
 - [ChoiceCard](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/choice-card.md): 역할처럼 큰 선택지
 - [OptionRow](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/option-row.md): 산책 길이처럼 한 줄 선택지
-- Tick (준비 중, 4단계): 고른 표시 원
+- [Tick](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/tick.md): 고른 표시 원
 
 ### 입력
 
 - [TextField](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/text-field.md): 한 줄 입력창
-- Textarea (준비 중, 4단계): 여러 줄 입력창
-- InputButton (준비 중, 4단계): 누르면 고르기 창이 열리는 입력칸
-- SearchBar (준비 중, 4단계): 검색어 입력
-- Stepper (준비 중, 4단계): 숫자를 하나씩 올리고 내리기
-- DatePicker (준비 중, 4단계): 달력에서 날짜와 기간 고르기
-- TimeWheel (준비 중, 4단계): 휠로 시간 고르기
-- PhotoSlot (준비 중, 4단계): 사진을 넣는 칸
+- [Textarea](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/textarea.md): 여러 줄 입력창
+- [InputButton](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/input-button.md): 누르면 고르기 창이 열리는 입력칸
+- [SearchBar](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/search-bar.md): 검색어 입력
+- [Stepper](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/stepper.md): 숫자를 하나씩 올리고 내리기
+- [DatePicker](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/date-picker.md): 달력에서 날짜와 기간 고르기
+- [TimeWheel](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/time-wheel.md): 휠로 시간 고르기
+- [PhotoSlot](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/photo-slot.md): 사진을 넣는 칸
 
 ### 목록과 정보
 
 - [ListRow](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/list-row.md): 목록 한 줄
-- ListHeader (준비 중, 4단계): 목록 묶음의 제목
-- Badge (준비 중, 4단계): 속성과 상태를 보여 주는 작은 글자
-- TagGroup (준비 중, 4단계): 점으로 이어진 보조 정보
-- PersonAvatar (준비 중, 4단계): 사람 사진과 이름 첫 글자
+- [ListHeader](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/list-header.md): 목록 묶음의 제목
+- [Badge](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/badge.md): 속성과 상태를 보여 주는 작은 글자
+- [TagGroup](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/tag-group.md): 점으로 이어진 보조 정보
+- [PersonAvatar](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/person-avatar.md): 사람 사진과 이름 첫 글자
 - [DogPhoto](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/dog-photo.md): 강아지 사진과 사진 없는 강아지
-- Notice (준비 중, 4단계): 안내 상자
-- Divider (준비 중, 4단계): 구분선과 띠
+- [Notice](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/notice.md): 안내 상자
+- [Divider](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/divider.md): 구분선과 띠
 
 ### 이동
 
 - [TopNav](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/top-nav.md): 화면 위 바
-- BottomNav (준비 중, 4단계): 아래 탭 다섯 개
-- Tabs (준비 중, 4단계): 한 화면 안 탭
+- [BottomNav](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/bottom-nav.md): 아래 탭 다섯 개
+- [Tabs](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/tabs.md): 한 화면 안 탭
 
 ### 겹침
 
 - [BottomSheet](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/bottom-sheet.md): 아래에서 올라오는 시트
 - [Dialog](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/dialog.md): 확인이 필요한 창
-- Snackbar (준비 중, 4단계): 잠깐 나타나는 결과 안내
-- Menu (준비 중, 4단계): 더보기 메뉴
+- [Snackbar](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/snackbar.md): 잠깐 나타나는 결과 안내
+- [Menu](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/menu.md): 더보기 메뉴
 
 ### 기다림과 결과
 
-- Skeleton (준비 중, 4단계): 불러오는 동안의 뼈대
-- Loader (준비 중, 4단계): 버튼 안의 도는 표시
-- ProgressStepper (준비 중, 4단계): 단계 표시
-- EmptyState (준비 중, 4단계): 아직 아무것도 없을 때
-- Result (준비 중, 4단계): 끝났을 때와 안 됐을 때
+- [Skeleton](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/skeleton.md): 불러오는 동안의 뼈대
+- [Loader](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/loader.md): 버튼 안의 도는 표시
+- [ProgressStepper](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/progress-stepper.md): 단계 표시
+- [EmptyState](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/empty-state.md): 아직 아무것도 없을 때
+- [Result](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/result.md): 끝났을 때와 안 됐을 때
 
 ### 모두돌봄만의
 
 - [DogTile](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/dog-tile.md): 예약 홈에서 강아지 고르기
-- AnswerRow (준비 중, 4단계): 위에 쌓이는 고른 답
-- SitterRow (준비 중, 4단계): 시터 고르기의 한 줄
-- RequestCard (준비 중, 4단계): 보낸 요청과 받은 요청
-- ChatBar (준비 중, 4단계): 채팅 위 예약 바
-- WalkLog (준비 중, 4단계): 산책 기록
-- WalkLive (준비 중, 4단계): 산책 중 지도와 소식
-- SocialPost (준비 중, 4단계): 소셜 글 한 장
-- SocialLoginButton (준비 중, 4단계): 카카오, Apple 로그인 버튼
+- [AnswerRow](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/answer-row.md): 위에 쌓이는 고른 답
+- [SitterRow](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/sitter-row.md): 시터 고르기의 한 줄
+- [RequestCard](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/request-card.md): 보낸 요청과 받은 요청
+- [ChatBar](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/chat-bar.md): 채팅 위 예약 바
+- [WalkLog](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/walk-log.md): 산책 기록
+- [WalkLive](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/walk-live.md): 산책 중 지도와 소식
+- [SocialPost](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/social-post.md): 소셜 글 한 장
+- [SocialLoginButton](https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/social-login.md): 카카오, Apple 로그인 버튼
 
 ## Patterns
 
