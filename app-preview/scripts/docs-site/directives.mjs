@@ -130,9 +130,19 @@ export function makeDirectives(ROOT, outAssets) {
     return `<figure class="logo logo--${esc(bg)}"><img src="../assets/logo/${esc(file)}" alt="${esc(file)}" style="height:${esc(h)}px"><figcaption><code>design/brand/logo/${esc(file)}</code></figcaption></figure>`;
   }
 
+
+  // 캔버스 화면 그림: design/exports/screens/*.jpg (npm run export가 다시 만들어요)
+  function screens(arg) {
+    const names = arg.split(',').map((x) => x.trim()).filter(Boolean);
+    const shots = path.join(ROOT, 'design/exports/screens');
+    return `<div class="shots">${names.map((n) => fs.existsSync(path.join(shots, n + '.jpg'))
+      ? `<a class="shot" href="../../preview.html#/${esc(n)}"><img src="../../screens/${esc(n)}.jpg" alt="${esc(n)} 화면" loading="lazy" width="390" height="844"><code>${esc(n)}</code></a>`
+      : `<span class="shot shot--missing"><code>${esc(n)}</code></span>`).join('')}</div>`;
+  }
+
   function apply(md, iconFn) {
-    return md.replace(/^\{\{(colors|type|spacing|radius|size|motion|shadow|icons|logo)(?::([^}]*))?\}\}\s*$/gm, (m, k, a = '') => {
-      const html = k === 'colors' ? colors(a) : k === 'type' ? type(a) : k === 'spacing' ? spacing() : k === 'radius' ? radius() : k === 'size' ? plain('size') : k === 'motion' ? motion() : k === 'shadow' ? shadow() : k === 'icons' ? icons(iconFn) : logo(a);
+    return md.replace(/^\{\{(colors|type|spacing|radius|size|motion|shadow|icons|logo|screens)(?::([^}]*))?\}\}\s*$/gm, (m, k, a = '') => {
+      const html = k === 'screens' ? screens(a) : k === 'colors' ? colors(a) : k === 'type' ? type(a) : k === 'spacing' ? spacing() : k === 'radius' ? radius() : k === 'size' ? plain('size') : k === 'motion' ? motion() : k === 'shadow' ? shadow() : k === 'icons' ? icons(iconFn) : logo(a);
       return `\n<div class="gen">${html}</div>\n`;
     });
   }
@@ -152,9 +162,10 @@ export function makeDirectives(ROOT, outAssets) {
     }
     if (['spacing', 'radius', 'size', 'motion', 'shadow'].includes(k)) return mdTable(['토큰', '값', '쓰는 곳'], T[k].tokens.map((t) => [`\`${t.name}\``, typeof t.value === 'string' ? t.value : Object.entries(t.value).map(([x, v]) => `${x}: ${v}`).join(' · '), t.usage || '']));
     if (k === 'icons') return fs.readdirSync(path.join(ROOT, 'design/system/icons')).filter((f) => f.endsWith('.svg')).map((f) => `- \`${f.slice(0, -4)}\``).join('\n');
+    if (k === 'screens') return '캔버스 화면: ' + a.split(',').map((x) => '`' + x.trim() + '`').join(', ');
     if (k === 'logo') return `로고 파일: \`design/brand/logo/${a.split(',')[0].trim()}\``;
     return '';
   }
-  apply.md = (md) => md.replace(/^\{\{(colors|type|spacing|radius|size|motion|shadow|icons|logo)(?::([^}]*))?\}\}\s*$/gm, (m, k, a = '') => `\n${toMd(k, a)}\n`);
+  apply.md = (md) => md.replace(/^\{\{(colors|type|spacing|radius|size|motion|shadow|icons|logo|screens)(?::([^}]*))?\}\}\s*$/gm, (m, k, a = '') => `\n${toMd(k, a)}\n`);
   return apply;
 }

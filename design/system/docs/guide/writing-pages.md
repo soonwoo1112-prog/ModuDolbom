@@ -79,6 +79,19 @@ cd app-preview && npm run docs
 <button class="r-btn r-btn--brand" type="button">다음</button>
 ```
 
+### 토큰과 파일에서 그리는 표
+
+값은 글에 숫자로 적지 않고, 한 줄짜리 표시로 그려요. 토큰이나 파일을 바꾸면 사전도 따라 바뀌어요. 표시는 줄 하나를 혼자 차지해야 해요.
+
+| 표시 | 그리는 것 |
+|---|---|
+| `{{colors:fg-neutral,bg-brand}}` | 그 이름으로 시작하는 색 토큰 표(라이트, 다크, 대비) |
+| `{{type:Display}}` | 글자 스타일 견본(묶음 이름: Display, Semantic, Scale) |
+| `{{spacing}}`, `{{radius}}`, `{{size}}`, `{{motion}}`, `{{shadow}}` | 그 토큰 표 |
+| `{{icons}}` | 아이콘 폴더 전체 |
+| `{{logo:mark.svg,dark,96}}` | 로고 파일(바탕 light/dark, 높이) |
+| `{{screens:RRole,RHome}}` | 캔버스 화면 그림(누르면 미리보기에서 열려요) |
+
 ### 눌러 보는 미리보기
 
 미리보기 안의 요소에 속성을 붙이면 실제로 눌러 볼 수 있어요.

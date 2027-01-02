@@ -157,3 +157,8 @@ tr.off .bar { background: var(--stroke-neutral-weak); }
 .note-bar svg.i { width: 18px; height: 18px; margin-top: 2px; color: var(--fg-warning); }
 .gen:has(> .logo) { display: inline-block; margin-right: 0; vertical-align: top; }
 .code-note { margin: -16px 0 24px !important; font-size: 0.8125rem; color: var(--fg-neutral-subtle); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.shot { display: grid; gap: 8px; text-decoration: none !important; }
+.shot img { width: 100%; height: auto; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--stroke-neutral-subtle), 0 0 0 1px var(--stroke-neutral-subtle); }
+.shot code { justify-self: start; font-size: 0.75rem; }
+.shot--missing { padding: 16px; border-radius: 12px; background: var(--bg-neutral-weak); }

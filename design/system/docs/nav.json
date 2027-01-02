@@ -729,70 +729,70 @@
           "slug": "ask-step",
           "title": "한 단계씩 묻기",
           "summary": "질문 하나, 답은 위로 쌓기",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "booking",
           "title": "예약 흐름",
           "summary": "강아지부터 요청 보내기까지",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "first-empty",
           "title": "처음과 빈 화면",
           "summary": "처음 쓰는 사람에게 보여 줄 것",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "loading",
           "title": "불러오기",
           "summary": "시간에 따라 고르는 표시",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "error",
           "title": "오류와 다시 하기",
           "summary": "무엇이 안 됐고 어떻게 하면 되는지",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "confirm",
           "title": "확인과 되돌리기",
           "summary": "취소, 삭제, 차단",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "permission",
           "title": "권한 요청",
           "summary": "위치, 알림, 사진",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "notification",
           "title": "알림과 배지",
           "summary": "무엇을 언제 알릴지",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "photo-upload",
           "title": "사진 올리기",
           "summary": "고르기, 올리기, 실패",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "compose",
           "title": "소셜 글쓰기",
           "summary": "산책 글과 동네 이야기",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         }
       ]
@@ -805,42 +805,42 @@
           "slug": "root-tab",
           "title": "루트 탭 화면",
           "summary": "예약, 오늘, 소셜 같은 탭 첫 화면",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "question",
           "title": "질문 화면",
           "summary": "한 화면 한 질문",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "list",
           "title": "목록 화면",
           "summary": "채팅 목록, 결제 내역",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "detail",
           "title": "상세 화면",
           "summary": "강아지와 시터 프로필",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "chat",
           "title": "채팅 화면",
           "summary": "예약 바와 말풍선",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         },
         {
           "slug": "done",
           "title": "완료와 결과 화면",
           "summary": "요청을 보냈어요, 가입 심사 중",
-          "status": "planned",
+          "status": "ready",
           "stage": 5
         }
       ]

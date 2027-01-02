@@ -116,25 +116,25 @@
 
 ## Patterns
 
-- 한 단계씩 묻기 (준비 중, 5단계): 질문 하나, 답은 위로 쌓기
-- 예약 흐름 (준비 중, 5단계): 강아지부터 요청 보내기까지
-- 처음과 빈 화면 (준비 중, 5단계): 처음 쓰는 사람에게 보여 줄 것
-- 불러오기 (준비 중, 5단계): 시간에 따라 고르는 표시
-- 오류와 다시 하기 (준비 중, 5단계): 무엇이 안 됐고 어떻게 하면 되는지
-- 확인과 되돌리기 (준비 중, 5단계): 취소, 삭제, 차단
-- 권한 요청 (준비 중, 5단계): 위치, 알림, 사진
-- 알림과 배지 (준비 중, 5단계): 무엇을 언제 알릴지
-- 사진 올리기 (준비 중, 5단계): 고르기, 올리기, 실패
-- 소셜 글쓰기 (준비 중, 5단계): 산책 글과 동네 이야기
+- [한 단계씩 묻기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/ask-step.md): 질문 하나, 답은 위로 쌓기
+- [예약 흐름](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/booking.md): 강아지부터 요청 보내기까지
+- [처음과 빈 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/first-empty.md): 처음 쓰는 사람에게 보여 줄 것
+- [불러오기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/loading.md): 시간에 따라 고르는 표시
+- [오류와 다시 하기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/error.md): 무엇이 안 됐고 어떻게 하면 되는지
+- [확인과 되돌리기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/confirm.md): 취소, 삭제, 차단
+- [권한 요청](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/permission.md): 위치, 알림, 사진
+- [알림과 배지](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/notification.md): 무엇을 언제 알릴지
+- [사진 올리기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/photo-upload.md): 고르기, 올리기, 실패
+- [소셜 글쓰기](https://soonwoo1112-prog.github.io/ModuDolbom/docs/patterns/compose.md): 산책 글과 동네 이야기
 
 ## 화면 템플릿
 
-- 루트 탭 화면 (준비 중, 5단계): 예약, 오늘, 소셜 같은 탭 첫 화면
-- 질문 화면 (준비 중, 5단계): 한 화면 한 질문
-- 목록 화면 (준비 중, 5단계): 채팅 목록, 결제 내역
-- 상세 화면 (준비 중, 5단계): 강아지와 시터 프로필
-- 채팅 화면 (준비 중, 5단계): 예약 바와 말풍선
-- 완료와 결과 화면 (준비 중, 5단계): 요청을 보냈어요, 가입 심사 중
+- [루트 탭 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/templates/root-tab.md): 예약, 오늘, 소셜 같은 탭 첫 화면
+- [질문 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/templates/question.md): 한 화면 한 질문
+- [목록 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/templates/list.md): 채팅 목록, 결제 내역
+- [상세 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/templates/detail.md): 강아지와 시터 프로필
+- [채팅 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/templates/chat.md): 예약 바와 말풍선
+- [완료와 결과 화면](https://soonwoo1112-prog.github.io/ModuDolbom/docs/templates/done.md): 요청을 보냈어요, 가입 심사 중
 
 ## 사전 쓰는 법
 
