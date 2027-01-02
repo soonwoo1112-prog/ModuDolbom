@@ -79,6 +79,18 @@ cd app-preview && npm run docs
 <button class="r-btn r-btn--brand" type="button">다음</button>
 ```
 
+### 눌러 보는 미리보기
+
+미리보기 안의 요소에 속성을 붙이면 실제로 눌러 볼 수 있어요.
+
+| 속성 | 하는 일 |
+|---|---|
+| `data-pick="묶음"` | 같은 묶음에서 누른 것만 고른 상태로(`aria-checked`나 `aria-pressed`를 바꿔요) |
+| `data-val="값"` + `data-when="묶음" data-is="값"` | 그 값을 고르면 `data-is`가 같은 요소만 보여요(안내 칸 → 초록 버튼) |
+| `data-toggle` | 누를 때마다 켜고 꺼요 |
+| `data-open="#아이디"` | 숨겨 둔 시트나 창(`hidden`)을 열어요 |
+| `data-layer` + `data-close` | `data-close`를 누르면 그것을 감싼 `data-layer`가 닫혀요. 막 자체에 `data-close data-self`를 붙이면 막을 눌렀을 때만 닫혀요 |
+
 ### 아이콘
 
 `{{icon:이름}}`이라고 쓰면 `design/system/icons/`의 Lucide 아이콘이 그대로 들어가요. 미리보기 안에서도, 글 안에서도 돼요. 손으로 그린 SVG나 글자 기호(‹ ✓ +)는 쓰지 않아요.

@@ -286,7 +286,7 @@
               "slug": "button",
               "title": "Button",
               "summary": "화면의 행동을 실행하는 버튼",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -318,7 +318,7 @@
               "slug": "bottom-cta",
               "title": "BottomCTA",
               "summary": "화면 아래 고정 버튼 칸",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             }
@@ -355,7 +355,7 @@
               "slug": "chip",
               "title": "Chip",
               "summary": "조건을 고르는 작은 알약",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -371,7 +371,7 @@
               "slug": "choice-card",
               "title": "ChoiceCard",
               "summary": "역할처럼 큰 선택지",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -379,7 +379,7 @@
               "slug": "option-row",
               "title": "OptionRow",
               "summary": "산책 길이처럼 한 줄 선택지",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -400,7 +400,7 @@
               "slug": "text-field",
               "title": "TextField",
               "summary": "한 줄 입력창",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -469,7 +469,7 @@
               "slug": "list-row",
               "title": "ListRow",
               "summary": "목록 한 줄",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -509,7 +509,7 @@
               "slug": "dog-photo",
               "title": "DogPhoto",
               "summary": "강아지 사진과 사진 없는 강아지",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -538,7 +538,7 @@
               "slug": "top-nav",
               "title": "TopNav",
               "summary": "화면 위 바",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -567,7 +567,7 @@
               "slug": "bottom-sheet",
               "title": "BottomSheet",
               "summary": "아래에서 올라오는 시트",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -575,7 +575,7 @@
               "slug": "dialog",
               "title": "Dialog",
               "summary": "확인이 필요한 창",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },
@@ -649,7 +649,7 @@
               "slug": "dog-tile",
               "title": "DogTile",
               "summary": "예약 홈에서 강아지 고르기",
-              "status": "planned",
+              "status": "ready",
               "stage": 3,
               "tier": "core"
             },

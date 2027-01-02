@@ -1501,6 +1501,1826 @@ https://soonwoo1112-prog.github.io/ModuDolbom/docs/llms.txt
 
 ---
 
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/button.html -->
+
+# Button
+
+화면의 행동을 실행하는 버튼이에요. 한 화면에 초록 버튼은 하나예요.
+
+> **이 문서를 읽고 나면**
+> - 크기와 종류를 골라 버튼을 놓을 수 있어요.
+> - 초록 버튼, 안내 칸, 비활성을 언제 쓰는지 알 수 있어요.
+
+```preview
+<div style="display:grid;gap:12px">
+  <button class="r-btn r-btn--brand" type="button">보리와 산책 맡기기</button>
+  <button class="r-btn r-btn--neutral" type="button">직접 산책 나가기</button>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 그 화면의 행동을 실행할 때(보내기, 저장하기, 시작하기) | 조건을 켜고 끄기 → [Chip](chip.html) |
+| 다른 화면으로 가는 큰 행동(홈으로 가기) | 목록의 한 줄로 이동 → [ListRow](list-row.html) |
+| 확인 창의 두 선택(닫기 / 취소하기) | 여러 개 중 하나 고르기 → [ChoiceCard](choice-card.html), [OptionRow](option-row.html) |
+| | 아이콘 하나로 된 버튼 → IconButton |
+| | 글자만 있는 조용한 링크 → TextButton |
+
+## 구조
+
+1. 바탕(Container)
+2. 글자(Label)
+3. 앞 아이콘(선택). 글자 앞에만, 20px
+4. 도는 표시(불러오는 중에만, 글자 자리에)
+
+## 속성
+
+### 크기
+
+| 크기 | 쓰는 곳 |
+|---|---|
+| large | 화면 아래 버튼 칸(BottomCTA), 완료 화면. 가로를 꽉 채워요 |
+| medium | 본문 안, 빈 화면, 확인 창 |
+| small | 목록 줄 안, 채팅 위 예약 바의 알약 버튼 |
+
+```preview
+<div style="display:grid;gap:12px;justify-items:start">
+  <button class="r-btn r-btn--brand" type="button">Large 56</button>
+  <button class="r-btn r-btn--neutral r-btn--md" type="button">Medium 40</button>
+  <button class="md-btn md-btn--small md-pressable" type="button">Small 36</button>
+</div>
+```
+
+### 종류
+
+| 종류 | 쓰는 곳 | 한 화면에 |
+|---|---|---|
+| brand | 그 화면의 가장 중요한 행동 | 하나 |
+| neutral | 나머지 행동, 두 번째 버튼 | 여러 개 |
+| outline | 약한 보조 행동, 사진 위처럼 바탕이 복잡한 곳 | 여러 개 |
+| ghost | 가장 조용한 행동(건너뛰기, 모두 취소하기) | 여러 개 |
+| critical | 되돌릴 수 없는 위험한 행동(예약 취소 확정). 확인 창 안에서만 | 하나 |
+
+```preview
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <button class="r-btn r-btn--brand r-btn--md" type="button" style="width:100%">brand</button>
+  <button class="r-btn r-btn--neutral r-btn--md" type="button" style="width:100%">neutral</button>
+  <button class="md-btn md-btn--outline md-pressable" type="button">outline</button>
+  <button class="r-btn r-btn--ghost r-btn--md" type="button" style="width:100%">ghost</button>
+  <button class="md-btn md-btn--critical md-pressable" type="button">critical</button>
+</div>
+```
+
+### 레이아웃
+
+- 글자만: 기본.
+- 아이콘 + 글자: 행동을 더 빨리 알아보게 할 때만(산책 시작, 사진 올리기). 아이콘은 글자 앞.
+- 아이콘만 있는 버튼은 IconButton을 써요.
+
+### 폭
+
+- large는 좌우 20px(`gutter`) 안을 꽉 채워요.
+- 둘을 나란히 둘 때만 8px 사이로 반씩 나눠요(확인 창).
+- medium과 small은 글자 폭에 맞춰요.
+
+## 상태
+
+| 상태 | brand | neutral | ghost |
+|---|---|---|---|
+| 기본 | `bg-brand-solid` / `fg-on-brand-solid` | `bg-neutral-weak` / `fg-neutral` | 투명 / `fg-neutral-muted` |
+| 누름 | `bg-brand-solid-pressed`, 0.98배 | `bg-neutral-weak-pressed`, 0.98배 | `bg-transparent-pressed` |
+| 비활성 | `bg-disabled` / `fg-disabled` | `bg-disabled` / `fg-disabled` | `fg-disabled` |
+| 로딩 | 글자 자리에 같은 색 20px 원이 돌고, 폭은 그대로 | 같음 | 같음 |
+
+large는 가로가 200px이 넘어서 누를 때 0.98배예요. medium과 small은 0.97배예요.
+
+### 안내 칸(비활성 대신)
+
+고를 것이 남은 화면에서는 회색 비활성 버튼 대신 **안내 칸**을 둬요. 같은 크기의 `bg-neutral-weak` 칸에 `fg-neutral-subtle` 글자로 할 일을 말해요. 누를 수 없고, 고르는 순간 180ms 동안 초록 버튼으로 바뀌어요.
+
+```preview
+<div style="display:grid;gap:12px">
+  <div style="display:flex;gap:8px">
+    <button class="r-chip" type="button" aria-pressed="false" data-pick="dog" data-val="bori">보리</button>
+    <button class="r-chip" type="button" aria-pressed="false" data-pick="dog" data-val="kong">콩이</button>
+  </div>
+  <div class="r-btn r-btn--guide" role="text" data-when="dog" data-is="">산책할 강아지를 골라 주세요</div>
+  <button class="r-btn r-btn--brand" type="button" data-when="dog" data-is="bori" hidden>보리와 산책 맡기기</button>
+  <button class="r-btn r-btn--brand" type="button" data-when="dog" data-is="kong" hidden>콩이와 산책 맡기기</button>
+</div>
+```
+
+## 치수
+
+| 자리 | large | medium | small |
+|---|---|---|---|
+| 높이 | 56px `button-large` | 40px `button-medium` | 36px `button-small` |
+| 모서리 | 16px `r4` | 12px `r3` | `full` |
+| 좌우 안쪽 | 20px `x5` | 16px `x4` | 12px `x3` |
+| 글자 | `button-large` 17/24 600 | `button-medium` 16/22 600 | `button-small` 14/20 600 |
+| 아이콘 | 20px, 글자와 8px | 20px, 글자와 8px | 16px, 글자와 4px |
+| 누르는 영역 | 56px | 44px | 44px(위아래로 넓혀요) |
+
+## 움직임과 피드백
+
+- 누르는 동안 색 한 단계 + 크기 0.98배(medium, small은 0.97배), `duration-press` 120ms, `ease-standard`.
+- 안내 칸이 초록 버튼으로 바뀔 때 `duration-select` 180ms 동안 색이 바뀌어요.
+- 요청 보내기, 예약 확정처럼 끝내는 버튼은 성공 진동(`hapticSuccess`)을 줘요.
+
+## 문구
+
+- 다음에 일어나는 일을 동사로: "시터 찾기", "저장하기", "홈으로 가기".
+- 고른 답을 담아요: "보리와 산책 맡기기", "11월 9일 (월)에 걷기". 조사(와/과)는 받침에 맞춰요.
+- "확인", "다음"처럼 무엇이 일어나는지 모르는 말은 쓰지 않아요. 마침표를 찍지 않아요.
+
+## 해요 / 하지 마요
+
+```do 초록은 가장 중요한 행동 하나, 나머지는 중립
+<div style="display:grid;gap:8px">
+  <button class="r-btn r-btn--brand" type="button">요청 보내기</button>
+  <button class="r-btn r-btn--neutral" type="button">조건 바꾸기</button>
+</div>
+```
+
+```dont 초록 버튼 두 개는 무엇이 먼저인지 흐려요
+<div style="display:grid;gap:8px">
+  <button class="r-btn r-btn--brand" type="button">요청 보내기</button>
+  <button class="r-btn r-btn--brand" type="button">조건 바꾸기</button>
+</div>
+```
+
+```do 할 일을 말하는 안내 칸
+<div class="r-btn r-btn--guide" role="text">산책할 강아지를 골라 주세요</div>
+```
+
+```dont 이유를 말하지 않는 회색 버튼
+<button class="r-btn r-btn--off" type="button" disabled>다음</button>
+```
+
+## 비슷한 것과 비교
+
+| | Button | Chip |
+|---|---|---|
+| 하는 일 | 행동을 실행해요 | 조건을 켜고 꺼요 |
+| 눌렀을 때 | 다른 일이 일어나요(보내기, 이동) | 그 자리에서 고른 모습으로 바뀌어요 |
+| 모양 | 큰 것은 `r4`, 작은 것은 알약 | 늘 알약 |
+
+## 접근성
+
+- 역할은 버튼(`button`). 다른 화면으로 가면 링크(`a`)예요.
+- 비활성은 `disabled`, 로딩은 `aria-busy="true"`로 읽혀요.
+- 안내 칸은 버튼이 아니라 글(`role="text"`)로 읽혀요.
+- 누르는 영역은 44px 이상이에요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+| 클래스 | 뜻 |
+|---|---|
+| `r-btn r-btn--brand` | large brand |
+| `r-btn r-btn--neutral` | large neutral |
+| `r-btn r-btn--ghost` | ghost |
+| `r-btn r-btn--guide` | 안내 칸 |
+| `r-btn--md` | medium으로 |
+| `md-btn md-btn--outline`, `md-btn--critical`, `md-btn--small` | 예전 화면의 outline, critical, small |
+
+```html
+<button class="r-btn r-btn--brand" type="button">보리와 산책 맡기기</button>
+```
+
+**앱(React Native, `claude/app-release-pass` 브랜치)**
+
+```tsx
+import { Button, GuideButton } from '@/components/Button';
+
+<Button label="보리와 산책 맡기기" />                      // brand, large
+<Button label="직접 산책 나가기" variant="neutral" />
+<Button label="저장하기" size="medium" loading={saving} />
+<GuideButton label="산책할 강아지를 골라 주세요" />
+```
+
+앱의 `variant`는 지금 `brand`, `neutral`, `ghost` 세 가지예요. outline과 critical은 필요할 때 더해요.
+
+**맞출 것:** 캔버스 버튼이 `r-btn`(페이지 4)과 `md-btn`(예전 화면) 두 벌이에요. 6단계에서 하나로 합쳐요.
+
+## 쓰인 화면
+
+- 역할 고르기(`RRole`), 예약 홈(`RHome`), 강아지 등록(`RDogNew`), 로그인(`RLogin`)
+- 요청 현황(`Sent`)의 확인 창, 시터 고르기(`Matching`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+- 2026-12-30 · large 56px, `r4`, 글자 600(토큰 v4)
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/bottom-cta.html -->
+
+# BottomCTA
+
+화면 아래에 고정된 버튼 칸이에요. 그 화면의 가장 중요한 행동이 놓여요.
+
+> **이 문서를 읽고 나면**
+> - 아래 버튼 칸의 여백과 안전 영역을 맞출 수 있어요.
+> - 버튼을 하나 둘지, 둘 둘지 정할 수 있어요.
+
+```preview
+<div style="margin:-24px -20px;border-radius:0">
+  <div style="height:120px;padding:20px;font:400 16px/24px var(--font-sans);color:var(--fg-neutral-subtle)">화면 내용</div>
+  <div class="r-cta"><button class="r-btn r-btn--brand" type="button">요청 보내기</button></div>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 것을 써요 |
+|---|---|
+| 질문 화면, 입력 화면, 완료 화면처럼 끝에 할 일이 하나 있을 때 | 아래 탭이 있는 루트 탭 화면 → BottomNav(버튼 칸을 두지 않아요) |
+| 스크롤해도 늘 보여야 하는 행동 | 목록 중간의 작은 행동 → 줄 안 small 버튼 |
+| | 화면 위에 떠 있는 글쓰기 → FloatingButton |
+
+## 구조
+
+1. 칸(Container): 화면 아래에 붙어 있고, 본문은 그 위에서 스크롤돼요
+2. 주 버튼: [Button](button.html) large. brand이거나, 고를 것이 남았으면 안내 칸
+3. 두 번째 버튼(선택): 주 버튼 아래, neutral이나 ghost
+4. 위 경계선(선택): 내용이 버튼 밑으로 지나갈 때만
+
+## 속성
+
+### 하나, 둘
+
+| 모양 | 쓰는 곳 |
+|---|---|
+| 하나 | 기본. 거의 모든 화면 |
+| 둘(위아래로 쌓기) | 주 행동과 또 다른 길이 있을 때. 위가 주 버튼: "홈으로 가기" / "요청 현황 보기" |
+| 둘(나란히) | 쓰지 않아요. 나란히는 확인 창 안에서만 |
+
+```preview
+<div style="margin:-24px -20px">
+  <div class="r-cta" style="padding-bottom:20px"><button class="r-btn r-btn--brand" type="button">홈으로 가기</button><button class="r-btn r-btn--ghost" type="button">요청 현황 보기</button></div>
+</div>
+```
+
+### 위 경계선
+
+평소에는 선이 없어요. 본문이 길어서 버튼 칸 밑으로 지나갈 때만 1px `stroke-neutral-subtle` 선을 그어요(`r-cta--line`).
+
+## 상태
+
+| 상태 | 모습 |
+|---|---|
+| 기본 | 주 버튼 brand |
+| 고를 것이 남음 | 주 버튼 자리에 안내 칸 |
+| 보내는 중 | 주 버튼 로딩, 두 번째 버튼 비활성 |
+| 키보드가 열림 | 키보드 바로 위에 붙어요 |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 위 여백 | 12px | `cta-gap` |
+| 좌우 | 20px | `gutter` |
+| 아래 여백 | 안전 영역 + 12px, 안전 영역이 없으면 20px | |
+| 버튼 사이(세로) | 8px | `x2` |
+| 주 버튼 | 56px, `r4` | `button-large` |
+
+## 움직임과 피드백
+
+- 칸은 움직이지 않아요. 버튼 안의 누름과 안내 칸 → 초록 전환(180ms)만 있어요.
+- 키보드가 올라올 때는 키보드와 같은 속도로 올라가요(플랫폼 기본).
+
+## 문구
+
+[Button](button.html)의 문구 규칙을 따라요. 칸 안의 두 버튼은 서로 다른 일을 말해야 해요("홈으로 가기" / "요청 현황 보기").
+
+## 해요 / 하지 마요
+
+```do 아래 여백은 안전 영역 + 12px
+<div style="margin:-24px -20px">
+  <div class="r-cta"><button class="r-btn r-btn--brand" type="button">저장하기</button></div>
+</div>
+```
+
+```dont 버튼을 화면 끝에 붙이면 홈 막대와 겹쳐요
+<div style="margin:-24px -20px">
+  <div style="padding:12px 20px 0"><button class="r-btn r-btn--brand" type="button" style="border-radius:16px 16px 0 0">저장하기</button></div>
+</div>
+```
+
+## 비슷한 것과 비교
+
+| | BottomCTA | FloatingButton |
+|---|---|---|
+| 자리 | 화면 아래 칸 | 내용 위에 떠 있음 |
+| 쓰는 화면 | 질문, 입력, 완료 | 피드처럼 스크롤이 긴 탭 화면 |
+| 버튼 | 가로 꽉 | 알약, 스크롤하면 원으로 접힘 |
+
+## 접근성
+
+- 칸 안 버튼은 화면에서 마지막으로 읽혀요(본문 다음).
+- 키보드가 열려도 버튼이 가려지지 않아요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-cta">
+  <button class="r-btn r-btn--brand" type="button">요청 보내기</button>
+</div>
+```
+
+`r-cta--line`을 더하면 위 경계선이 생겨요. 캔버스는 아이폰 안전 영역 34px을 미리 넣어 두었어요.
+
+**앱(React Native)**
+
+```tsx
+import { BottomCTA } from '@/components/BottomCTA';
+
+<BottomCTA line={scrolledUnder}>
+  <Button label="요청 보내기" />
+</BottomCTA>
+```
+
+안전 영역은 `BottomCTA`가 알아서 더해요(`insetBottom`).
+
+## 쓰인 화면
+
+- 역할 고르기(`RRole`), 예약 홈 산책 길이(`RHomeLength`), 강아지 등록(`RDogNew`), 로그인 이메일(`RLoginEmail`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/chip.html -->
+
+# Chip
+
+조건을 고르거나 걸러 보는 작은 알약이에요. 누르면 그 자리에서 켜지고 꺼져요.
+
+> **이 문서를 읽고 나면**
+> - 칩을 하나 고르기와 여러 개 고르기로 나눠 쓸 수 있어요.
+> - 칩과 버튼을 구분할 수 있어요.
+
+```preview
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="r-chip" type="button" aria-pressed="true" data-pick="cat">전체</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-pick="cat">추천</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-pick="cat">나눔</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-pick="cat">질문</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-pick="cat">잃어버렸어요</button>
+</div>
+```
+
+눌러서 골라 보세요.
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 목록을 걸러 보기(전체, 추천, 나눔) | 행동을 실행하기 → [Button](button.html) |
+| 정렬 바꾸기(좋아요 많은 순, 최신순) | 큰 선택지 하나 고르기 → [ChoiceCard](choice-card.html) |
+| 여러 조건을 켜고 끄기(강아지 이름, 요일) | 설정 켜고 끄기 → Switch |
+
+## 구조
+
+1. 알약(Container)
+2. 글자
+3. 앞 아이콘(선택, 16px)
+
+## 속성
+
+### 하나 고르기 / 여러 개 고르기
+
+| 방식 | 쓰는 곳 | 고른 모습 |
+|---|---|---|
+| 하나 고르기 | 걸러 보기, 정렬 | 늘 하나가 켜져 있어요("전체"가 기본) |
+| 여러 개 고르기 | 강아지 고르기, 요일 | 0개 이상 |
+
+```preview
+<div style="display:flex;gap:8px">
+  <button class="r-chip" type="button" aria-pressed="true" data-toggle>월</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-toggle>화</button>
+  <button class="r-chip" type="button" aria-pressed="true" data-toggle>수</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-toggle>목</button>
+  <button class="r-chip" type="button" aria-pressed="false" data-toggle>금</button>
+</div>
+```
+
+### 줄
+
+- 칩은 한 줄에 놓고, 넘치면 가로로 넘겨요. 첫 칩은 왼쪽 20px 선에서 시작해요.
+- 두 줄로 감싸지 않아요(요일처럼 개수가 정해진 것만 한 줄에 맞춰요).
+
+## 상태
+
+| 상태 | 바탕 | 글자 |
+|---|---|---|
+| 기본 | `bg-neutral-weak` | `fg-neutral` |
+| 누름 | `bg-neutral-weak-pressed`, 0.97배 | 그대로 |
+| 고름 | `bg-neutral-solid` | `fg-on-neutral-solid` |
+| 비활성 | `bg-disabled` | `fg-disabled` |
+
+고른 칩은 검게 채워요. 초록으로 칠하지 않아요.
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 높이 | 36px(누르는 영역은 위아래로 넓혀 44px) | `chip-medium` |
+| 좌우 안쪽 | 16px | `x4` |
+| 모서리 | 알약 | `full` |
+| 글자 | 14/20 600 | `button-small` |
+| 칩 사이 | 8px | `x2` |
+| 아이콘 | 16px, 글자와 4px | |
+
+## 움직임과 피드백
+
+- 누름 0.97배(120ms), 고르면 색이 `duration-select` 180ms로 바뀌고 가벼운 진동(`hapticSelect`).
+- 걸러 보기 칩을 바꾸면 아래 목록은 움직임 없이 바로 바뀌어요.
+
+## 문구
+
+- 명사 한두 단어: "추천", "좋아요 많은 순". 동사나 문장을 쓰지 않아요.
+- 개수는 필요할 때만 붙여요: "사진 12".
+
+## 해요 / 하지 마요
+
+```do 고른 칩은 검게
+<div style="display:flex;gap:8px"><button class="r-chip" type="button" aria-pressed="true">좋아요 많은 순</button><button class="r-chip" type="button" aria-pressed="false">최신순</button></div>
+```
+
+```dont 행동은 칩이 아니라 버튼이에요
+<div style="display:flex;gap:8px"><button class="r-chip" type="button" aria-pressed="false">글쓰기</button><button class="r-chip" type="button" aria-pressed="false">삭제하기</button></div>
+```
+
+## 비슷한 것과 비교
+
+[Button](button.html#비슷한-것과-비교)의 Button과 Chip 비교를 보세요.
+
+| | Chip | Segmented |
+|---|---|---|
+| 크기 | 36px 작은 알약 | 64px 큰 칸 |
+| 쓰는 곳 | 목록 위 걸러 보기 | 질문 화면의 답 |
+
+## 접근성
+
+- 켜고 끄는 칩은 `aria-pressed`로 켜짐, 꺼짐이 읽혀요.
+- 하나 고르기 칩 묶음에는 이름을 붙여요(`role="group"`, `aria-label="글 종류"`).
+- 36px 높이라 누르는 영역을 위아래로 넓혀 44px을 맞춰요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-chips" role="group" aria-label="글 종류">
+  <button class="r-chip" type="button" aria-pressed="true">전체</button>
+  <button class="r-chip" type="button" aria-pressed="false">추천</button>
+</div>
+```
+
+`r-chips`는 좌우 20px 안쪽이 들어 있어요.
+
+**앱(React Native):** 아직 없어요. 만들 때 이 장의 치수를 그대로 써요.
+
+**맞출 것:** 예전 캔버스 `md-chip`은 좌우 8px, 글자 500이에요(이 장은 16px, 600). 6단계에서 `r-chip`으로 합쳐요.
+
+## 쓰인 화면
+
+- 동네 이야기(`Community`), 소셜 피드(`SocialFeed`, `RSocial`), 반복 요일(`MainR`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀. 좌우 16px, 글자 600을 기준으로 정함(페이지 4)
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/choice-card.html -->
+
+# ChoiceCard
+
+역할 고르기처럼 설명이 필요한 큰 선택지예요. 2~3개 중 하나를 골라요.
+
+> **이 문서를 읽고 나면**
+> - 큰 선택지를 고른 모습까지 바르게 놓을 수 있어요.
+> - ChoiceCard와 OptionRow 중 무엇을 쓸지 정할 수 있어요.
+
+```preview
+<div class="r-cards" role="radiogroup" aria-label="역할">
+  <button class="r-card" type="button" role="radio" aria-checked="false" data-pick="role"><span class="r-card__ico">{{icon:paw}}</span><span class="r-card__text"><b>산책을 맡길래요</b><small>바쁜 날, 같은 동네 이웃에게 강아지 산책을 부탁해요</small></span><span class="r-tick">{{icon:check}}</span></button>
+  <button class="r-card" type="button" role="radio" aria-checked="false" data-pick="role"><span class="r-card__ico">{{icon:footprints}}</span><span class="r-card__text"><b>산책을 맡아 줄래요</b><small>시간 날 때 이웃 강아지를 산책시키고 돈을 받아요</small></span><span class="r-tick">{{icon:check}}</span></button>
+</div>
+```
+
+눌러서 골라 보세요.
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 고르기 전에 설명이 필요할 때(역할, 요금 방식) | 짧은 값 여러 개(30분, 60분, 90분) → [OptionRow](option-row.html) |
+| 선택지가 2~3개일 때 | 2~4개를 나란히 → Segmented |
+| 그 화면의 질문 하나에 답할 때 | 여러 개를 고를 때 → Checkbox, [Chip](chip.html) |
+
+## 구조
+
+1. 카드(Container): 가로 꽉, 둥근 모서리
+2. 왼쪽 그림: 48px 원 안 아이콘 24px
+3. 글자: 제목 + 설명 한두 줄
+4. 오른쪽: [Tick](tick.html)
+
+## 속성
+
+### 그림
+
+- 아이콘이 있으면 왼쪽 48px 원(`bg-neutral-weak`)에 넣어요.
+- 아이콘은 뜻이 바로 보이는 것만(paw 맡기기, footprints 맡아 주기). 없어도 돼요.
+
+### 고르기 방식
+
+- 하나만 골라요(`radio`). 고르면 아래 버튼이 그 답을 담아 초록으로 바뀌어요("보호자로 시작하기").
+- 여러 개를 고르는 큰 선택지는 만들지 않아요.
+
+## 상태
+
+| 상태 | 바탕 | 테두리 | Tick |
+|---|---|---|---|
+| 기본 | `bg-layer-default` | 1px `stroke-neutral-weak` | 빈 원(1.5px `stroke-neutral-weak`) |
+| 누름 | `bg-neutral-weak`, 0.98배 | 1px `stroke-neutral-weak` | 그대로 |
+| 고름 | `bg-layer-default` | 2px `fg-neutral` | 검은 원 `bg-neutral-solid` + 흰 체크 14px |
+| 비활성 | `bg-disabled` | 없음 | 없음 |
+
+고른 카드는 초록으로 칠하지 않아요. 테두리가 1px에서 2px로 바뀌어도 안쪽 글자가 움직이지 않게, 바깥 1px 자리를 비워 둬요.
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 모서리 | 16px | `r4` |
+| 안쪽 | 20px | `x5` |
+| 최소 높이 | 88px | |
+| 그림 원 | 48px, 아이콘 24px | `icon` |
+| 그림 → 글자 | 16px | `x4` |
+| 제목 | `card-title` 17/24 700 | |
+| 제목 → 설명 | 4px | `x1` |
+| 설명 | `detail` 13/19 `fg-neutral-subtle` | |
+| 글자 → Tick | 12px | `x3` |
+| 카드 사이 | 12px | `x3` |
+
+## 움직임과 피드백
+
+- 누르는 동안 0.98배와 `bg-neutral-weak`(120ms).
+- 고르면 테두리와 Tick이 `duration-select` 180ms로 나타나고, 가벼운 진동(`hapticSelect`)을 줘요.
+- 아래 안내 칸이 초록 버튼으로 바뀌어요(180ms).
+
+## 문구
+
+- 제목은 사용자의 말로: "산책을 맡길래요" / "산책을 맡아 줄래요". "보호자", "시터"처럼 우리 용어만 쓰지 않아요.
+- 설명은 그걸 고르면 무엇을 하게 되는지 한 줄.
+
+## 해요 / 하지 마요
+
+```do 고른 것은 검은 테두리와 체크
+<div class="r-cards">
+  <div class="r-card" aria-checked="true"><span class="r-card__text"><b>산책을 맡길래요</b><small>같은 동네 이웃에게 부탁해요</small></span><span class="r-tick" style="background:var(--bg-neutral-solid);color:var(--fg-on-neutral-solid);box-shadow:none">{{icon:check}}</span></div>
+  <div class="r-card"><span class="r-card__text"><b>산책을 맡아 줄래요</b><small>이웃 강아지를 산책시켜요</small></span><span class="r-tick"></span></div>
+</div>
+```
+
+```dont 초록으로 칠하면 아래 버튼과 다투어요
+<div class="r-cards">
+  <div class="r-card" style="box-shadow:inset 0 0 0 2px var(--bg-brand-solid);background:var(--bg-brand-weak)"><span class="r-card__text"><b style="color:var(--fg-brand)">산책을 맡길래요</b><small>같은 동네 이웃에게 부탁해요</small></span><span class="r-tick" style="background:var(--bg-brand-solid);color:#fff;box-shadow:none">{{icon:check}}</span></div>
+  <div class="r-card"><span class="r-card__text"><b>산책을 맡아 줄래요</b><small>이웃 강아지를 산책시켜요</small></span><span class="r-tick"></span></div>
+</div>
+```
+
+## 비슷한 것과 비교
+
+| | ChoiceCard | OptionRow | Segmented |
+|---|---|---|---|
+| 선택지 | 2~3개 | 3~6개 | 2~4개 |
+| 설명 | 한두 줄 | 한 줄 | 아래 작은 보조 |
+| 놓임 | 세로로 쌓기 | 세로로 쌓기 | 가로로 나란히 |
+| 예 | 역할 | 산책 길이 | 몸 크기 |
+
+## 접근성
+
+- 묶음은 `role="radiogroup"`에 이름(`aria-label="역할"`), 카드마다 `role="radio"`와 `aria-checked`.
+- 제목과 설명이 한 번에 읽혀요. 그림과 Tick은 꾸밈이라 읽히지 않아요.
+- 화살표 키로 카드 사이를 옮겨 다녀요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-cards" role="radiogroup" aria-label="역할">
+  <button class="r-card" type="button" role="radio" aria-checked="true">
+    <span class="r-card__ico">{{icon:paw}}</span>
+    <span class="r-card__text"><b>산책을 맡길래요</b><small>바쁜 날, 같은 동네 이웃에게 강아지 산책을 부탁해요</small></span>
+    <span class="r-tick">{{icon:check}}</span>
+  </button>
+</div>
+```
+
+**앱(React Native)**
+
+```tsx
+import { ChoiceCard, ChoiceStack } from '@/components/Choice';
+
+<ChoiceStack label="역할">
+  <ChoiceCard icon="paw" title="산책을 맡길래요" body="바쁜 날, 같은 동네 이웃에게 강아지 산책을 부탁해요" on={role === 'g'} onPress={() => setRole('g')} />
+  <ChoiceCard icon="footprints" title="산책을 맡아 줄래요" body="시간 날 때 이웃 강아지를 산책시키고 돈을 받아요" on={role === 's'} onPress={() => setRole('s')} />
+</ChoiceStack>
+```
+
+**맞출 것:** 예전 캔버스 가입 화면(`SignupRole`)은 `ac-role`을 써요. 6단계에서 `r-card`로 합쳐요.
+
+## 쓰인 화면
+
+- 역할 고르기(`RRole`, `SignupRole`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+- 2027-01-01 · 고른 모습을 초록에서 중립으로
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/option-row.html -->
+
+# OptionRow
+
+산책 길이처럼 짧은 값을 고르는 한 줄 선택지예요. 고르면 바로 다음 질문으로 넘어갈 수 있어요.
+
+> **이 문서를 읽고 나면**
+> - 값과 설명이 있는 한 줄 선택지를 놓을 수 있어요.
+> - 고르면 넘어가는 화면에서 고른 표시를 얼마나 보여 주는지 알 수 있어요.
+
+```preview
+<div class="r-rows" role="radiogroup" aria-label="산책 길이">
+  <button class="r-row" type="button" role="radio" aria-checked="false" data-pick="len"><b style="width:64px;font:700 20px/28px var(--font-sans);font-variant-numeric:tabular-nums">30분</b><span style="flex:1;font:400 16px/24px var(--font-sans);color:var(--fg-neutral-subtle)">짧게 동네 한 바퀴</span><span class="r-tick">{{icon:check}}</span></button>
+  <button class="r-row" type="button" role="radio" aria-checked="false" data-pick="len"><b style="width:64px;font:700 20px/28px var(--font-sans);font-variant-numeric:tabular-nums">60분</b><span style="flex:1;font:400 16px/24px var(--font-sans);color:var(--fg-neutral-subtle)">공원까지 다녀와요</span><span class="r-tick">{{icon:check}}</span></button>
+  <button class="r-row" type="button" role="radio" aria-checked="false" data-pick="len"><b style="width:64px;font:700 20px/28px var(--font-sans);font-variant-numeric:tabular-nums">90분</b><span style="flex:1;font:400 16px/24px var(--font-sans);color:var(--fg-neutral-subtle)">시터와 대화로 정해요</span><span class="r-tick">{{icon:check}}</span></button>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 짧은 값 3~6개 중 하나(길이, 시간대, 횟수) | 설명이 긴 큰 선택지 → [ChoiceCard](choice-card.html) |
+| 값마다 한 줄 설명이 도움이 될 때 | 2~4개를 나란히 → Segmented |
+| | 정보를 보여 주고 이동 → [ListRow](list-row.html) |
+
+## 구조
+
+1. 줄(Container): 좌우 20px 안, 둥근 칸
+2. 값: 왼쪽, 폭 64px로 고정해서 설명 줄이 맞아요
+3. 설명: 가운데 한 줄
+4. [Tick](tick.html): 오른쪽
+
+## 속성
+
+### 고르면 넘어가기
+
+질문 하나에 답 하나인 화면(산책 길이)은 버튼 없이, 고르면 바로 다음 질문으로 넘어가요. 이때 **고른 표시를 180ms 보여 준 뒤** 넘어가요. 바로 넘어가면 무엇을 골랐는지 볼 틈이 없어요.
+
+### 고른 뒤 버튼
+
+답을 고친 뒤 확인이 필요한 화면은 아래 버튼 칸에 "30분 산책 맡기기"처럼 고른 값을 담은 버튼을 둬요.
+
+## 상태
+
+[ChoiceCard](choice-card.html)와 같아요.
+
+| 상태 | 바탕 | 테두리 | Tick |
+|---|---|---|---|
+| 기본 | `bg-layer-default` | 1px `stroke-neutral-weak` | 빈 원 |
+| 누름 | `bg-neutral-weak`, 0.98배 | 1px | 그대로 |
+| 고름 | `bg-layer-default` | 2px `fg-neutral` | 검은 원 + 흰 체크 |
+| 비활성(그날 안 되는 시간) | `bg-disabled` | 없음 | 없음, 설명에 이유 |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 최소 높이 | 64px | |
+| 안쪽 | 위아래 16px, 좌우 20px | `x4`, `x5` |
+| 모서리 | 16px | `r4` |
+| 값 | `price` 20/28 700, 고정폭 숫자, 폭 64px | |
+| 설명 | `body` 16/24 `fg-neutral-subtle` | |
+| 사이(값, 설명, Tick) | 12px | `x3` |
+| 줄 사이 | 8px | `x2` |
+
+## 움직임과 피드백
+
+- 누름 0.98배(120ms), 고름 표시 180ms, 가벼운 진동(`hapticSelect`).
+- 고르면 넘어가는 화면: 180ms 뒤 다음 질문이 아래에서 12px 올라오며 나타나고(280ms), 고른 답은 위 답 줄(AnswerRow)에 쌓여요.
+
+## 문구
+
+- 값은 숫자와 단위: "30분", "주 2회".
+- 설명은 그 값이 어떤 느낌인지: "짧게 동네 한 바퀴". "30분 코스"처럼 값을 되풀이하지 않아요.
+
+## 해요 / 하지 마요
+
+```do 값의 폭을 맞추면 설명이 한 줄로 서요
+<div class="r-rows">
+  <div class="r-row"><b style="width:64px;font:700 20px/28px var(--font-sans)">30분</b><span style="flex:1;color:var(--fg-neutral-subtle)">짧게 동네 한 바퀴</span><span class="r-tick"></span></div>
+  <div class="r-row"><b style="width:64px;font:700 20px/28px var(--font-sans)">60분</b><span style="flex:1;color:var(--fg-neutral-subtle)">공원까지 다녀와요</span><span class="r-tick"></span></div>
+</div>
+```
+
+```dont 값과 설명을 한 덩어리로 쓰면 빠르게 훑어보기 어려워요
+<div class="r-rows">
+  <div class="r-row"><span style="flex:1">30분 코스 (짧은 산책)</span><span class="r-tick"></span></div>
+  <div class="r-row"><span style="flex:1">60분 코스 (공원 산책)</span><span class="r-tick"></span></div>
+</div>
+```
+
+## 비슷한 것과 비교
+
+ChoiceCard, OptionRow, Segmented의 비교는 [ChoiceCard](choice-card.html#비슷한-것과-비교)에 있어요.
+
+## 접근성
+
+- 묶음은 `role="radiogroup"`, 줄마다 `role="radio"`와 `aria-checked`. 값과 설명이 한 번에 읽혀요("30분, 짧게 동네 한 바퀴").
+- 고르면 넘어가는 화면에서는 포커스가 다음 질문의 제목으로 옮겨가요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-rows" role="radiogroup" aria-label="산책 길이">
+  <button class="r-row" type="button" role="radio" aria-checked="false">
+    <b>30분</b><span>짧게 동네 한 바퀴</span><span class="r-tick">{{icon:check}}</span>
+  </button>
+</div>
+```
+
+**앱(React Native)**
+
+```tsx
+import { OptionRow, ChoiceStack } from '@/components/Choice';
+
+<ChoiceStack label="산책 길이" gap={8}>
+  <OptionRow value="30분" note="짧게 동네 한 바퀴" on={len === 30} onPress={() => pick(30)} />
+</ChoiceStack>
+```
+
+## 쓰인 화면
+
+- 예약 홈 산책 길이(`RHomeLength`), 예약 단계(`MainR`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/text-field.html -->
+
+# TextField
+
+한 줄 입력창이에요. 이름, 이메일, 주소처럼 짧은 글을 받아요.
+
+> **이 문서를 읽고 나면**
+> - 레이블, 입력창, 안내 문장을 맞춰 놓을 수 있어요.
+> - 포커스, 오류, 비활성 모습을 알 수 있어요.
+
+```preview
+<div class="r-field"><label class="r-label" for="n">강아지 이름</label><input id="n" class="r-input" placeholder="예: 보리"><span class="r-help">나중에 바꿀 수 있어요</span></div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 짧은 글을 직접 쓸 때 | 여러 줄 글 → Textarea |
+| | 정해진 것 중 고르기 → Segmented, OptionRow |
+| | 누르면 고르기 창이 열리는 칸(날짜, 주소) → InputButton |
+| | 검색 → SearchBar |
+
+## 구조
+
+1. 레이블: 입력창 위, 늘 보여요
+2. 선택 표시(선택): 레이블 뒤 회색 "선택"
+3. 입력창: 글자와 자리표시자
+4. 지우기 버튼(입력했을 때): 오른쪽 x
+5. 안내 문장(선택): 입력창 아래. 오류일 때는 빨간 문장과 아이콘
+
+## 속성
+
+### 꼭 쓰기 / 선택
+
+꼭 써야 하는 칸은 표시하지 않아요. 쓰지 않아도 되는 칸만 레이블 뒤에 회색 "선택"을 붙여요.
+
+```preview
+<div style="display:grid;gap:24px">
+  <div class="r-field"><span class="r-label">이름</span><input class="r-input" value="보리"></div>
+  <div class="r-field"><span class="r-label">견종<em>선택</em></span><input class="r-input" placeholder="예: 진돗개 믹스"></div>
+</div>
+```
+
+### 안내 문장
+
+- 도움말: 쓰는 법이나 이유 한 줄(`fg-neutral-subtle`).
+- 글자 수: "12/40"처럼 오른쪽에.
+- 오류: 무엇이 안 됐고 어떻게 하면 되는지(`fg-critical` + alert 아이콘).
+
+## 상태
+
+눌러서 글을 써 보세요.
+
+```preview
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 12px">
+  <div class="r-field"><span class="r-label">기본</span><input class="r-input" placeholder="이메일" onfocus="this.classList.add('r-input--focus')" onblur="this.classList.remove('r-input--focus')"></div>
+  <div class="r-field"><span class="r-label">포커스</span><input class="r-input r-input--focus" value="bori"></div>
+  <div class="r-field"><span class="r-label">오류</span><input class="r-input r-input--error" value="bori@" aria-invalid="true"><span class="r-help r-help--error">{{icon:alert}}이메일 주소를 다시 확인해 주세요</span></div>
+  <div class="r-field"><span class="r-label">비활성</span><input class="r-input r-input--off" value="보리" disabled></div>
+</div>
+```
+
+| 상태 | 바탕 | 테두리 | 글자 |
+|---|---|---|---|
+| 기본 | `bg-neutral-weak` | 없음 | 자리표시자 `fg-placeholder` |
+| 포커스 | `bg-layer-default` | 2px `fg-neutral` | `fg-neutral` |
+| 입력됨 | `bg-neutral-weak` | 없음 | `fg-neutral`, 오른쪽에 x 지우기 |
+| 오류 | `bg-layer-default` | 2px `stroke-critical-solid` | 아래 안내 `fg-critical` + alert 16px |
+| 비활성 | `bg-disabled` | 없음 | `fg-disabled` |
+
+포커스 테두리는 초록이 아니라 검정이에요. 초록은 행동 하나에만 써요.
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 레이블 | `label` 14/20 500 `fg-neutral-muted` | |
+| 레이블 → 입력창 | 8px | `x2` |
+| 입력창 높이 | 52px | `input-large` |
+| 모서리 | 16px | `r4` |
+| 좌우 안쪽 | 16px | `x4` |
+| 글자 | `body` 16/24 | |
+| 입력창 → 안내 | 8px | `x2` |
+| 안내 | `detail` 13/19 | |
+| 필드 사이 | 24px | `x6` |
+| 지우기 | 아이콘 20px, 누르는 영역 44px | |
+
+## 움직임과 피드백
+
+- 포커스 테두리와 바탕은 `duration-press` 120ms로 바뀌어요.
+- 오류 문장은 바로 나타나요. 흔들기 같은 움직임은 쓰지 않아요.
+
+## 문구
+
+- 레이블은 명사: "이메일", "강아지 이름".
+- 자리표시자는 예시: "예: 보리". 설명이나 레이블을 자리표시자에 넣지 않아요.
+- 오류는 탓하지 않고 할 일을 말해요: "이메일 주소를 다시 확인해 주세요".
+
+## 해요 / 하지 마요
+
+```do 레이블은 위에 늘 보여요
+<div class="r-field"><span class="r-label">이메일</span><input class="r-input" placeholder="bori@example.com"></div>
+```
+
+```dont 자리표시자만 있으면 쓰는 동안 무엇을 쓰던 칸인지 사라져요
+<div class="r-field"><input class="r-input" placeholder="이메일을 입력하세요"></div>
+```
+
+## 비슷한 것과 비교
+
+| | TextField | InputButton |
+|---|---|---|
+| 하는 일 | 직접 써요 | 누르면 고르기 창이 열려요 |
+| 키보드 | 올라와요 | 올라오지 않아요 |
+| 예 | 이름, 이메일 | 날짜, 주소 |
+
+## 접근성
+
+- 레이블은 입력창과 연결돼요(`label for`). 자리표시자로 레이블을 대신하지 않아요.
+- 안내와 오류 문장은 `aria-describedby`로 연결돼 함께 읽혀요.
+- 오류는 `aria-invalid="true"`.
+- 알맞은 키보드를 띄워요: 이메일은 `type="email"`, 숫자는 `inputmode="numeric"`.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-field">
+  <label class="r-label" for="dog-name">강아지 이름</label>
+  <input id="dog-name" class="r-input" placeholder="예: 보리">
+  <span class="r-help">나중에 바꿀 수 있어요</span>
+</div>
+```
+
+상태: `r-input--focus`, `r-input--error`(+ `r-help--error`), `r-input--off`. 선택 표시: `<span class="r-label">견종<em>선택</em></span>`.
+
+**앱(React Native)**
+
+```tsx
+import { TextField } from '@/components/TextField';
+
+<TextField label="강아지 이름" placeholder="예: 보리" value={name} onChangeText={setName} />
+<TextField label="견종" optional help="나중에 바꿀 수 있어요" />
+<TextField label="이메일" error="이메일 주소를 다시 확인해 주세요" keyboardType="email-address" />
+```
+
+## 쓰인 화면
+
+- 로그인 이메일(`RLoginEmail`), 강아지 등록(`RDogNew`), 강아지 수정(`DogEdit`), 시터 프로필 꾸미기(`SitterProfileEdit`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+- 2026-12-30 · 포커스 테두리를 초록에서 `fg-neutral`로
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/list-row.html -->
+
+# ListRow
+
+목록의 한 줄이에요. 같은 모양의 정보가 이어질 때 써요.
+
+> **이 문서를 읽고 나면**
+> - 왼쪽, 가운데, 오른쪽 세 영역에 무엇을 넣는지 알 수 있어요.
+> - 목록 줄과 카드, 선택 줄을 구분해 쓸 수 있어요.
+
+```preview
+<div style="margin:-24px -20px">
+  <a class="md-item md-pressable" href="#" style="box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)"><img class="md-photo" src="img/bori.jpg" alt="" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><span class="md-item__body"><span class="md-list-title" style="font-weight:600">보리</span><span class="md-item__muted">진돗개 믹스, 3살, 21kg</span></span>{{icon:chevron-right}}</a>
+  <a class="md-item md-pressable" href="#"><img class="md-photo" src="img/kong.jpg" alt="" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><span class="md-item__body"><span class="md-list-title" style="font-weight:600">콩이</span><span class="md-item__muted">푸들 믹스, 1살, 4kg</span></span>{{icon:chevron-right}}</a>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 같은 모양이 이어지는 정보(강아지, 채팅, 결제, 설정) | 여러 개 중 하나를 고르기 → [OptionRow](option-row.html), [ChoiceCard](choice-card.html) |
+| 누르면 다른 화면으로 가는 항목 | 혼자 서는 큰 정보 덩어리 → 카드(Notice, RequestCard) |
+| 설정을 바로 켜고 끄기(오른쪽 Switch) | |
+
+## 구조
+
+1. 줄(Container): 화면 폭을 다 써요. 묶음 안에서는 1px 선으로 나눠요
+2. 왼쪽(선택): 사진, 사람 자리, 아이콘
+3. 가운데: 제목 한 줄 + 보조 한두 줄
+4. 오른쪽(선택): 화살표, 값, 배지, Switch, small 버튼
+
+## 속성
+
+### 왼쪽
+
+| 것 | 크기 | 예 |
+|---|---|---|
+| 강아지 사진 | 48px, `r3` | 내 강아지 |
+| 사람 자리 | 48px 원 | 채팅 목록 |
+| 아이콘 | 24px | 설정 |
+| 없음 | | 결제 내역 |
+
+### 가운데
+
+- 제목: `list-title` 16/22 600, 한 줄.
+- 보조: `detail` 13/19 `fg-neutral-muted`, 한두 줄. 여러 정보는 점(TagGroup)으로 이어요.
+- 제목과 보조 사이 2px.
+
+### 오른쪽
+
+| 것 | 뜻 |
+|---|---|
+| chevron-right 20px | 누르면 다른 화면으로 |
+| 값("카드 1개", "2명") + 화살표 | 지금 값을 보여 주고 바꾸러 가기 |
+| 금액, 시간 | 정보만(누르지 않음이면 화살표 없음) |
+| Switch | 바로 켜고 끄기 |
+| small 버튼 | 줄 안의 행동 하나(대화하기) |
+
+## 상태
+
+| 상태 | 모습 |
+|---|---|
+| 기본 | `bg-layer-default` |
+| 누름 | `bg-transparent-pressed`. 줄은 화면 폭을 다 써서 크기는 줄지 않아요 |
+| 비활성(끝난 예약, 닫힌 요청) | 글자를 `fg-neutral-subtle`로 흐리게, 누르면 기록만 |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 좌우 안쪽 | 20px | `gutter` |
+| 위아래 안쪽 | 16px | `x4` |
+| 최소 높이 | 64px(사진이 있을 때 80px) | |
+| 왼쪽 → 가운데 | 12px | `x3` |
+| 가운데 → 오른쪽 | 12px | `x3` |
+| 줄 사이 | 1px `stroke-neutral-subtle` 선 | |
+| 묶음 사이 | 8px `bg-layer-basement` 띠 | |
+
+## 움직임과 피드백
+
+- 누르는 동안 바탕만 바뀌어요(`duration-press` 120ms).
+- 새 줄이 생길 때는 `duration-enter` 280ms로 나타나요.
+
+## 문구
+
+- 제목은 가장 먼저 알아볼 것: 강아지 이름, 사람 이름, 메뉴 이름.
+- 보조 줄은 판단에 필요한 것만, 점으로 이어서: "진돗개 믹스 · 3살 · 21kg".
+- 숫자와 시간은 [글쓰기](../foundations/writing.html)를 따라요.
+
+## 해요 / 하지 마요
+
+```do 줄은 선으로 나누고, 묶음은 띠로 나눠요
+<div style="margin:-24px -20px">
+  <a class="md-item md-pressable" href="#" style="box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)"><span class="md-item__body"><span class="md-list-title" style="font-weight:600">알림 설정</span></span>{{icon:chevron-right}}</a>
+  <a class="md-item md-pressable" href="#"><span class="md-item__body"><span class="md-list-title" style="font-weight:600">차단한 사람</span></span><span style="display:flex;align-items:center;gap:4px;color:var(--fg-neutral-subtle)">2명{{icon:chevron-right}}</span></a>
+  <div class="r-band"></div>
+  <a class="md-item md-pressable" href="#"><span class="md-item__body"><span class="md-list-title" style="font-weight:600">로그아웃</span></span></a>
+</div>
+```
+
+```dont 줄마다 카드 상자에 넣으면 목록이 무거워져요
+<div style="display:grid;gap:8px">
+  <div class="r-row"><b style="font:600 16px/22px var(--font-sans);flex:1">알림 설정</b>{{icon:chevron-right}}</div>
+  <div class="r-row"><b style="font:600 16px/22px var(--font-sans);flex:1">차단한 사람</b>{{icon:chevron-right}}</div>
+  <div class="r-row"><b style="font:600 16px/22px var(--font-sans);flex:1">로그아웃</b></div>
+</div>
+```
+
+## 비슷한 것과 비교
+
+| | ListRow | OptionRow |
+|---|---|---|
+| 하는 일 | 정보를 보여 주고, 누르면 이동 | 여러 개 중 하나를 고름 |
+| 모양 | 화면 폭, 선으로 나눔 | 좌우 20px 안 둥근 칸, 8px 사이 |
+| 오른쪽 | 화살표, 값 | Tick |
+
+## 접근성
+
+- 누르면 이동하는 줄은 링크(`a`), 제목과 보조가 한 번에 읽혀요.
+- Switch가 있는 줄은 줄 전체가 스위치로 읽혀요(`role="switch"`).
+- 화살표는 꾸밈이라 읽히지 않아요(`aria-hidden`).
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<a class="md-item md-pressable" href="DogProfile.dc.html">
+  <img class="md-photo" src="img/bori.jpg" alt="">
+  <span class="md-item__body">
+    <span class="md-list-title">보리</span>
+    <span class="md-item__muted">진돗개 믹스, 3살, 21kg</span>
+  </span>
+  {{icon:chevron-right}}
+</a>
+```
+
+**앱(React Native):** 아직 없어요. 3단계 뒤 앱에 `ListRow`를 만들 때 이 장의 치수를 그대로 써요.
+
+**맞출 것:** 캔버스 `md-item`은 위아래 안쪽이 12px이에요(이 장은 16px). 목록 한 줄이 `md-item`, `st-row`, `nt-item` 등 여러 벌이라 6단계에서 합치며 맞춰요.
+
+## 쓰인 화면
+
+- 더보기(`GuardianMore`), 설정(`Settings`), 결제 내역(`PayHistory`), 채팅 목록(`GuardianChatList`), 알림(`Notifications`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀. 위아래 안쪽 16px을 기준으로 정함(출시 기준)
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/dog-photo.html -->
+
+# DogPhoto
+
+강아지 사진, 그리고 사진이 없을 때의 자리예요. 모두돌봄의 주인공인 강아지를 어디서나 같은 모습으로 보여 줘요.
+
+> **이 문서를 읽고 나면**
+> - 강아지 사진을 크기와 모양에 맞게 놓을 수 있어요.
+> - 사진이 없는 강아지를 강아지 색으로 그릴 수 있어요.
+
+```preview
+<div style="display:flex;gap:12px;align-items:flex-end">
+  <div style="position:relative;width:120px;height:120px"><img src="img/bori.jpg" alt="보리" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block"></div>
+  <div style="position:relative;width:120px;height:120px"><div class="r-noph r-noph--moss" role="img" aria-label="콩이 사진 없음">{{icon:dog}}</div><span class="r-cam" aria-hidden="true">{{icon:camera}}</span></div>
+  <img src="img/dubu.jpg" alt="두부" style="width:48px;height:48px;object-fit:cover;border-radius:12px">
+  <div class="r-noph r-noph--peach" style="width:48px;height:48px;border-radius:12px" role="img" aria-label="구름 사진 없음">{{icon:dog}}</div>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 강아지가 나오는 모든 자리(타일, 목록, 채팅, 캘린더) | 사람(보호자, 시터) → PersonAvatar(이름 첫 글자) |
+| | 예약 홈에서 고르기 → [DogTile](dog-tile.html)(이 부품을 안에 써요) |
+| | 산책 기록의 큰 사진 → WalkLog(4:3) |
+
+## 구조
+
+1. 칸(Container): 1:1
+2. 사진: 칸을 꽉 채워요(`cover`)
+3. 사진 없음: 강아지 색 바탕 + 강아지 얼굴 선 그림
+4. 카메라 배지(선택): 내 강아지일 때만, 오른쪽 아래
+
+## 속성
+
+### 크기와 모양
+
+| 크기 | 모양 | 쓰는 곳 |
+|---|---|---|
+| 타일(칸 폭에 맞춤) | `r4` 16px | 예약 홈, 강아지 프로필 |
+| 120px | `r4` | 강아지 등록 사진 칸 |
+| 48px | `r3` 12px | 목록 줄, 예약 카드 |
+| 원 | `full` | 채팅 머리, 피드 머리 줄만 |
+
+### 사진 없음
+
+- 바탕은 그 강아지의 색 `bg-tint-*`, 가운데에 `dog` 아이콘을 칸 폭의 40%(48px 칸은 24px) 크기로, 색 `fg-tint-*`.
+- 강아지 색은 **강아지 id로** 정해요. 목록 순서가 바뀌어도 같은 강아지는 늘 같은 색이에요.
+
+| id의 글자 코드 합을 4로 나눈 나머지 | 색 |
+|---|---|
+| 0 | 모래 `sand` |
+| 1 | 이끼 `moss` |
+| 2 | 하늘 `sky` |
+| 3 | 복숭아 `peach` |
+
+```ts
+const TINTS = ['Sand', 'Moss', 'Sky', 'Peach'] as const;
+export function dogTint(id: string) {
+  let n = 0;
+  for (let i = 0; i < id.length; i++) n += id.charCodeAt(i);
+  const t = TINTS[n % 4];
+  return { bg: `bgTint${t}`, fg: `fgTint${t}` };
+}
+```
+
+- 이름 첫 글자는 쓰지 않아요. 첫 글자 동그라미는 사람 자리예요.
+
+### 카메라 배지
+
+내 강아지일 때만 오른쪽 아래에 달아요. 누르면 사진 고르기가 열려요. 남의 강아지에는 달지 않아요.
+
+## 상태
+
+| 상태 | 모습 |
+|---|---|
+| 불러오는 중 | 같은 칸을 `bg-neutral-weak`로 채워 둬요 |
+| 사진 있음 | 사진 |
+| 사진 없음 | 강아지 색 + 선 그림 |
+| 불러오기 실패 | 사진 없음 모습과 같아요 |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 비율 | 1:1 | |
+| 타일 모서리 | 16px | `r4` |
+| 48px 썸네일 모서리 | 12px | `r3` |
+| 선 그림 | 칸 폭의 40%, 선 1.6px | |
+| 카메라 배지 | 32px 원, `bg-layer-default`, 1px `stroke-neutral-subtle`, 아이콘 16px, 끝에서 8px | |
+
+## 움직임과 피드백
+
+- 사진이 들어오면 움직임 없이 바로 바뀌어요.
+- 사진 자체는 누를 수 없어요. 누를 수 있는 것은 DogTile이나 목록 줄 전체예요.
+
+## 문구
+
+사진에는 강아지 이름을 읽히는 이름으로 붙여요: "보리". 사진이 없으면 "보리 사진 없음".
+
+## 해요 / 하지 마요
+
+```do 사진 없는 강아지는 선 그림과 강아지 색
+<div style="display:flex;gap:12px"><div class="r-noph r-noph--sand" style="width:80px;height:80px">{{icon:dog}}</div><div class="r-noph r-noph--sky" style="width:80px;height:80px">{{icon:dog}}</div></div>
+```
+
+```dont 이름 첫 글자는 사람처럼 보여요
+<div style="display:flex;gap:12px"><span class="md-initial md-initial--sand" style="width:80px;height:80px;font-size:26px">보</span><span class="md-initial md-initial--sky" style="width:80px;height:80px;font-size:26px">콩</span></div>
+```
+
+## 비슷한 것과 비교
+
+| | DogPhoto | PersonAvatar |
+|---|---|---|
+| 누구 | 강아지 | 보호자, 시터 |
+| 모양 | 1:1 둥근 네모(원은 두 곳만) | 원 |
+| 사진 없음 | 강아지 얼굴 선 그림 | 이름 첫 글자 |
+| 색을 정하는 것 | 강아지 id | 사람 이름 |
+
+## 접근성
+
+- 사진은 강아지 이름으로 읽혀요(`alt="보리"`). 바로 옆에 이름 글자가 있으면 꾸밈으로 둬요(`alt=""`).
+- 카메라 배지는 버튼이라면 "보리 사진 바꾸기"로 읽혀요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-noph r-noph--moss" role="img" aria-label="콩이 사진 없음">{{icon:dog}}</div>
+<span class="r-cam" aria-hidden="true">{{icon:camera}}</span>
+```
+
+색 클래스: `r-noph--sand`, `r-noph--moss`, `r-noph--sky`, `r-noph--peach`.
+
+**앱(React Native)**
+
+```tsx
+import { DogPhoto, dogTint } from '@/components/DogPhoto';
+
+<DogPhoto id={dog.id} source={dog.photo} size={48} />
+<DogPhoto id={dog.id} source={null} mine />            // 사진 없음 + 카메라 배지
+```
+
+## 쓰인 화면
+
+- 예약 홈(`RHome`), 강아지 등록(`RDogNew`), 사진 없는 강아지(`RDogPlaceholder`), 강아지 프로필(`DogProfile`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+- 2026-12-30 · 사진 없는 강아지를 이름 첫 글자에서 강아지 얼굴 선 그림으로
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/top-nav.html -->
+
+# TopNav
+
+화면 맨 위의 바예요. 어디에 있는지, 어떻게 돌아가는지 알려 줘요.
+
+> **이 문서를 읽고 나면**
+> - 탭 첫 화면과 그 아래 화면의 위 바를 구분해 놓을 수 있어요.
+> - 뒤로 가기, 제목, 오른쪽 버튼을 어디에 두는지 알 수 있어요.
+
+```preview
+<div style="margin:-24px -20px">
+  <header class="r-nav"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title">요청 현황</h1><span class="r-nav__step"></span></header>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 것을 써요 |
+|---|---|
+| 모든 화면의 맨 위 | 화면 안의 묶음 제목 → ListHeader |
+| | 한 화면 안에서 내용 바꾸기 → Tabs |
+
+## 구조
+
+1. 바(Container), 56px
+2. 왼쪽: 뒤로 가기 버튼(아래 화면) 또는 로고와 동네 이름(탭 첫 화면)
+3. 가운데: 제목(선택)
+4. 오른쪽: 단계 표시("1/2"), 아이콘 버튼(알림, 더보기), 또는 비움
+
+## 속성
+
+### 종류
+
+| 종류 | 쓰는 곳 | 왼쪽 | 가운데 | 오른쪽 |
+|---|---|---|---|---|
+| 탭 첫 화면(home) | 예약, 오늘 | 로고 마크 + 동네 이름(눌러서 바꾸기) | 없음 | 알림 |
+| 아래 화면 | 상세, 목록, 설정 | 뒤로 가기 | 화면 이름 | 아이콘 버튼 하나까지 |
+| 질문 화면 | 역할 고르기, 강아지 등록 | 뒤로 가기 | 없음(제목은 본문에) | 단계 "1/2" |
+
+```preview
+<div style="margin:-24px -20px;display:grid;gap:12px">
+  <header class="r-nav r-nav--home"><button class="r-place" type="button"><img src="img/logo/mark.svg" alt="">역삼동{{icon:chevron-down}}</button><button class="r-nav__btn" type="button" aria-label="알림">{{icon:bell}}</button></header>
+  <header class="r-nav" style="box-shadow:inset 0 -1px 0 var(--stroke-neutral-subtle)"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title">시터 프로필</h1><button class="r-nav__btn" type="button" aria-label="더보기">{{icon:menu}}</button></header>
+  <header class="r-nav"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title"></h1><span class="r-nav__step">1/2</span></header>
+</div>
+```
+
+### 아래 경계선
+
+처음에는 선이 없어요. 본문을 스크롤해서 내용이 바 밑으로 들어가면 1px `stroke-neutral-subtle` 선이 생겨요.
+
+## 상태
+
+| 상태 | 모습 |
+|---|---|
+| 기본 | 선 없음 |
+| 스크롤됨 | 아래 1px 선 |
+| 버튼 누름 | 44px 원에 `bg-transparent-pressed` |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 높이 | 56px(+ 위 안전 영역) | `top-navigation` |
+| 좌우 안쪽 | 4px. 44px 버튼 안의 24px 아이콘이 화면 끝에서 14px에 와서, 20px 글자 선과 눈으로 맞아요 | `x1` |
+| 탭 첫 화면 왼쪽 | 20px | `gutter` |
+| 버튼 | 44×44 누르는 영역, 아이콘 24px | `touch-min`, `icon` |
+| 제목 | `card-title` 17/24 700, 가운데 | |
+| 동네 이름 | 17/24 700, 마크 22px 높이, 사이 6px | |
+| 단계 | `label` 14/20 500 `fg-neutral-subtle`, 오른쪽 끝 20px | |
+| 바 → 화면 제목 | 12px | `x3` |
+
+## 움직임과 피드백
+
+- 아래 경계선은 스크롤하자마자 바로 나타나요(움직임 없음).
+- 화면 전환은 플랫폼 기본을 따라요. 뒤로 가기는 실제로 온 화면으로 돌아가요.
+
+## 문구
+
+- 제목은 명사로 짧게: "요청 현황", "시터 프로필", "결제 내역".
+- 질문 화면은 위 바에 제목을 쓰지 않고, 본문의 큰 제목으로 물어요.
+
+## 해요 / 하지 마요
+
+```do 질문 화면은 위 바를 비우고 본문에서 물어요
+<div style="margin:-24px -20px">
+  <header class="r-nav"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title"></h1><span class="r-nav__step">1/2</span></header>
+  <div style="padding:12px 20px 20px"><h2 class="r-title">어떻게 함께할까요?</h2></div>
+</div>
+```
+
+```dont 위 바와 본문에 같은 제목을 두 번 쓰지 않아요
+<div style="margin:-24px -20px">
+  <header class="r-nav"><button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button><h1 class="r-nav__title">역할 고르기</h1><span class="r-nav__step">1/2</span></header>
+  <div style="padding:12px 20px 20px"><h2 class="r-title">역할 고르기</h2></div>
+</div>
+```
+
+## 비슷한 것과 비교
+
+| | TopNav | Tabs |
+|---|---|---|
+| 자리 | 화면 맨 위 | 본문 위쪽 |
+| 하는 일 | 어디에 있는지, 어떻게 돌아가는지 | 같은 화면 안에서 내용을 바꿔요 |
+
+## 접근성
+
+- 뒤로 가기는 `aria-label="뒤로 가기"`, 아이콘 버튼마다 이름이 있어요.
+- 제목은 화면의 첫 제목(`h1`)으로 읽혀요. 질문 화면은 본문 큰 제목이 `h1`이에요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<header class="r-nav">
+  <button class="r-nav__btn" type="button" aria-label="뒤로 가기">{{icon:chevron-left}}</button>
+  <h1 class="r-nav__title">요청 현황</h1>
+  <span class="r-nav__step"></span>
+</header>
+```
+
+탭 첫 화면은 `r-nav r-nav--home`과 `r-place`(로고 + 동네 이름)를 써요.
+
+**앱(React Native)**
+
+```tsx
+import { TopNav } from '@/components/TopNav';
+
+<TopNav title="요청 현황" onBack={router.back} />
+<TopNav right="1/2" onBack={router.back} />            // 질문 화면
+```
+
+**맞출 것:** 예전 화면은 `md-topnav`를 써요. 6단계에서 `r-nav`로 합쳐요.
+
+## 쓰인 화면
+
+- 탭 첫 화면: 예약 홈(`RHome`), 시터 오늘(`SitterToday`)
+- 질문 화면: 역할 고르기(`RRole`), 강아지 등록(`RDogNew`)
+- 아래 화면: 요청 현황(`Sent`), 시터 프로필(`SitterProfile`), 설정(`Settings`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/bottom-sheet.html -->
+
+# BottomSheet
+
+화면 아래에서 올라오는 시트예요. 지금 화면을 떠나지 않고 고르거나 더 보여 줄 때 써요.
+
+> **이 문서를 읽고 나면**
+> - 시트를 언제 쓰고, 어떻게 닫히는지 알 수 있어요.
+> - 시트와 확인 창을 구분할 수 있어요.
+
+```preview
+<div style="position:relative;height:420px;margin:-24px -20px;overflow:hidden;background:var(--bg-layer-default)">
+  <div style="padding:20px"><h2 class="r-title">예약 정보</h2><p class="r-sub">아래 버튼으로 시트를 열어요</p><button class="r-btn r-btn--neutral r-btn--md" type="button" style="margin-top:24px" data-open="#sheet">결제 수단 바꾸기</button></div>
+  <div class="md-overlay" id="sheet" data-layer data-close data-self hidden>
+    <div class="md-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+      <span class="md-sheet__handle" aria-hidden="true"></span>
+      <div class="md-sheet__head"><span></span><h2 id="sh-t">결제 수단</h2><button class="r-nav__btn" type="button" aria-label="닫기" data-close>{{icon:x}}</button></div>
+      <div class="r-rows" role="radiogroup" aria-label="결제 수단">
+        <button class="r-row" type="button" role="radio" aria-checked="true" data-pick="pay" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">신한카드 1234</b><span class="r-tick">{{icon:check}}</span></button>
+        <button class="r-row" type="button" role="radio" aria-checked="false" data-pick="pay" style="justify-content:space-between"><b style="font:600 16px/22px var(--font-sans)">카카오페이</b><span class="r-tick">{{icon:check}}</span></button>
+      </div>
+      <button class="r-btn r-btn--brand" type="button" data-close>이 카드로 결제하기</button>
+    </div>
+  </div>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 지금 화면의 맥락을 지키며 고르기(결제 수단, 시간, 강아지) | 되돌릴 수 없는 일 확인 → [Dialog](dialog.html) |
+| 더보기 메뉴(신고, 차단, 공유) | 잠깐 알리기 → Snackbar |
+| 짧은 정보 더 보기(예약 정보) | 긴 내용, 여러 단계 → 새 화면 |
+
+## 구조
+
+1. 막(Overlay): 뒤 화면을 `bg-overlay`로 덮어요
+2. 시트(Container): 위쪽 모서리만 둥글어요
+3. 손잡이: 위 가운데 작은 막대(끌어서 닫을 수 있다는 표시)
+4. 머리(선택): 제목 가운데, 오른쪽 닫기
+5. 내용
+6. 버튼(선택): 시트 아래, [Button](button.html) large
+
+## 속성
+
+### 높이
+
+- 내용만큼 올라와요. 최대 화면의 90%이고, 넘치면 시트 안에서 스크롤돼요.
+- 키보드가 필요한 시트는 키보드 위로 올라가요.
+
+### 종류
+
+| 종류 | 내용 | 버튼 |
+|---|---|---|
+| 고르기 | OptionRow, ListRow | 고르면 바로 닫히거나, 아래 버튼으로 확정 |
+| 메뉴 | 행동 목록(신고하기, 차단하기). 위험한 것은 `fg-critical` | 없음 |
+| 정보 | 예약 정보, 보험 안내 | 없거나 "닫기" 하나 |
+
+## 상태
+
+| 상태 | 모습 |
+|---|---|
+| 열림 | 아래에서 올라옴, 막이 흐려짐 |
+| 닫힘 | 아래로 내려감. 막을 누르거나, 아래로 끌거나, 닫기를 누르거나, 뒤로 가기 |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 위쪽 모서리 | 24px | `r6` |
+| 바탕 | | `bg-layer-floating` |
+| 안쪽 | 위 8px, 좌우 20px, 아래 안전 영역 + 12px | `x2`, `gutter` |
+| 손잡이 | 36×4px, `stroke-neutral-weak`, 알약 | |
+| 머리 | 44px 칸 셋(가운데 제목 `card-title` 17/24 700) | |
+| 묶음 사이 | 16px | `x4` |
+| 최대 높이 | 화면의 90% | |
+
+## 움직임과 피드백
+
+- 막은 흐려지며 나타나고, 시트는 아래에서 올라와요. 시트는 `ease-out-expo`로 튀지 않게 멈춰요(캔버스 380ms, 앱은 플랫폼 기본 시트).
+- 닫힐 때는 반대로, 조금 더 빠르게.
+- 움직임 줄이기에서는 바로 나타나고 사라져요.
+
+## 문구
+
+- 제목은 무엇을 고르는지: "결제 수단", "시간 바꾸기".
+- 버튼은 결과를 말해요: "이 카드로 결제하기".
+
+## 해요 / 하지 마요
+
+```do 시트는 지금 화면의 일을 이어서 해요
+<div class="md-sheet" style="border-radius:24px;box-shadow:inset 0 0 0 1px var(--stroke-neutral-subtle)"><span class="md-sheet__handle"></span><div class="md-sheet__head"><span></span><h2>시간 바꾸기</h2><span></span></div><div class="r-rows"><div class="r-row" aria-checked="true" style="justify-content:space-between"><b>오후 12:30</b><span class="r-tick" style="background:var(--bg-neutral-solid);color:#fff;box-shadow:none">{{icon:check}}</span></div><div class="r-row" style="justify-content:space-between"><b>오후 1:00</b><span class="r-tick"></span></div></div></div>
+```
+
+```dont 되돌릴 수 없는 확인을 시트에 두면 가볍게 닫혀 버려요
+<div class="md-sheet" style="border-radius:24px;box-shadow:inset 0 0 0 1px var(--stroke-neutral-subtle)"><span class="md-sheet__handle"></span><div class="md-sheet__head"><span></span><h2>예약을 취소할까요</h2><span></span></div><button class="md-btn md-btn--critical md-pressable" type="button">예약 취소하기</button></div>
+```
+
+## 비슷한 것과 비교
+
+| | BottomSheet | Dialog |
+|---|---|---|
+| 자리 | 화면 아래 | 화면 가운데 |
+| 닫기 | 막 누르기, 아래로 끌기로도 닫혀요 | 버튼으로만 닫혀요 |
+| 쓰는 곳 | 고르기, 메뉴, 정보 | 되돌릴 수 없는 일 확인 |
+
+## 접근성
+
+- 시트는 `role="dialog"`, `aria-modal="true"`, 제목과 연결(`aria-labelledby`).
+- 열리면 포커스가 시트 안으로 들어가고, 닫히면 연 버튼으로 돌아가요.
+- 닫기 버튼에 이름("닫기")이 있어요. 손잡이는 꾸밈이라 읽히지 않아요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="md-overlay">
+  <div class="md-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <span class="md-sheet__handle" aria-hidden="true"></span>
+    <div class="md-sheet__head"><span></span><h2 id="sheet-title">결제 수단</h2><button class="r-nav__btn" type="button" aria-label="닫기">{{icon:x}}</button></div>
+    <!-- 내용 -->
+  </div>
+</div>
+```
+
+**앱(React Native):** 아직 없어요. 만들 때 플랫폼 시트(iOS 시트, Android 바텀시트)의 움직임을 따르고, 모양은 이 장의 치수를 써요.
+
+## 쓰인 화면
+
+- 채팅 예약 정보(`Chat`), 결제 수단(`PayMethods`), 캘린더(`GuardianCalendar`), 산책 중(`Walking`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/dialog.html -->
+
+# Dialog
+
+화면 가운데 뜨는 확인 창이에요. 되돌릴 수 없는 일을 하기 전에 한 번 더 물어요.
+
+> **이 문서를 읽고 나면**
+> - 확인 창이 필요한 순간과 필요 없는 순간을 알 수 있어요.
+> - 제목, 설명, 두 버튼을 바르게 쓸 수 있어요.
+
+```preview
+<div style="position:relative;height:360px;margin:-24px -20px;overflow:hidden;background:var(--bg-layer-default)">
+  <div style="padding:20px"><h2 class="r-title">요청 현황</h2><button class="r-btn r-btn--ghost r-btn--md" type="button" style="margin-top:16px" data-open="#dlg">요청 모두 취소하기</button></div>
+  <div class="md-overlay" id="dlg" data-layer hidden style="justify-content:center;padding:24px">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="d-t" aria-describedby="d-b" style="background:var(--bg-layer-floating);border-radius:16px;padding:24px 20px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-floating)">
+      <h2 id="d-t" style="margin:0;font:700 20px/28px var(--font-sans);letter-spacing:-0.3px">요청을 모두 취소할까요</h2>
+      <p id="d-b" style="margin:0;font:400 16px/24px var(--font-sans);color:var(--fg-neutral-muted)">박서연, 정민준 시터에게 보낸 요청이 닫혀요. 대화 중인 내용도 더 이어갈 수 없어요.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px"><button class="md-btn md-pressable" type="button" data-close>닫기</button><button class="md-btn md-btn--critical md-pressable" type="button" data-close>요청 취소하기</button></div>
+    </div>
+  </div>
+</div>
+```
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 것을 써요 |
+|---|---|
+| 되돌릴 수 없는 일(예약 취소, 요청 모두 취소, 탈퇴, 차단) | 되돌릴 수 있는 일(삭제 후 되돌리기) → Snackbar의 "되돌리기" |
+| 돈이 걸린 확정(취소 수수료가 생길 때) | 고르기나 메뉴 → [BottomSheet](bottom-sheet.html) |
+| | 단순 안내("저장했어요") → Snackbar |
+
+확인 창이 자주 뜨면 사용자는 읽지 않고 누르게 돼요. **정말 되돌릴 수 없을 때만** 써요.
+
+## 구조
+
+1. 막(Overlay): 뒤 화면을 `bg-overlay`로 덮어요. 눌러도 닫히지 않아요
+2. 창(Container): 화면 가운데, 좌우 24px 띄움
+3. 제목: 묻는 말
+4. 설명: 그러면 무엇이 일어나는지
+5. 버튼 둘: 왼쪽 닫기(neutral), 오른쪽 실행(critical 또는 brand)
+
+## 속성
+
+### 실행 버튼의 종류
+
+| 일 | 오른쪽 버튼 |
+|---|---|
+| 위험한 일(취소, 삭제, 탈퇴, 차단) | critical |
+| 돈이 걸린 확정(결제하고 확정하기) | brand |
+
+### 버튼 하나
+
+알리기만 하고 고를 것이 없으면 확인 창을 쓰지 않아요. 꼭 필요하면 "확인했어요" 하나를 가로 꽉 채워 둬요.
+
+## 상태
+
+| 상태 | 모습 |
+|---|---|
+| 열림 | 막이 흐려지고 창이 나타남 |
+| 실행 중 | 실행 버튼 로딩, 닫기 비활성 |
+| 닫힘 | 버튼을 누르거나 뒤로 가기(닫기와 같아요) |
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 화면 가장자리와 | 24px | `x6` |
+| 모서리 | 16px | `r4` |
+| 바탕 | | `bg-layer-floating` |
+| 그림자 | | `shadow-floating` |
+| 안쪽 | 위 24px, 좌우 20px, 아래 16px | `x6`, `x5`, `x4` |
+| 제목 | `section-title` 20/28 700 | |
+| 제목 → 설명 | 8px | `x2` |
+| 설명 | `body` 16/24 `fg-neutral-muted` | |
+| 설명 → 버튼 | 24px | |
+| 버튼 | medium 40px 둘, 사이 8px | `button-medium` |
+
+## 움직임과 피드백
+
+- 막은 흐려지며, 창은 제자리에서 나타나요(`duration-enter` 280ms). 크기를 키우며 튀어나오지 않아요.
+- 위험한 일을 마치면 결과를 Snackbar로 알려요.
+
+## 문구
+
+- 제목은 묻는 말, 마침표나 물음표 없이: "요청을 모두 취소할까요".
+- 설명은 그 결과: "박서연, 정민준 시터에게 보낸 요청이 닫혀요".
+- 실행 버튼은 제목의 동사를 그대로: "요청 취소하기". "확인", "예"는 쓰지 않아요.
+- 닫기 버튼은 "닫기". "아니요", "취소"는 헷갈려서 쓰지 않아요(취소하는 창에서 "취소"가 두 뜻이 돼요).
+
+## 해요 / 하지 마요
+
+```do 실행 버튼이 무엇을 하는지 말해요
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="md-btn md-pressable" type="button">닫기</button><button class="md-btn md-btn--critical md-pressable" type="button">예약 취소하기</button></div>
+```
+
+```dont "취소"와 "확인"은 무엇을 취소하는지 흐려요
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="md-btn md-pressable" type="button">취소</button><button class="md-btn md-btn--critical md-pressable" type="button">확인</button></div>
+```
+
+## 비슷한 것과 비교
+
+[BottomSheet](bottom-sheet.html#비슷한-것과-비교)의 비교를 보세요.
+
+## 접근성
+
+- 창은 `role="alertdialog"`, `aria-modal="true"`, 제목(`aria-labelledby`)과 설명(`aria-describedby`)이 함께 읽혀요.
+- 열리면 포커스가 닫기 버튼에 가요(위험한 버튼에 먼저 가지 않게).
+- 창 밖으로 포커스가 나가지 않아요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="md-overlay" style="justify-content:center;padding:24px">
+  <div role="alertdialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-body" style="background:var(--bg-layer-floating);border-radius:var(--r4);padding:24px 20px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-floating)">
+    <h2 id="d-title" class="md-section-title">요청을 모두 취소할까요</h2>
+    <p id="d-body">…</p>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px">
+      <button class="md-btn md-pressable" type="button">닫기</button>
+      <button class="md-btn md-btn--critical md-pressable" type="button">요청 취소하기</button>
+    </div>
+  </div>
+</div>
+```
+
+**앱(React Native):** 아직 없어요. 만들 때 이 장의 치수와 문구 규칙을 써요.
+
+**맞출 것:** 캔버스는 확인 창 모양을 화면마다 직접 적고 있어요(`Sent`, `Settings`). 6단계에서 부품 클래스 하나로 묶어요.
+
+## 쓰인 화면
+
+- 요청 현황(`Sent`), 설정(`Settings`), 예약 취소(`CancelBooking`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+
+---
+
+<!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/components/dog-tile.html -->
+
+# DogTile
+
+예약 홈에서 산책할 강아지를 고르는 칸이에요. 한 마리도, 두 마리도 고를 수 있어요.
+
+> **이 문서를 읽고 나면**
+> - 강아지 칸과 "강아지 등록하기" 칸을 두 칸 격자로 놓을 수 있어요.
+> - 사진 위의 고른 표시를 바르게 그릴 수 있어요.
+
+```preview
+<div class="r-dogs" style="max-width:350px" role="group" aria-label="산책할 강아지">
+  <button class="r-dog" type="button" aria-pressed="false" data-toggle><span class="r-dog__ph"><img src="img/bori.jpg" alt=""><span class="r-tick" aria-hidden="true">{{icon:check}}</span></span><span class="r-dog__name">보리</span><span class="r-dog__meta">진돗개 믹스, 21kg</span></button>
+  <button class="r-dog" type="button" aria-pressed="false" data-toggle><span class="r-dog__ph"><img src="img/kong.jpg" alt=""><span class="r-tick" aria-hidden="true">{{icon:check}}</span></span><span class="r-dog__name">콩이</span><span class="r-dog__meta">푸들 믹스, 4kg</span></button>
+  <button class="r-dog" type="button" aria-pressed="false" data-toggle><span class="r-dog__ph"><span class="r-noph r-noph--peach">{{icon:dog}}</span><span class="r-tick" aria-hidden="true">{{icon:check}}</span></span><span class="r-dog__name">구름</span><span class="r-dog__meta">말티즈, 3kg</span></button>
+  <button class="r-dog" type="button"><span class="r-dog__ph"><span class="r-add"><span>{{icon:plus}}</span></span></span><span class="r-dog__name">강아지 등록하기</span><span class="r-dog__meta">이름과 크기면 돼요</span></button>
+</div>
+```
+
+눌러서 골라 보세요. 여러 마리를 고를 수 있어요.
+
+## 언제 쓰나, 언제 안 쓰나
+
+| 이럴 때 써요 | 이럴 때는 다른 부품을 써요 |
+|---|---|
+| 예약 홈의 첫 질문 "누구를 산책시킬까요?" | 강아지 목록 보기(더보기) → [ListRow](list-row.html) + DogPhoto |
+| 강아지를 골라서 다음으로 넘어갈 때 | 강아지 사진만 보여 주기 → [DogPhoto](dog-photo.html) |
+
+## 구조
+
+1. 칸(Container): 누르는 영역 전체
+2. 사진: [DogPhoto](dog-photo.html) 1:1 타일
+3. Tick: 사진 오른쪽 위, 사진 위 모양
+4. 이름: 사진 아래
+5. 보조: 견종과 크기
+6. 등록하기 칸(마지막): 같은 크기의 빈 칸
+
+## 속성
+
+### 배치
+
+- 두 칸 격자, 사이 12px.
+- 한 마리면 반 칸만 쓰고, 옆에 등록하기 칸이 와요.
+- 등록하기 칸은 늘 마지막이에요.
+
+### 고르기
+
+- 여러 마리를 고를 수 있어요(`aria-pressed`). 두 마리를 고르면 아래 버튼이 "보리, 콩이 산책 맡기기"가 돼요.
+- 두 마리를 같이 맡기면 한 마리 몫의 절반만 더 낸다는 안내를 아래에 한 줄로 보여 줘요.
+
+## 상태
+
+| 상태 | 사진 | Tick |
+|---|---|---|
+| 기본 | 그대로 | 반투명 검은 원(`rgba(0,0,0,0.24)`) + 흰 1.5px 테두리 |
+| 누름 | 칸 전체 0.97배 | 그대로 |
+| 고름 | 사진 바깥 3px 띄워 2px `fg-neutral` 테두리. 사진은 줄지 않아요 | 흰 원 + 검은 체크 |
+
+사진 위에서는 Tick 색이 반대예요(흰 원, 검은 체크). 사진이 밝든 어둡든 보이게 하려고요.
+
+## 치수
+
+| 자리 | 값 | 토큰 |
+|---|---|---|
+| 칸 사이 | 12px | `x3` |
+| 사진 | 1:1, `r4` 16px | |
+| 고른 테두리 | 바깥 3px 띄움, 2px | |
+| Tick | 24px, 사진 끝에서 12px 안쪽 | `tick` |
+| 사진 → 이름 | 12px | `x3` |
+| 이름 | `list-title` 16/22 600 | |
+| 이름 → 보조 | 2px | |
+| 보조 | `detail` 13/19 `fg-neutral-subtle` | |
+| 등록하기 칸 | `bg-neutral-weak`, 가운데 48px 원(`bg-layer-default`) 안 plus 24px. 테두리, 점선 없음 | |
+
+## 움직임과 피드백
+
+- 누름 0.97배(120ms), 고름 테두리와 Tick은 180ms, 가벼운 진동(`hapticSelect`).
+- 강아지를 고르면 홈 아래 덩어리(직접 산책, 보낸 요청)가 접혀 사라지고 다음 질문이 올라와요.
+
+## 문구
+
+- 이름은 강아지 이름 그대로, 보조 줄은 "견종, 무게" 또는 "견종, 크기".
+- 등록하기 칸: "강아지 등록하기" / "이름과 크기면 돼요". 부담이 작다는 걸 먼저 말해요.
+
+## 해요 / 하지 마요
+
+```do 고른 테두리는 사진 바깥에, 사진 크기는 그대로
+<div class="r-dogs" style="max-width:300px"><button class="r-dog" type="button" aria-pressed="true"><span class="r-dog__ph"><img src="img/bori.jpg" alt=""><span class="r-tick">{{icon:check}}</span></span><span class="r-dog__name">보리</span></button><button class="r-dog" type="button" aria-pressed="false"><span class="r-dog__ph"><img src="img/kong.jpg" alt=""><span class="r-tick">{{icon:check}}</span></span><span class="r-dog__name">콩이</span></button></div>
+```
+
+```dont 사진을 줄이거나 초록으로 덮으면 강아지가 가려져요
+<div class="r-dogs" style="max-width:300px"><button class="r-dog" type="button"><span class="r-dog__ph" style="padding:8px;background:var(--bg-brand-weak);border-radius:16px"><img src="img/bori.jpg" alt="" style="opacity:.6"></span><span class="r-dog__name" style="color:var(--fg-brand)">보리</span></button><button class="r-dog" type="button"><span class="r-dog__ph"><img src="img/kong.jpg" alt=""></span><span class="r-dog__name">콩이</span></button></div>
+```
+
+## 비슷한 것과 비교
+
+| | DogTile | ChoiceCard |
+|---|---|---|
+| 고르는 것 | 강아지(여러 마리) | 하나 |
+| 주인공 | 사진 | 글 |
+| 고른 표시 | 사진 바깥 테두리 + 사진 위 Tick | 카드 테두리 + 오른쪽 Tick |
+
+## 접근성
+
+- 칸마다 켜고 끄는 버튼(`aria-pressed`)이고, "보리, 진돗개 믹스, 21kg"처럼 이름과 보조가 함께 읽혀요.
+- 묶음에 이름이 있어요(`role="group"`, `aria-label="산책할 강아지"`).
+- 사진과 Tick은 꾸밈이라 읽히지 않아요.
+
+## 가져다 쓰기
+
+**캔버스(웹)**
+
+```html
+<div class="r-dogs" role="group" aria-label="산책할 강아지">
+  <button class="r-dog" type="button" aria-pressed="true">
+    <span class="r-dog__ph"><img src="img/bori.jpg" alt=""><span class="r-tick" aria-hidden="true">{{icon:check}}</span></span>
+    <span class="r-dog__name">보리</span>
+    <span class="r-dog__meta">진돗개 믹스, 21kg</span>
+  </button>
+</div>
+```
+
+등록하기 칸은 사진 자리에 `<span class="r-add"><span>{{icon:plus}}</span></span>`.
+
+**앱(React Native):** `claude/app-release-pass` 브랜치의 예약 홈(`app/src/app/guardian/index.tsx`) 안에 `DogTile`, `AddDogTile`로 있어요. 다른 화면에서도 쓰게 되면 `components/`로 옮겨요.
+
+**맞출 것:** 예전 캔버스 예약 단계(`MainR`)는 `rb-dog`을 써요. 6단계에서 `r-dog`으로 합쳐요.
+
+## 쓰인 화면
+
+- 예약 홈(`RHome`), 예약 단계(`MainR`)
+
+## 바뀐 기록
+
+- 2027-01-02 · 사전에 처음 씀
+- 2027-01-01 · 고른 모습을 초록에서 중립으로
+
+---
+
 <!-- https://soonwoo1112-prog.github.io/ModuDolbom/docs/guide/writing-pages.html -->
 
 # 한 장 쓰는 법
@@ -1583,6 +3403,18 @@ cd app-preview && npm run docs
 ```dont "다음"은 무엇이 일어나는지 말하지 않아요
 <button class="r-btn r-btn--brand" type="button">다음</button>
 ```
+
+### 눌러 보는 미리보기
+
+미리보기 안의 요소에 속성을 붙이면 실제로 눌러 볼 수 있어요.
+
+| 속성 | 하는 일 |
+|---|---|
+| `data-pick="묶음"` | 같은 묶음에서 누른 것만 고른 상태로(`aria-checked`나 `aria-pressed`를 바꿔요) |
+| `data-val="값"` + `data-when="묶음" data-is="값"` | 그 값을 고르면 `data-is`가 같은 요소만 보여요(안내 칸 → 초록 버튼) |
+| `data-toggle` | 누를 때마다 켜고 꺼요 |
+| `data-open="#아이디"` | 숨겨 둔 시트나 창(`hidden`)을 열어요 |
+| `data-layer` + `data-close` | `data-close`를 누르면 그것을 감싼 `data-layer`가 닫혀요. 막 자체에 `data-close data-self`를 붙이면 막을 눌렀을 때만 닫혀요 |
 
 ### 아이콘
 
